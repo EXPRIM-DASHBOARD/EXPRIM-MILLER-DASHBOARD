@@ -34,7 +34,7 @@ header.top .brand span{font:600 9.5px var(--mono);letter-spacing:.18em;opacity:.
 .tab{position:relative}.tbd{position:absolute;top:-6px;right:-4px;background:#C0392B;color:#fff;font:800 9px var(--mono);border-radius:9px;padding:1px 5px}.tbd[hidden]{display:none}
 .sync-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.sync-bar .sm{font:500 11px var(--sans);color:var(--ink2)}
 .tb.sync td{vertical-align:top}.sync-pl b{color:var(--green)}
-.tlit .tdot:active{transform:scale(.8)}.tlit .tdot.pend{box-shadow:0 0 0 3px rgba(184,134,43,.35)}
+.tlit .tdot:active{transform:scale(.8)}.tdot.plan{box-shadow:inset 0 0 0 2px #C9D2E2}.tdot.plan.d{background:#2F4A7A;border-color:#2F4A7A}.tlit .tdot.pend{box-shadow:0 0 0 3px rgba(184,134,43,.35)}
 .search{flex:1;min-width:160px;max-width:340px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:8px;padding:7px 11px;font:13px var(--sans)}
 .search::placeholder{color:#8F9BB3}
 .btn{border:1px solid var(--brass);background:var(--brass);color:#1C1A17;border-radius:8px;padding:7px 12px;font:700 11px var(--mono);letter-spacing:.08em}
@@ -58,6 +58,7 @@ main{overflow-x:auto}
 .fh-in{font:600 12.5px var(--sans);border:1px solid var(--brass);border-radius:5px;padding:2px 6px;max-width:100%}h2.ed{cursor:text}h2.ed:hover{background:#FDF4E3;border-radius:4px}
 .src{font:600 9px var(--mono);color:var(--ink2);background:#EFE9DD;border-radius:4px;padding:0 5px;margin-left:5px;white-space:nowrap}.src.ov,.src.ov2{background:#F6E6C3;color:#A3641A}.src.ov2{margin-left:6px}.ovc.ed{border-bottom:1px dotted var(--brass);cursor:text}.ovx{border:0;background:transparent;color:var(--ink2);cursor:pointer;font:700 10px var(--mono);margin-left:2px}.lot.ov{border-color:#E8C98A}
 .fotos.one{grid-template-columns:1fr;max-width:170px}
+.lot.cloud{background:#F4F6FA;border-color:#C9D2E2;margin-top:-4px}.lot.cloud .mc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.lot.cloud.same{border-style:dashed}.src.elo{background:#E3EAF5;color:#2F4A7A}.src.ok2{background:#EAF4EA;color:var(--green)}
 .lot .tl span.ovc,.lot .tl span.src{border-top:0;padding-top:0;display:inline;font:inherit;color:inherit;letter-spacing:0}.lot .tl span.ovc.ed{border-bottom:1px dotted var(--brass)}.lot .tl span.src{font:600 9px var(--mono);color:#A3641A;background:#F6E6C3;border-radius:4px;padding:0 5px;margin-left:5px}.lot .mc .src{vertical-align:middle}
 
 .rchips{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -709,6 +710,15 @@ header.top .who{font:600 10px var(--mono);opacity:.75;max-width:160px;overflow:h
 .lmemo{width:100%;box-sizing:border-box;border:1.5px dashed rgba(28,26,23,.25);border-radius:8px;padding:6px 8px;font:12px var(--sans);min-height:34px;background:#FFFDF7;margin-top:6px}
 .defT{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .defT label{display:block;font:800 9px var(--mono);color:#6b6459}.defT input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:6px;padding:5px 6px;font:inherit}
+/* ===== v9.32f · tecidos da ficha · necessidade · esgotado ===== */
+.tecrows{display:flex;flex-direction:column;gap:5px;margin:4px 0 6px}
+.tecrows .tecrow{display:grid;grid-template-columns:92px 1fr 28px;grid-template-areas:"tag btn x" "cons need need";gap:5px 6px;align-items:center;padding:5px 7px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.tecrows .tecrow>:nth-child(1){grid-area:tag}.tecrows .tecrow>:nth-child(2){grid-area:btn;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.tecrows .tecrow>:nth-child(3){grid-area:cons;width:84px}.tecrows .tecrow>:nth-child(4){grid-area:need}.tecrows .tecrow>:nth-child(5){grid-area:x}
+.tecrows .tecrow.p{border-color:#1D2A3F;background:#f4f6fa}.tecrows .tag{font:800 9px var(--mono);letter-spacing:.08em;background:#1D2A3F;color:#fff;border-radius:5px;padding:3px 6px;text-align:center}
+.tecrows select,.tecrows input{font:600 11px var(--mono);padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;width:100%}.tecrows .btn.mini{padding:4px 7px;font-size:10px}
+.tneed{display:inline-block;font:700 10px var(--mono);border:1px solid var(--line);border-radius:10px;padding:1px 7px;margin:2px 4px 0 0;background:#fff;color:#5B554B}.tneed.bad{color:#B3352E;border-color:#B3352E;background:#FBF0EE}.tneed small{font-weight:600}
+.tneeds{display:block;width:100%;margin-top:3px}.fg .fcard .tneeds{font-size:9px}.tneedbox{margin:6px 0 2px}.tnl{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px;align-items:baseline;font:600 10.5px var(--mono);padding:3px 0;border-top:1px dashed var(--line)}.tnl small{color:#5B554B;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.tnl span{white-space:nowrap}.tnl i{font-style:normal;color:#2E7D32;font-weight:800}.tnl.bad i{color:#B3352E}.tnl.bad b{color:#B3352E}.tneedbox .tb th,.tneedbox .tb td{padding:4px 6px;font-size:11px}
+.esgrow{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:4px 0;cursor:pointer;font:600 12px var(--sans);letter-spacing:0;color:var(--ink);text-transform:none}.esgrow input{width:auto;margin-top:3px}
 /* ===== v9.24b categoria do tecido · forro no corte ===== */
 .catb{display:inline-block;font:800 8.5px var(--mono);letter-spacing:.08em;border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-left:6px;color:#5B554B;background:#fff;font-style:normal}
 .catb.miss{color:#C0392B;border-color:#C0392B;background:#FBF0EE}
@@ -813,7 +823,7 @@ body.teste header.top{box-shadow:inset 0 -6px 0 #C0392B}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>EXPRIM <em>· ELO</em><span id="teste">TESTE</span><a id="lkTeste" href="elo_teste.html" title="abrir a versão de teste (mesmos dados)">🧪 TESTE</a><a id="lkElo" href="elo.html" title="voltar p/ o ELO">← ELO</a><a id="lkCopy" href="#" onclick="event.preventDefault();testeCopiar()" title="copia TODOS os dados do ELO p/ as coleções teste_*">📥 copiar do ELO</a><a id="lkWipe" href="#" onclick="event.preventDefault();testeLimpar()" title="apaga os dados de teste">🗑 limpar</a></b><span><b id="vtag">v9.31g</b> <b id="cldot" class="cd ok">● salvo</b></span></div>
+  <div class="brand"><b>EXPRIM <em>· ELO</em><span id="teste">TESTE</span><a id="lkTeste" href="elo_teste.html" title="abrir a versão de teste (mesmos dados)">🧪 TESTE</a><a id="lkElo" href="elo.html" title="voltar p/ o ELO">← ELO</a><a id="lkCopy" href="#" onclick="event.preventDefault();testeCopiar()" title="copia TODOS os dados do ELO p/ as coleções teste_*">📥 copiar do ELO</a><a id="lkWipe" href="#" onclick="event.preventDefault();testeLimpar()" title="apaga os dados de teste">🗑 limpar</a></b><span><b id="vtag">v9.32f</b> <b id="cldot" class="cd ok">● salvo</b></span></div>
   <nav class="tabs"><button class="tab on" data-v="debora">CRIAÇÃO</button><button class="tab" data-v="roberto">PRODUÇÃO</button><button class="tab" data-v="pedidos">PEDIDOS</button><button class="tab" data-v="tecidos">TECIDOS</button><button class="tab" data-v="boletos">💰 BOLETOS</button><button class="tab" data-v="lista">🔄 SINCRONIZAR<span id="syncBd" class="tbd" hidden>0</span></button></nav>
   <span id="who" class="who"></span><button id="leveBtn" class="btn exp" onclick="exportDadosLeve()" title="JSON sem fotos (~1 MB): DEBORA · lotes · cortes na nuvem · CUSTO + entradas · tecidos · pedidos · boletos · correções — p/ mandar no chat">📤 dados (leve)</button><button id="expBtn" class="btn exp" title="HTML com os dados e fotos embutidos (pesado), p/ mandar no WhatsApp">📤 snapshot</button><button id="upBtn" class="btn" title="enviar planilha (.xlsx) — o arrastar continua funcionando">+ .xlsx</button><button id="outBtn" class="btn" hidden>SAIR</button>
   <div id="snap"></div>
@@ -821,7 +831,7 @@ body.teste header.top{box-shadow:inset 0 -6px 0 #C0392B}
   <div id="ref"></div>
 </header><div id="tband">TESTE &nbsp;·&nbsp; TESTE &nbsp;·&nbsp; TESTE<small>dados separados (coleções teste_*) · nada daqui vai p/ o ELO nem p/ o PAINEL</small></div>
 <div class="chips">
-  <button class="chip atu" data-f="atualizar"><b id="chipAtu">0</b>ATUALIZAR <span class="hint">PRODUÇÃO avançou · CRIAÇÃO ainda não</span></button>
+  <button class="chip atu" data-f="atualizar"><b id="chipAtu">0</b>PENDÊNCIAS <span class="hint">defeito · atraso · corte sem lote</span></button>
   <button class="chip ver" data-f="verificar"><b id="chipVer">0</b>VERIFICAR <span class="hint">etapa não bate</span></button>
   <button class="chip fila" data-f="fila"><b id="chipFila">0</b>FILA DE CORTE <span class="hint">CRIAÇÃO em Corte · sem lote</span></button>
   <span class="chip ficha"><b id="chipFicha">0</b>SEM FICHA <span class="hint">lote sem M-sheet</span></span>
@@ -1217,7 +1227,7 @@ function corPreviewGrav(aba,cod){ cod=String(cod||'').trim().toUpperCase().repla
   document.getElementById('corPrev').innerHTML=corPrevBox(`PRÉVIA · gravar ${esc(cod)} na ficha ${aba}`,items,!!dup,`corApplyGrav('${aba}','${esc(cod)}')`); corWire(); }
 function corPreviewUndo(code){ const k=codNorm(code); document.getElementById('corPrev').innerHTML=corPrevBox(`PRÉVIA · desfazer ${esc(k)} → ${esc(CODEFIX[k])}`,[`<li>os lotes e linhas de CUSTO voltam a ler ${esc(k)} a partir do próximo drop da planilha</li>`,`<li>entradas manuais de custo e cortes na nuvem já renomeados ficam como estão</li>`],false,`corApplyUndo('${esc(k)}')`); }
 /* ---- aplicar ---- */
-async function corSaveDoc(patch,logTxt,logKind){ const doc={map:CODEFIX,link:CODELINK,lot:LOTFIX,log:[{at:new Date().toISOString(),by:whoName(),k:logKind,t:logTxt},...(CODELOG||[])].slice(0,60),...patch}; await FB.setDoc(FB.doc(FB.db,'config','codefix'),{...doc,by:(FBUSER&&FBUSER.email)||'',at:new Date().toISOString()}); CODEFIX=doc.map; CODELINK=doc.link; CODELOG=doc.log; }
+async function corSaveDoc(patch,logTxt,logKind){ const doc={map:CODEFIX,link:CODELINK,lot:LOTFIX,baixa:BAIXA,log:[{at:new Date().toISOString(),by:whoName(),k:logKind,t:logTxt},...(CODELOG||[])].slice(0,60),...patch}; await FB.setDoc(FB.doc(FB.db,'config','codefix'),{...doc,by:(FBUSER&&FBUSER.email)||'',at:new Date().toISOString()}); CODEFIX=doc.map; CODELINK=doc.link; CODELOG=doc.log; }
 async function corMoveCustoElo(from,to){ const k=codNorm(from); for(const key of Object.keys(CPV||{})){ if(codNorm(key.split('|')[0])!==k) continue; const e=CPV[key]; const nk=to+'|'+key.split('|')[1]; const nd={...e,key:nk,movedFrom:key}; await FB.setDoc(FB.doc(FB.db,'custo_elo',cuId(nk)),nd); await FB.deleteDoc(FB.doc(FB.db,'custo_elo',cuId(key))); delete CPV[key]; CPV[nk]=nd; } }
 async function corRenameCevt(from,to){ const k=codNorm(from); for(const d of CEVT){ const hit=codNorm(d.cod||'')===k||(d.xref&&codNorm(d.xref.modelo)===k); if(!hit) continue; const nd={...d}; if(codNorm(nd.cod||'')===k) nd.cod=to; if(nd.xref&&codNorm(nd.xref.modelo)===k) nd.xref={...nd.xref,modelo:to}; nd.corFix={from,to,at:new Date().toISOString()}; await FB.setDoc(FB.doc(FB.db,'cortes',d.id),nd); Object.assign(d,nd); } }
 async function corApplyRename(from,to){ if(!isLucas()) return; const L=corLookup(from); const k=L.k; const ficha=!!(L.debEx.length&&L.debEx[0].codigo); pgShow('✎ aplicando…');
@@ -1235,8 +1245,8 @@ function codefixOpen(){ corOpen(''); }
 
 async function codefixSave(from,to){ const k=codNorm(from), t=String(to||'').trim().toUpperCase().replace(/\s+/g,' '); if(!k||!t||codNorm(t)===k){ toast('digite o código certo'); return; }
   if(!modOfCod(t)){ if(!confirm(t+' não tem ficha na DEBORA. Salvar mesmo assim?')) return; }
-  const map={...CODEFIX,[k]:t}; try{ await FB.setDoc(FB.doc(FB.db,'config','codefix'),{map,link:CODELINK,log:CODELOG,lot:LOTFIX,by:(FBUSER&&FBUSER.email)||'',at:new Date().toISOString()}); CODEFIX=map; robApplyFix(ROB); closeMod(); render(); toast('✎ '+from+' → '+t+' · aplicado a lotes e CUSTO; snapshot em 15 s',6000); }catch(e){ toast('⚠ não salvou: '+(e&&e.code),6000); } }
-async function codefixDel(k){ const map={...CODEFIX}; delete map[k]; try{ await FB.setDoc(FB.doc(FB.db,'config','codefix'),{map,link:CODELINK,log:CODELOG,lot:LOTFIX,by:(FBUSER&&FBUSER.email)||'',at:new Date().toISOString()}); CODEFIX=map; closeMod(); toast('correção removida — vale a partir do próximo drop'); }catch(e){ toast('⚠ não salvou: '+(e&&e.code),6000); } }
+  const map={...CODEFIX,[k]:t}; try{ await FB.setDoc(FB.doc(FB.db,'config','codefix'),{map,link:CODELINK,log:CODELOG,lot:LOTFIX,baixa:BAIXA,by:(FBUSER&&FBUSER.email)||'',at:new Date().toISOString()}); CODEFIX=map; robApplyFix(ROB); closeMod(); render(); toast('✎ '+from+' → '+t+' · aplicado a lotes e CUSTO; snapshot em 15 s',6000); }catch(e){ toast('⚠ não salvou: '+(e&&e.code),6000); } }
+async function codefixDel(k){ const map={...CODEFIX}; delete map[k]; try{ await FB.setDoc(FB.doc(FB.db,'config','codefix'),{map,link:CODELINK,log:CODELOG,lot:LOTFIX,baixa:BAIXA,by:(FBUSER&&FBUSER.email)||'',at:new Date().toISOString()}); CODEFIX=map; closeMod(); toast('correção removida — vale a partir do próximo drop'); }catch(e){ toast('⚠ não salvou: '+(e&&e.code),6000); } }
 /* v9.29c: 12 fichas da DEBORA vieram com CÓDIGO vazio e o código no NOME — o ELO passa a ler o código do nome nesses casos */
 function codOfM(m){ if(!m) return ''; const c=String(m.codigo||'').trim(); if(c) return c; const t=tokensOf(m.nome); return t.length===1?t[0]:''; }
 function codNoNome(m){ return !!m&&!String(m.codigo||'').trim()&&!!codOfM(m); }
@@ -1264,23 +1274,24 @@ function lotsOf(m){ const cod=codOfM(m); const lk=ROB.lots.filter(l=>CODELINK[co
 }
 /* estado composto (6 elos) + alertas */
 function eloOf(m){
-  const {lots,how}=lotsOf(m);
+  const {lots,how}=lotsOf(m); const __all=(typeof cardLots==='function')?cardLots({m,lots}):lots;
   if(how==='duplicado'&&!m.__dupWarned){ m.__dupWarned=1; }
-  const st=how==='duplicado'?'dup':(lots.length?(lots.some(l=>lotState(l)==='oficina')?'oficina':(lots.every(l=>lotState(l)==='entregue')?'entregue':'parado')):'');
+  const st=how==='duplicado'?'dup':(__all.length?(__all.some(l=>lotState(l)==='oficina')?'oficina':(__all.every(l=>lotState(l)==='entregue')?'entregue':'parado')):'');
   const fi=FASES.indexOf(m.fase);
   let elo, alert=null;
-  if(st==='entregue'){ elo='entregue'; if(fi>=0&&fi<FASES.indexOf('Qualidade')&&!m.concl) alert={k:'atualizar',t:'oficina já entregou tudo → avançar p/ Qualidade'}; }
+  if(st==='entregue'){ elo='entregue'; if(!m.concl&&(m.__def>0||m.__retrab)) alert={k:'atualizar',t:(m.__retrab?'🔧 oficina: aguardando retorno (retrabalho)':`⚠ ${m.__def} defeito(s) na OFICINA.xlsx — aprovar qualidade ou retrabalho`)}; }
   else if((m.conflicts&&m.conflicts.length)||m.pendPlan){ elo='fila'; alert={k:'verificar',t:(m.pendPlan?'📄 planilha retida (modelo editado no painel)':'⚠ planilha × painel divergem')+' — abrir ✎ EDITAR p/ resolver'}; }
   else if(st==='dup'){ elo='fila'; alert={k:'verificar',t:'⚠ código repetido em modelos ativos — o painel não vincula lotes; diferencie o código'}; }
-  else if(st==='oficina'){ elo='oficina'; if(fi<FASES.indexOf('Costura')) alert={k:'atualizar',t:'lote já saiu p/ oficina → avançar p/ Costura'}; }
-  else if(st==='parado'){ elo='parado'; if(m.fase==='Corte'||m.faseVazia) alert={k:'atualizar',t:'já cortado (ainda não saiu) → avançar p/ Costura'}; else if(fi<FASES.indexOf('Corte')) alert={k:'verificar',t:`cortado pelo Roberto mas DEBORA em ${m.fase}`}; }
-  else if(m.fase==='Corte'){ if(how==='semcodigo'){ elo='semcodigo'; alert={k:'verificar',t:'em Corte sem código de modelo'}; } else elo=m.risco?'preparando':'fila'; }
+  else if(st==='oficina'){ elo='oficina'; const pv=__all.map(l=>l.prev).filter(Boolean).sort()[0]; if(pv&&pv<TODAY&&!__all.every(l=>l.real)) alert={k:'atualizar',t:'⏰ oficina atrasada · prev '+dtBR(pv)}; else if(m.__semAmostra) alert={k:'atualizar',t:'🟠 oficina: sem amostra aprovada'}; }
+  else if(st==='parado'){ elo='parado'; }
+  else if(m.fase==='Corte'){ if(how==='semcodigo'){ elo='semcodigo'; alert={k:'verificar',t:'em Corte sem código de modelo'}; } else { elo=m.risco?'preparando':'fila'; const cc=(CCONF||[]).find(c=>c.aba===m.aba); if(cc) alert={k:'atualizar',t:'✂ corte confirmado em '+dtBR(String(cc.at||'').slice(0,10))+' mas sem lote na planilha — Roberto cortou?'}; } }
   else if(fi>=FASES.indexOf('Costura')&&!m.concl){ elo='semlote'; alert={k:'verificar',t:`DEBORA em ${m.fase} mas sem lote no CONTROLE`}; }
   else elo='design';
+  if(!alert&&lots.length&&!m.concl){ const ci=custoIncompleto(m); if(ci) alert={k:'atualizar',t:'💰 CUSTO incompleto: '+ci+' — sem risco/consumo não há preço do tecido'}; }
   if(m.faseVazia&&!alert) alert={k:'verificar',t:'sem etapa no RESUMO'};
   return {elo,lots,how,alert};
 }
-const ELO_LBL={semcodigo:'sem código',design:'antes do corte',fila:'fila de corte',preparando:'preparando · risco ✓',parado:'cortado · parado',oficina:'na oficina',entregue:'entregue',semlote:'sem lote'};
+const ELO_LBL={semcodigo:'sem código',design:'antes do corte',fila:'fila de corte',preparando:'preparando · risco ✓',parado:'aguardando sair',oficina:'na oficina',entregue:'entregue',semlote:'sem lote'};
 const ELO_ORDER=['fila','preparando','parado','oficina','entregue'];
 function daysBetween(a,b){ return Math.round((new Date(b)-new Date(a))/86400000); }
 const TODAY=new Date().toISOString().slice(0,10);
@@ -1288,7 +1299,8 @@ function dtBR(iso){ if(!iso) return ''; const [y,m,d]=String(iso).slice(0,10).sp
 function fmt(n){ return n==null?'—':Number(n).toLocaleString('pt-BR'); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
-function computeAll(){
+function computeAll(){ try{ if(typeof confConsumeLater==='function') confConsumeLater(); }catch(e){}
+  if(typeof deriveAll==='function'&&ROB&&ROB.lots) deriveAll();
   const act=DEB.models.filter(m=>!m.concl);
   const rows=act.map(m=>({m,...eloOf(m)}));
   const atualizar=rows.filter(r=>r.alert&&r.alert.k==='atualizar');
@@ -1312,7 +1324,7 @@ async function importFile(file){
   try{
     const zip=await JSZip.loadAsync(file); const book=await openBook(zip); const k=kind(book);
     if(k==='debora'){ const models=await parseDebora(book); toast('⏳ Enviando DEBORA p/ nuvem…',60000); await cloudSaveDeb(models,file.name); toast(`✅ CRIAÇÃO (DEBORA.xlsx · histórico — fichas novas nascem da PRODUÇÃO): ${models.length} modelos (${models.filter(m=>!m.concl).length} em andamento) · na nuvem`); }
-    else if(k==='roberto'){ const {lots,custo,ofic}=await parseRoberto(book); const r={lots,custo,ofic,at:new Date().toISOString(),file:file.name}; await cloudSaveRob(r); let nf=0; try{ nf=await fichaCriarTodas(true); }catch(e){ console.warn('ficha auto',e); } { const ns=syncBadge(); toast(`✅ PRODUÇÃO (ROBERTO.xlsx): ${lots.length} lotes · ${custo.length} consumos · na nuvem${nf?` · 🧾 ${nf} ficha(s) nova(s)`:''}${ns?` · 🔄 ${ns} modelo(s) p/ sincronizar — abra 🔄 SINCRONIZAR`:''}`,(ns||nf)?9000:5000); } }
+    else if(k==='roberto'){ let {lots,custo,ofic}=await parseRoberto(book); let semOfic=false; if(!book.sheets.OFICINA||!ofic.length){ semOfic=true; ofic=(ROB&&ROB.ofic)||[]; } const dd=dropDiff((ROB&&ROB.lots)||[],lots,file.name); const r={lots,custo,ofic,at:new Date().toISOString(),file:file.name}; await cloudSaveRob(r); if(semOfic) setTimeout(()=>toast('⚠ planilha SEM aba OFICINA — pagamentos e defeitos ficaram como na planilha anterior',9000),300); setTimeout(()=>toast('📋 '+dropDiffResumo(dd)+' — detalhe em 🔄 SINCRONIZAR',7000),2400); let nf=0; try{ nf=await fichaCriarTodas(true); }catch(e){ console.warn('ficha auto',e); } let nb=0; try{ nb=await baixaApply(baixaPend().filter(p=>p.ok&&!p.insuf&&/^(ficha|NF)/.test(p.como)).map(p=>p.k),true); }catch(e){ console.warn('baixa auto',e); } const nbp=baixaPend().length; if(nb||nbp) setTimeout(()=>toast(`🧵 tecido: ${nb} baixa(s) automática(s)${nbp?` · ${nbp} p/ conferir em 🔄 SINCRONIZAR`:''}`,7000),1200); { const ns=syncBadge(); toast(`✅ PRODUÇÃO (ROBERTO.xlsx): ${lots.length} lotes · ${custo.length} consumos · na nuvem${nf?` · 🧾 ${nf} ficha(s) nova(s)`:''}${ns?` · 🔄 ${ns} modelo(s) p/ sincronizar — abra 🔄 SINCRONIZAR`:''}`,(ns||nf)?9000:5000); } }
     else if(k==='estoque'){ const items=await parseEstoque(book); toast('⏳ Enviando ESTOQUE p/ nuvem…',60000); const r=await cloudImportEstoque(items,file.name); toast(`✅ ESTOQUE: ${r.novos} novo(s) · ${r.atual} atualizado(s) · ${r.ig} mantido(s) (editados no app)`,7000); }
     else if(k==='boletos'){ const list=await parseBoletos(book); toast('⏳ Enviando BOLETOS p/ nuvem…',60000); const r=await cloudImportBoletos(list,file.name); toast(`✅ BOLETOS: ${r.novos} novo(s) · ${r.atual} atualizado(s) · ${r.ig} mantido(s) (editados no app)`,8000); }     else toast('❌ Arquivo não reconhecido: '+file.name,7000);
   }catch(e){ console.error(e); toast('❌ '+file.name+': '+e.message,9000); }
@@ -1380,7 +1392,7 @@ async function cloudSaveRob(r){ const {db,doc,setDoc}=FB; r.by=FBUSER?FBUSER.ema
   if(pct>=100){ toast(`❌ ROBERTO não salvo: documento ${kb} KB passa do limite de 1.024 KB — me avise p/ dividir por lote`,10000); throw new Error('doc elo/rob acima de 1 MB'); }
   await setDoc(doc(db,'elo','rob'),r);
   setTimeout(()=>toast(pct>=70?`⚠ documento ROBERTO em ${kb} KB (${pct}% do limite de 1 MB) — hora de dividir por lote`:`☁ ROBERTO salvo · ${kb} KB (${pct}% do limite)`,pct>=70?9000:5000),1200); try{ await custoSeed(r.custo||[]); }catch(e){ console.warn('custo seed',e&&e.code); } }
-const cuKey=c=>String(c.modelo||'').trim()+'|'+(c.corte||'');
+const cuKey=c=>String(c.modelo||'').trim()+'|'+(c.corte||'')+(c.ext?'|x'+c.ext:'');
 const cuId=k=>k.replace(/[^\w.-]+/g,'_');
 async function custoSeed(rows){ /* 1ª vez: semente (P.VENDA/MARKUP). Sempre: 3 vias em COSTURA/AVIAM/EMBAL contra a base (valor da planilha no último drop). */
   const b=FB.writeBatch(FB.db); let n=0, seeds=0, entrou=0, confl=0;
@@ -1418,7 +1430,8 @@ function cuExato(v){ return Number(v).toLocaleString('pt-BR',{maximumFractionDig
 function cuEff(c,f){ const e=CPV[cuKey(c)]||{}; return e[f]!=null?e[f]:(c[f]??null); }
 function cuSrc(c,f){ const e=CPV[cuKey(c)]||{}; return e[f]!=null?'elo':(c[f]!=null?'xl':null); }
 /* v9.29a: C.TECIDO efetivo — planilha (ct) enquanto ninguém mexeu em R$/m ou consumo no ELO; senão R$/m × consumo efetivos */
-function cuCtEff(c){ const r=cuEff(c,'rsm'), n=cuEff(c,'cons'); const elo=cuSrc(c,'rsm')==='elo'||cuSrc(c,'cons')==='elo'; if(!elo&&c.ct!=null) return c.ct; return (r!=null&&n!=null)?r*n:null; }
+function cuCtEff1(c){ const r=cuEff(c,'rsm'), n=cuEff(c,'cons'); const elo=cuSrc(c,'rsm')==='elo'||cuSrc(c,'cons')==='elo'; if(!elo&&c.ct!=null) return c.ct; return (r!=null&&n!=null)?r*n:null; }
+function cuCtEff(c){ const b=cuCtEff1(c); if(b==null||c.ext) return b; const ex=(typeof custoExtOf==='function')?custoExtOf(c):[]; return ex.reduce((s,x)=>{ const v=cuCtEff1(x); return s+(v||0); },b); }
 function cuComp(c){ const miss=[]; if(cuCtEff(c)==null){ if(cuEff(c,'rsm')==null) miss.push('R$/m'); if(cuEff(c,'cons')==null) miss.push('consumo'); if(cuEff(c,'rsm')!=null&&cuEff(c,'cons')!=null) miss.push('tecido'); } if(cuEff(c,'cost')==null) miss.push('costura'); if(cuEff(c,'avi')==null) miss.push('aviam'); if(cuEff(c,'emb')==null) miss.push('benfeit'); return miss; }
 /* sugestão p/ célula vazia: R$/m do TECIDOS (mesma NF ou mesmo nome) · consumo = metros do lote ÷ qtd (planilha) ou corte na nuvem */
 function cuSug(c,f){ const nz=s=>String(s||'').toLowerCase().replace(/[^0-9a-z]/g,''); const nfd=s=>String(s||'').replace(/\D/g,'').replace(/^0+/,'');
@@ -1504,7 +1517,7 @@ let FBUSER=null, FBUNSUB=[]; let CEVTX=[]; let CRO=[], CSEL=null, CMODE='view', 
 function cloudSubscribe(){
   const {db,collection,doc,onSnapshot}=FB; FBUNSUB.forEach(f=>f()); FBUNSUB=[];
   FBUNSUB.push(onSnapshot(doc(db,'config','cfg'),s=>{ CFG=s.exists()?s.data():{}; }));
-  FBUNSUB.push(onSnapshot(doc(db,'config','codefix'),s=>{ const x=s.exists()?s.data():{}; CODEFIX=x.map||{}; CODELINK=x.link||{}; CODELOG=x.log||[]; LOTFIX=x.lot||{}; robApplyFix(ROB); render(); },e=>console.warn('codefix',e&&e.code)));
+  FBUNSUB.push(onSnapshot(doc(db,'config','codefix'),s=>{ const x=s.exists()?s.data():{}; CODEFIX=x.map||{}; CODELINK=x.link||{}; CODELOG=x.log||[]; LOTFIX=x.lot||{}; BAIXA=x.baixa||{}; if(x.baixaDesde) BAIXA_DESDE=x.baixaDesde; robApplyFix(ROB); render(); },e=>console.warn('codefix',e&&e.code)));
   FBUNSUB.push(onSnapshot(collection(db,'boletos'),s=>{ BOL=s.docs.map(d=>d.data()); render(); },e=>toast('Erro boletos: '+e.code)));   FBUNSUB.push(onSnapshot(collection(db,'corte_conf'),s=>{ CCONF=s.docs.map(d=>d.data()); render(); },e=>console.warn('corte_conf',e&&e.code)));   FBUNSUB.push(onSnapshot(collection(db,'cortes'),s=>{ const all=s.docs.map(d=>d.data()); CEVTX=all.filter(d=>d&&d.anulado); CEVT=all.filter(d=>!(d&&d.anulado)); render(); },e=>console.warn('cortes',e&&e.code)));
   FBUNSUB.push(onSnapshot(collection(db,'oficinas'),s=>{ OFIC=s.docs.map(d=>d.data()); render(); },e=>console.warn('oficinas',e&&e.code)));
   FBUNSUB.push(onSnapshot(collection(db,'cro_elo'),s=>{ CRO=s.docs.map(d=>d.data()).filter(x=>x&&x.id).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))); if(CSEL&&!CRO.some(c=>c.id===CSEL)){ CSEL=null; CMODE='view'; } render(); },e=>console.warn('cro_elo',e&&e.code)));
@@ -1535,7 +1548,7 @@ function lotLine(l){
   return `<span class="lt warn">📦 cortado ${dtBR(l.corte)} · não saiu${l.qtd?` · ${fmt(l.qtd)} pçs`:''}</span>`;
 }
 function badge(r){
-  if(r.alert) return `<span class="bd ${r.alert.k}">${r.alert.k==='atualizar'?'ATUALIZAR':r.alert.k==='verificar'?'VERIFICAR':'SEM CÓDIGO'}</span>`;
+  if(r.alert) return `<span class="bd ${r.alert.k}">${r.alert.k==='atualizar'?'PENDÊNCIA':r.alert.k==='verificar'?'VERIFICAR':'SEM CÓDIGO'}</span>`;
   return '';
 }
 /* card(): v9.31d — ver feat931d */
@@ -1561,23 +1574,23 @@ function renderDebora(A){
     const f=DFASE, rsAll=of(f);
     const chips=chipsOf(f,rsAll); const curk=DCHIP[f]||'todos';
     const cdef=chips.find(c=>c[0]===curk)||chips[0]; const rs=rsAll.filter(cdef[2]);
-    const railK=lanes.map(fz=>{ const r2=of(fz); const pcs=r2.reduce((s,r)=>s+(r.m.qt||0),0);
+    const railK=lanes.map(fz=>{ const r2=of(fz); const pcs=r2.reduce((s,r)=>s+qtEff(r.m),0);
       const atu=r2.filter(r=>r.alert&&r.alert.k==='atualizar').length, ver=r2.filter(r=>r.alert&&r.alert.k==='verificar').length;
       return `<button class="brc ${fz==='Corte'?'gold':''}" aria-selected="${DFASE===fz}" onclick="DFASE='${fz}';DMSEL=null;render()"><span class="ph">${fz.toUpperCase()}</span><div class="big">${r2.length}</div><div class="pcs">${fmt(pcs)} p\u00e7s${atu?` \u00b7 \ud83d\udd04${atu}`:''}${ver?` \u00b7 \u26a0${ver}`:''}</div></button>`; }).join('');
     return bar+`<div class="bwrap tw ${DMSEL?'has3':''} fs${FSZ}">
       <nav class="brail">${croRailBtn()}${railK}${conclRailBtn()}${descRailBtn()}</nav>
-      <div class="bmid"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center">${chips.map(c=>`<button class="dchip ${c[0]===curk?'on':''}" onclick="DCHIP['${f}']='${c[0]}';DMSEL=null;render()">${c[1]} ${c[3]}</button>`).join('')}${f==='Qualidade'&&isLucas()&&entreguesDe(rsAll).length?`<button class="btn mini" style="margin-left:6px" onclick="concluirAsk(${JSON.stringify(entreguesDe(rsAll).map(r=>r.m.aba)).replace(/"/g,'&quot;')})">✔ CONCLUIR entregues (${entreguesDe(rsAll).length})</button>`:''}${viewSeg(f)}</div>
+      <div class="bmid"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center">${chips.map(c=>`<button class="dchip ${c[0]===curk?'on':''}" onclick="DCHIP['${f}']='${c[0]}';DMSEL=null;render()">${c[1]} ${c[3]}</button>`).join('')}${(f==='Qualidade'||f==='Embalagem')&&isLucas()&&entreguesDe(rsAll).length?`<button class="btn mini" style="margin-left:6px" onclick="concluirAsk(${JSON.stringify(entreguesDe(rsAll).map(r=>r.m.aba)).replace(/"/g,'&quot;')})">✔ CONCLUIR entregues (${entreguesDe(rsAll).length})</button>`:''}${viewSeg(f)}</div>
         ${((UI.view||{})[f]||'cards')==='lista'?listaHTML(rs):`<div class="kgrid">${rs.map(card).join('')||'<div class="empty">nenhum modelo neste filtro</div>'}</div>`}</div>
       ${DMSEL?`<aside class="bficha tficha"><button class="x tfx" onclick="DMSEL=null;render()">\u2715</button>${modFichaHTML(DMSEL)||'<div class="empty">modelo n\u00e3o encontrado</div>'}</aside>`:''}
     </div>`;
   }
   if(DFASE==='concl') return bar+`<div class="ptog" style="margin-bottom:8px"><button class="tg" onclick="DFASE='Design';render()">← etapas</button><b style="font:800 11px var(--mono)">✅ CONCLUÍDO</b></div>`+conclListHTML();
-  if(UI.kanban) return bar+`<div class="lanes">${lanes.map(f=>{ const rs=of(f); const pcs=rs.reduce((s,r)=>s+(r.m.qt||0),0);
+  if(UI.kanban) return bar+`<div class="lanes">${lanes.map(f=>{ const rs=of(f); const pcs=rs.reduce((s,r)=>s+qtEff(r.m),0);
     return `<section class="lane"><header><b>${f.toUpperCase()}</b><span>${rs.length} · ${fmt(pcs)} pçs</span></header>${rs.map(card).join('')||'<div class="empty">—</div>'}</section>`; }).join('')}</div>`;
   return bar+`<div class="kacc">${croAccHTML()}${descAccHTML()}${lanes.map(f=>{
-    const rs=of(f); const pcs=rs.reduce((s,r)=>s+(r.m.qt||0),0); const open=!!UI.deb[f];
+    const rs=of(f); const pcs=rs.reduce((s,r)=>s+qtEff(r.m),0); const open=!!UI.deb[f];
     const atu=rs.filter(r=>r.alert&&r.alert.k==='atualizar').length, ver=rs.filter(r=>r.alert&&r.alert.k==='verificar').length, lt=rs.filter(r=>r.m.prazo&&r.m.prazo<TODAY).length;
-    const ctx=f==='Qualidade'&&isLucas()&&entreguesDe(rs).length?`<button class="tg" onclick="event.stopPropagation();concluirAsk(${JSON.stringify(entreguesDe(rs).map(r=>r.m.aba)).replace(/"/g,'&quot;')})">✔ concluir entregues (${entreguesDe(rs).length})</button>`:f==='Corte'?`${rs.filter(r=>r.m.risco).length} risco ✓ · ${rs.filter(r=>!r.m.risco).length} pendente`:f==='Costura'?`${rs.filter(r=>r.lots.some(l=>lotState(l)==='oficina')).length} na oficina`:f==='Design'?`${rs.filter(r=>r.m.faseVazia).length} sem etapa no RESUMO`:'';
+    const ctx=(f==='Qualidade'||f==='Embalagem')&&isLucas()&&entreguesDe(rs).length?`<button class="tg" onclick="event.stopPropagation();concluirAsk(${JSON.stringify(entreguesDe(rs).map(r=>r.m.aba)).replace(/"/g,'&quot;')})">✔ concluir entregues (${entreguesDe(rs).length})</button>`:f==='Corte'?`${rs.filter(r=>r.m.risco).length} risco ✓ · ${rs.filter(r=>!r.m.risco).length} pendente`:f==='Costura'?`${rs.filter(r=>r.lots.some(l=>lotState(l)==='oficina')).length} na oficina`:f==='Design'?`${rs.filter(r=>r.m.faseVazia).length} sem etapa no RESUMO`:'';
     const tab=f==='Corte'?'g':'';
     return `<div class="kc ${open?'open':''}" data-k="${f}">
       <span class="ktab ${tab}">${f.toUpperCase()}</span>
@@ -1844,7 +1857,7 @@ function renderRoberto(A){
   const prep=A.fila.filter(r=>r.elo==='preparando'&&rowHit(r)&&!confSet.has(r.m.aba)), wait=A.fila.filter(r=>r.elo==='fila'&&rowHit(r)&&!confSet.has(r.m.aba));
   const filaR=prep.concat(wait);
   const byOf={}; ofi.forEach(l=>(byOf[l.oficina||'SEM OFICINA']=byOf[l.oficina||'SEM OFICINA']||[]).push(l));
-  const filaRow=r=>`<div class="frow" onclick="openModel('${r.m.aba}')"><span class="mc">${r.m.aba} · ${r.m.codigo||'—'}</span><span class="nm">${esc(r.m.nome.replace(/^\S+\s*[-·]?\s*/,''))}</span><span class="sm">${r.m.qt?fmt(r.m.qt)+' pçs':''}${r.m.prazo?' · prazo '+dtBR(r.m.prazo):''}${r.m.nf?' · NF '+esc(r.m.nf):''}</span></div>`;
+  const filaRow=r=>`<div class="frow" onclick="openModel('${r.m.aba}')"><span class="mc">${r.m.aba} · ${r.m.codigo||'—'}</span><span class="nm">${esc(r.m.nome.replace(/^\S+\s*[-·]?\s*/,''))}</span><span class="sm">${r.m.qt?fmt(r.m.qt)+' pçs':''}${r.m.prazo?' · prazo '+dtBR(r.m.prazo):''}${r.m.nf?' · NF '+esc(r.m.nf):''}</span>${(()=>{ const t=tecNeedHTML(r.m); return t?`<span class="sm" style="grid-column:1/-1">${t}</span>`:''; })()}</div>`;
   const lotRow=l=>{ const m=modOfL(l,A); return `<div class="frow" ${m?`onclick="openModel('${m.aba}')"`:''}><span class="mc">${esc(l.modelo)}</span><span class="nm">${esc(l.desc)}</span><span class="sm">${lotLine(l)}</span></div>`; };
   /* fila agrupada por tecido (mesma NF) → cortar junto; grupos recolhidos por padrão */
   const groups=filaGroups(A).map(g=>Object.assign({},g,{rows:g.rows.filter(r=>rowHit(r)&&!confSet.has(r.m.aba))})).filter(g=>g.rows.length);
@@ -1856,8 +1869,8 @@ function renderRoberto(A){
         <div><b>${g.tec?g.tec.code+' · '+esc(g.tec.nome):esc(g.key)}${g.livre?' <span class="chipLiv">manual · sem estoque</span>':''}${!g.tec&&/^NF/.test(g.key)?' <small class="okt" style="color:var(--red)">sem aba T</small>':''}</b><span>${g.tec?fmt(Math.round(g.tec.estoque))+' m em estoque · ':''}${g.rows.length} modelo(s) · ${fmt(pcs)} pçs${g.rows.length>1?' · <em>cortar junto</em>':''}</span></div>
         <span class="cnt">${pr.length}<small>prontos</small>${ag.length?`<i>+${ag.length}</i>`:''}</span><span class="fbt"><button class="tg on" style="background:#2E7D32;border-color:#2E7D32" onclick="event.stopPropagation();confSel('${gk}')">✔ CONFIRMAR</button><button class="tg" onclick="event.stopPropagation();PLANO.key='${gk}';VIEW='plano';render()">✂ plano</button></span></div>
       ${isOpen?(()=>{const ref=g.rows[0].m; const up=mesmoTecido(ref).filter(x=>PRE_CORTE.includes(x.fase)); if(!up.length) return ''; return `<div class="fup"><b>vai juntar</b>${up.map(x=>`<span onclick="openModel('${x.aba}')">${x.aba} · ${x.codigo||'—'} <i>${x.fase}${x.prazo?' · '+dtBR(x.prazo):''}</i></span>`).join('')}</div>`;})():''}
-      ${isOpen?(WIDE?`<div class="cgrid">${g.rows.map(r=>`<div class="mc2 ${RFICHA&&RFICHA.kind==='fila'&&RFICHA.key===r.m.aba?'on':''}" onclick="robPick('fila','${r.m.aba}')"><input type="checkbox" class="cfk cfkc" data-g="${gk}" data-aba="${r.m.aba}" data-cod="${esc(String(r.m.codigo||''))}" data-nm="${esc(r.m.nome)}" data-tec="${g.tec?g.tec.code:(g.livre?esc(g.name):'')}" data-livre="${g.livre?1:''}" data-q="${r.m.qt||''}" onclick="event.stopPropagation()">${r.m.foto?`<img class="top" src="${r.m.foto}">`:'<div class="top" style="background:#EAE4D8"></div>'}<b>${r.m.aba}${r.m.codigo?' · '+r.m.codigo:''}</b><span class="nm2">${esc(r.m.nome.replace(/^\S+\s*[-·]?\s*/,''))}</span><span class="st2">${r.m.qt?fmt(r.m.qt)+' pçs · ':''}${r.elo==='preparando'?'<b class="okt">RISCO ✓</b>':'<span style="color:#8a6d00">risco pend.</span>'}</span>${robChkHTML(r.m)}</div>`).join('')}</div>`
-  :g.rows.map(r=>`<div class="frow ${r.elo==='preparando'?'ok':''}" onclick="openModel('${r.m.aba}')"><input type="checkbox" class="cfk" data-g="${gk}" data-aba="${r.m.aba}" data-cod="${esc(String(r.m.codigo||''))}" data-nm="${esc(r.m.nome)}" data-tec="${g.tec?g.tec.code:(g.livre?esc(g.name):'')}" data-livre="${g.livre?1:''}" data-q="${r.m.qt||''}" onclick="event.stopPropagation()"><span class="mc">${r.m.aba} · ${r.m.codigo||'—'}</span><span class="nm">${esc(r.m.nome.replace(/^\S+\s*[-·]?\s*/,''))}</span><span class="sm">${r.elo==='preparando'?'<b class="okt">RISCO ✓</b>':'risco pendente'}${r.m.qt?' · '+fmt(r.m.qt)+' pçs':''}${r.m.prazo?' · prazo '+dtBR(r.m.prazo):''}</span>${robChkHTML(r.m)}</div>`).join('')):''}
+      ${isOpen?(WIDE?`<div class="cgrid">${g.rows.map(r=>`<div class="mc2 ${RFICHA&&RFICHA.kind==='fila'&&RFICHA.key===r.m.aba?'on':''}" onclick="robPick('fila','${r.m.aba}')"><input type="checkbox" class="cfk cfkc" data-g="${gk}" data-aba="${r.m.aba}" data-cod="${esc(String(r.m.codigo||''))}" data-nm="${esc(r.m.nome)}" data-tec="${g.tec?g.tec.code:(g.livre?esc(g.name):'')}" data-livre="${g.livre?1:''}" data-q="${r.m.qt||''}" onclick="event.stopPropagation()">${r.m.foto?`<img class="top" src="${r.m.foto}">`:'<div class="top" style="background:#EAE4D8"></div>'}<b>${r.m.aba}${r.m.codigo?' · '+r.m.codigo:''}</b><span class="nm2">${esc(r.m.nome.replace(/^\S+\s*[-·]?\s*/,''))}</span><span class="st2">${r.m.qt?fmt(r.m.qt)+' pçs · ':''}${r.elo==='preparando'?'<b class="okt">RISCO ✓</b>':'<span style="color:#8a6d00">risco pend.</span>'}</span>${(()=>{ const t=tecNeedHTML(r.m); return t?`<span class="sm tneeds" onclick="event.stopPropagation()">${t}</span>`:''; })()}${robChkHTML(r.m)}</div>`).join('')}</div>`
+  :g.rows.map(r=>`<div class="frow ${r.elo==='preparando'?'ok':''}" onclick="openModel('${r.m.aba}')"><input type="checkbox" class="cfk" data-g="${gk}" data-aba="${r.m.aba}" data-cod="${esc(String(r.m.codigo||''))}" data-nm="${esc(r.m.nome)}" data-tec="${g.tec?g.tec.code:(g.livre?esc(g.name):'')}" data-livre="${g.livre?1:''}" data-q="${r.m.qt||''}" onclick="event.stopPropagation()"><span class="mc">${r.m.aba} · ${r.m.codigo||'—'}</span><span class="nm">${esc(r.m.nome.replace(/^\S+\s*[-·]?\s*/,''))}</span><span class="sm">${r.elo==='preparando'?'<b class="okt">RISCO ✓</b>':'risco pendente'}${r.m.qt?' · '+fmt(r.m.qt)+' pçs':''}${r.m.prazo?' · prazo '+dtBR(r.m.prazo):''}</span>${(()=>{ const t=tecNeedHTML(r.m); return t?`<span class="sm tneeds" onclick="event.stopPropagation()">${t}</span>`:''; })()}${robChkHTML(r.m)}</div>`).join('')):''}
     </div>`;}).join('');
   const autoTag=new Set(filaR.flatMap(r=>[r.m.aba,String(r.m.codigo||'')]));
   const manHtml=()=>{ const btn=`<div class="fg open"><div class="fgh" style="border-style:dashed;cursor:pointer" onclick="openAddFila()"><i class="noth"></i><div><b>＋ ADICIONAR À FILA</b><span>tecido + modelo, na mão · salvo na nuvem</span></div></div></div>`;
@@ -2070,7 +2083,7 @@ function renderListaOld(A){
 }
 function renderLista(A){
   if(FILTER==='ficha'||FILTER==='verificar'||FILTER==='fila'||Q) return renderListaOld(A);
-  return `<section class="panel" style="margin-bottom:12px;padding:12px 14px"><h3 style="margin:0 0 8px;font:800 12px var(--mono);letter-spacing:.12em;color:var(--indigo)">🔄 SINCRONIZAR <small style="font-weight:600;color:var(--ink2);letter-spacing:0">· planilha ROBERTO → linha do tempo CRIAÇÃO</small></h3>${syncRows(A)}</section>${fichaRows()}<details ${UI.listAll?'open':''} ontoggle="UI.listAll=this.open"><summary style="cursor:pointer;font:700 11px var(--mono);color:var(--ink2);padding:6px 0">▸ ver todos os modelos (${A.rows.length})</summary>${renderListaOld(A)}</details>`;
+  return `<section class="panel" style="margin-bottom:12px;padding:12px 14px"><h3 style="margin:0 0 8px;font:800 12px var(--mono);letter-spacing:.12em;color:var(--indigo)">🔄 SINCRONIZAR <small style="font-weight:600;color:var(--ink2);letter-spacing:0">· planilha ROBERTO → linha do tempo CRIAÇÃO</small></h3>${syncRows(A)}${(()=>{ const fz=lotesFuzzy(); return fz.length?`<div class="sm" style="margin-top:8px">🔗 <b>${fz.length}</b> lote(s) da planilha reconhecido(s) como o mesmo lote do ELO pela regra flexível (código igual · corte ≤ 21 dias · qtd/oficina/saída igual): ${fz.map(x=>`<b>${esc(String(x.l.modelo))}</b> (planilha ✂ ${dtBR(x.l.corte)} × ELO ✂ ${dtBR(x.d.corte)})`).join(' · ')} — abra a ficha e use <b>🔗 unificar</b> p/ fixar.</div>`:''; })()}</section>${dropDiffRows()}${fichaRows()}${baixaRows()}<details ${UI.listAll?'open':''} ontoggle="UI.listAll=this.open"><summary style="cursor:pointer;font:700 11px var(--mono);color:var(--ink2);padding:6px 0">▸ ver todos os modelos (${A.rows.length})</summary>${renderListaOld(A)}</details>`;
 }
 function semFichaRows(A){ const qq2=Q?Q.toUpperCase():''; if(!qq2) return ''; const sf=A.semFicha.filter(l=>String(l.modelo||'').toUpperCase().includes(qq2)||String(l.desc||'').toUpperCase().includes(qq2)||String(l.oficina||'').toUpperCase().includes(qq2)); if(!sf.length) return ''; return '<div class="empty" style="text-align:left;margin-top:10px"><b>⚠ '+sf.length+' lote(s) sem ficha na DEBORA</b></div><table class="tb"><tbody>'+sf.map(l=>'<tr><td class="mc">'+esc(l.modelo)+'</td><td>'+esc(l.desc||'')+'</td><td>'+fmt(l.qtd)+'</td><td>'+lotLine(l)+'</td></tr>').join('')+'</tbody></table>'; }
 
@@ -2172,7 +2185,9 @@ function fichaRows(){ const all=semFichaAll(); const me=isLucas(); const old=sem
 const dd=iso=>iso?String(iso).slice(8,10)+'/'+String(iso).slice(5,7):'';
 const firstWord=s=>String(s||'').trim().split(/[ ,\/]+/)[0]||'';
 const TEC_ICON={ok:['✓','tecido confirmado','ok'],livre:['✎','tecido manual (sem estoque)','lv'],multi:['⚠','vários candidatos de tecido — confirme na ficha','wn'],naoconf:['⚠','candidato não confirmado — a NF bate com um tecido da nuvem, mas ninguém confirmou na ficha','wn'],semcand:['✖','NF sem tecido na nuvem','er'],semnf:['','sem NF','']};
-function cardLots(r){ const m=r.m; return (r.lots||[]).filter(l=>!trazido(l)).concat(cevtLotsOf(m)); }
+function cardLots(r){ const m=r.m; const cl=cevtLotsOf(m); const pl=r.lots||[]; const out=[]; const used=new Set();
+  pl.forEach(l=>{ const c=cl.find(x=>trazHit(x.cloud,l)); if(c){ used.add(c.cloud.id); out.push({...c,real:c.real||l.real||null,saida:c.saida||l.saida||null,prev:c.prev||l.prev||null,oficina:c.oficina||l.oficina||'',corte:c.corte||l.corte||null,qtd:c.qtd||l.qtd||0,merged:true}); } else out.push(l); });
+  cl.forEach(c=>{ if(!used.has(c.cloud.id)) out.push(c); }); return out; }
 function cardInfo(r){ const m=r.m; const lots=cardLots(r); const l=lots.slice().sort((a,b)=>String(b.corte||'').localeCompare(String(a.corte||'')))[0]||null;
   const allReal=lots.length&&lots.every(x=>x.real); const real=allReal?lots.map(x=>x.real).sort().pop():''; const prev=lots.map(x=>x.prev).filter(Boolean).sort()[0]||'';
   const qc=qtCortOf(m); const ped=m.qtPedido!=null?m.qtPedido:m.qt; const tecs=tecidoOf(m); const t=tecs[0]; const sel=m.tecSel&&m.tecSel.tec?m.tecSel.tec:(t?t.code:''); const ti=sel?TEC.items.find(x=>x.code===sel):null; const ts=tecState(m);
@@ -2185,7 +2200,7 @@ function card(r){
     :`<b>${fmt(I.ped)}</b>${I.qc?` → <b>${fmt(I.qc)}</b>`:''} pçs${m.prazo?` · prazo <span class="${late?'late':''}">${dd(m.prazo)}</span>`:''}`;
   const l3=I.l?`✂ ${dd(I.corte)||'—'}${I.ofic?` · 🧵 ${esc(I.ofic)}${I.saida?' '+dd(I.saida):''}`:' · <span class="pale">não saiu</span>'}`:(m.fase==='Corte'?(m.risco?'✂ risco ✓ · pronto p/ cortar':'<span class="pale">✂ risco pendente</span>'):'<span class="pale">sem lote</span>');
   const l4=(m.fase==='Qualidade'||m.concl)?'':`<div class="m4">${I.sel?`${esc(I.sel)} ${esc((I.ti?I.ti.nome:'')||'').slice(0,18)}${I.ti?` · ${fmt(Math.round(I.ti.estoque))}m`:''}`:m.nf?`NF ${esc(m.nf)}`:'<span class="pale">🧵 sem tecido</span>'}</div>`;
-  const concl=(m.fase==='Qualidade'&&I.real&&isLucas()&&!m.concl)?`<button class="cq" onclick="event.stopPropagation();concluirAsk(['${m.aba}'])">✔ concluir</button>`:'';
+  const concl=((m.fase==='Qualidade'||m.fase==='Embalagem')&&I.real&&isLucas()&&!m.concl)?`<button class="cq" onclick="event.stopPropagation();concluirAsk(['${m.aba}'])">✔ concluir</button>`:'';
   return `<div class="card v2 ${m.foto?'hasph':''} ${typeof DMSEL!=='undefined'&&DMSEL===m.aba?'dsel':''}" data-aba="${m.aba}" onclick="dCardClick('${m.aba}')" title="${esc(cardTitle(I))}">
     ${m.foto?`<img class="th" src="${m.foto}" alt="">`:''}
     <div class="c1"><span class="mc">${m.aba}${m.codigo?` · ${m.codigo}`:''}${isRep(m.codigo)?'<small>REP</small>':''}</span><span style="display:flex;gap:4px;align-items:center">${msgsFor('mod:'+m.aba).length?`<span class="mbdg ${msgUnread('mod:'+m.aba).length?'unread':'okall'}">💬 ${msgsFor('mod:'+m.aba).length}</span>`:''}${ps.length?`<span class="bang" title="${ps.length} ponto(s)" onclick="event.stopPropagation();showProbs('${m.aba}')">!</span>`:''}${ic&&!(m.fase==='Qualidade'||m.concl)?`<span class="tw ${icl}" title="${esc(tt)}">${ic}</span>`:''}</span></div>
@@ -2204,13 +2219,13 @@ function listaHTML(rs,opts){ uiDef(); opts=opts||{}; const rows=rs.map(r=>({r,I:
   rows.sort((a,b)=>{ const A=val(a),B=val(b); return (typeof A==='number'?A-B:String(A).localeCompare(String(B),undefined,{numeric:true}))*UI.lsort.d; });
   const th=(k,l,c)=>`<th class="${UI.lsort.k===k?'s'+(UI.lsort.d>0?'':' desc'):''} ${c||''}" onclick="listSort('${k}')">${l}</th>`;
   const concl=!!opts.concl;
-  return `<div class="lwrap"><table class="tb lst"><thead><tr><th class="lph"></th>${th('aba','M')}${th('cod','CÓDIGO')}${th('nome','MODELO')}${th('ped','PED.','n')}${th('cort','CORT.','n')}${th('corte','✂ CORTE')}${th('ofic','OFICINA')}${th('saida','📦 SAÍDA')}${th('real','📥 ENTREGA')}${concl?th('term','CONCL.'):th('tec','TECIDO')}${concl?'':th('prog','PROG.')}<th></th></tr></thead><tbody>${rows.map(({r,I})=>{ const m=r.m; const [ic,tt]=TEC_ICON[I.ts]||['','']; return `<tr onclick="dCardClick('${m.aba}')"><td class="lph"><div class="lth ${m.foto?'':'none'}" ${m.foto?`onmouseenter="lpv(this,'${m.foto?m.aba:''}')" onmouseleave="lpvOff()" onclick="event.stopPropagation();fotoBig('${m.aba}')"`:''}>${m.foto?`<img src="${m.foto}" alt="">`:''}</div></td><td class="mc">${m.aba}</td><td class="mc">${esc(m.codigo||codOfM(m)||'—')}</td><td class="n" title="${esc(m.nome)}">${esc(m.nome.replace(/^\S+\s*[-·]?\s*/,'')||m.nome)}</td><td class="n r">${fmt(I.ped)}</td><td class="n r">${I.qc?fmt(I.qc):'—'}</td><td class="mo">${dd(I.corte)||'—'}</td><td class="mo">${esc(I.ofic)||'—'}</td><td class="mo">${dd(I.saida)||'—'}</td><td class="mo okc">${dd(I.real)||(I.lots.some(x=>x.real)?'<i>parcial</i>':'—')}</td>${concl?`<td class="mo okc">${dd(m.term)||'—'}</td>`:`<td class="mo" title="${esc((I.ti?I.ti.nome:'')+' · '+tt)}">${esc(I.sel)||'—'} ${ic}</td>`}${concl?'':`<td><span class="pbar"><i style="width:${m.prog||0}%"></i></span> <span class="mo">${m.prog||0}%</span></td>`}<td>${concl?(isLucas()?`<button class="tg" onclick="event.stopPropagation();reabrir('${m.aba}')">↩ reabrir</button>`:''):(m.fase==='Qualidade'&&I.real&&isLucas()?`<button class="tg" onclick="event.stopPropagation();concluirAsk(['${m.aba}'])">✔ concluir</button>`:'')}</td></tr>`; }).join('')}</tbody></table></div>`; }
+  return `<div class="lwrap"><table class="tb lst"><thead><tr><th class="lph"></th>${th('aba','M')}${th('cod','CÓDIGO')}${th('nome','MODELO')}${th('ped','PED.','n')}${th('cort','CORT.','n')}${th('corte','✂ CORTE')}${th('ofic','OFICINA')}${th('saida','📦 SAÍDA')}${th('real','📥 ENTREGA')}${concl?th('term','CONCL.'):th('tec','TECIDO')}${concl?'':th('prog','PROG.')}<th></th></tr></thead><tbody>${rows.map(({r,I})=>{ const m=r.m; const [ic,tt]=TEC_ICON[I.ts]||['','']; return `<tr onclick="dCardClick('${m.aba}')"><td class="lph"><div class="lth ${m.foto?'':'none'}" ${m.foto?`onmouseenter="lpv(this,'${m.foto?m.aba:''}')" onmouseleave="lpvOff()" onclick="event.stopPropagation();fotoBig('${m.aba}')"`:''}>${m.foto?`<img src="${m.foto}" alt="">`:''}</div></td><td class="mc">${m.aba}</td><td class="mc">${esc(m.codigo||codOfM(m)||'—')}</td><td class="n" title="${esc(m.nome)}">${esc(m.nome.replace(/^\S+\s*[-·]?\s*/,'')||m.nome)}</td><td class="n r">${fmt(I.ped)}</td><td class="n r">${I.qc?fmt(I.qc):'—'}</td><td class="mo">${dd(I.corte)||'—'}</td><td class="mo">${esc(I.ofic)||'—'}</td><td class="mo">${dd(I.saida)||'—'}</td><td class="mo okc">${dd(I.real)||(I.lots.some(x=>x.real)?'<i>parcial</i>':'—')}</td>${concl?`<td class="mo okc">${dd(m.term)||'—'}</td>`:`<td class="mo" title="${esc((I.ti?I.ti.nome:'')+' · '+tt)}">${esc(I.sel)||'—'} ${ic}</td>`}${concl?'':`<td><span class="pbar"><i style="width:${m.prog||0}%"></i></span> <span class="mo">${m.prog||0}%</span></td>`}<td>${concl?(isLucas()?`<button class="tg" onclick="event.stopPropagation();reabrir('${m.aba}')">↩ reabrir</button>`:''):((m.fase==='Qualidade'||m.fase==='Embalagem')&&I.real&&isLucas()?`<button class="tg" onclick="event.stopPropagation();concluirAsk(['${m.aba}'])">✔ concluir</button>`:'')}</td></tr>`; }).join('')}</tbody></table></div>`; }
 function lpv(el,aba){ const m=DEB.models.find(x=>x.aba===aba); if(!m||!m.foto||window.innerWidth<980) return; let pv=document.getElementById('lpv'); if(!pv){ pv=document.createElement('div'); pv.id='lpv'; document.body.appendChild(pv); }
   const r=el.getBoundingClientRect(); pv.innerHTML=`<img src="${m.foto}" alt=""><div>${m.aba} · ${esc(m.codigo||codOfM(m)||'')}</div>`; pv.style.display='block'; pv.style.left=(r.right+10)+'px'; pv.style.top=Math.max(6,Math.min(r.top,window.innerHeight-300))+'px'; }
 function lpvOff(){ const pv=document.getElementById('lpv'); if(pv) pv.style.display='none'; }
 function fotoBig(aba){ const m=DEB.models.find(x=>x.aba===aba); if(!m||!m.foto) return; openMod(`${m.aba} · ${esc(m.codigo||'')}`,`<div style="text-align:center"><img src="${(m.cro&&CROIMG[m.cro])||m.foto}" style="max-width:100%;max-height:78vh;border-radius:8px" alt=""></div>`,'',true); }
 /* ---- ✔ concluir (QUALIDADE → CONCLUÍDO) ---- */
-function entreguesDe(rs){ return rs.filter(r=>r.m.fase==='Qualidade'&&!r.m.concl&&cardInfo(r).real); }
+function entreguesDe(rs){ return rs.filter(r=>(r.m.fase==='Qualidade'||r.m.fase==='Embalagem')&&!r.m.concl&&cardInfo(r).real); }
 function concluirAsk(abas){ if(!isLucas()) return; const rows=abas.map(a=>{ const m=DEB.models.find(x=>x.aba===a); const r={m,lots:lotsOf(m).lots}; return {m,I:cardInfo(r)}; }).filter(x=>x.m&&!x.m.concl);
   if(!rows.length) return; openMod(`✔ CONCLUIR ${rows.length} modelo(s)?`,`<div class="sm" style="margin-bottom:8px">Marca 6 QUALIDADE e 7 EMBALAGEM como ✓ <b>auto</b> com a data de entrega da planilha, fecha o modelo (<b>concluído</b>, término = entrega) e registra no log. Reversível em ✅ CONCLUÍDO → ↩ reabrir.</div><ul class="cl-list">${rows.map(x=>`<li><b>${x.m.aba} · ${esc(x.m.codigo||codOfM(x.m)||'')}</b> ${esc(x.m.nome.replace(/^\S+\s*[-·]?\s*/,''))} — entregue ${dtBR(x.I.real)||'(sem data · hoje)'}</li>`).join('')}</ul><div class="acts"><button class="btn" onclick="concluirRun(${JSON.stringify(rows.map(x=>x.m.aba)).replace(/"/g,'&quot;')})">✔ CONCLUIR</button><button class="btn sec" onclick="closeMod()">CANCELAR</button></div>`,'',true); }
 async function concluirRun(abas){ closeMod(); if(!isLucas()) return; pgShow('✔ concluindo…'); let n=0;
@@ -2222,9 +2237,9 @@ async function reabrir(aba){ if(!isLucas()) return; const ok=await tlWrite(aba,d
 /* ---- ✅ CONCLUÍDO (trilho + vista) ---- */
 UI.cm=UI.cm||'todos'; UI.cq=UI.cq||'';
 function conclRows(){ return DEB.models.filter(m=>m.concl&&!m.descartado).map(m=>({m,lots:lotsOf(m).lots,elo:'',alert:null})); }
-function conclRailBtn(){ const rs=conclRows(); const pcs=rs.reduce((s,r)=>s+(r.m.qt||0),0); return `<button class="brc done" aria-selected="${DFASE==='concl'}" onclick="DFASE='concl';DMSEL=null;render()"><span class="ph">✅ CONCLUÍDO</span><div class="big">${rs.length}</div><div class="pcs">${fmt(pcs)} pçs · histórico</div></button>`; }
+function conclRailBtn(){ const rs=conclRows(); const pcs=rs.reduce((s,r)=>s+qtEff(r.m),0); return `<button class="brc done" aria-selected="${DFASE==='concl'}" onclick="DFASE='concl';DMSEL=null;render()"><span class="ph">✅ CONCLUÍDO</span><div class="big">${rs.length}</div><div class="pcs">${fmt(pcs)} pçs · histórico</div></button>`; }
 function conclWideHTML(lanes,of){
-  const railK=lanes.map(fz=>{ const r2=of(fz); const pcs=r2.reduce((s,r)=>s+(r.m.qt||0),0); return `<button class="brc ${fz==='Corte'?'gold':''}" aria-selected="false" onclick="DFASE='${fz}';DMSEL=null;render()"><span class="ph">${fz.toUpperCase()}</span><div class="big">${r2.length}</div><div class="pcs">${fmt(pcs)} pçs</div></button>`; }).join('');
+  const railK=lanes.map(fz=>{ const r2=of(fz); const pcs=r2.reduce((s,r)=>s+qtEff(r.m),0); return `<button class="brc ${fz==='Corte'?'gold':''}" aria-selected="false" onclick="DFASE='${fz}';DMSEL=null;render()"><span class="ph">${fz.toUpperCase()}</span><div class="big">${r2.length}</div><div class="pcs">${fmt(pcs)} pçs</div></button>`; }).join('');
   return `<div class="bwrap tw ${DMSEL?'has3':''} fs${FSZ}"><nav class="brail">${croRailBtn()}${railK}${conclRailBtn()}${descRailBtn()}</nav><div class="bmid">${conclListHTML()}</div>${DMSEL?`<aside class="bficha tficha"><button class="x tfx" onclick="DMSEL=null;render()">✕</button>${modFichaHTML(DMSEL)||''}</aside>`:''}</div>`; }
 function conclListHTML(){ uiDef(); const all=conclRows(); const mon=iso=>iso?String(iso).slice(5,7)+'/'+String(iso).slice(2,4):'—'; const months=[...new Set(all.map(r=>mon(r.m.term)))].sort((a,b)=>(b.slice(3)+b.slice(0,2)).localeCompare(a.slice(3)+a.slice(0,2)));
   const q=(UI.cq||'').toLowerCase(); const rs=all.filter(r=>(UI.cm==='todos'||mon(r.m.term)===UI.cm)&&(!q||(r.m.aba+' '+(r.m.codigo||'')+' '+r.m.nome).toLowerCase().includes(q))).sort((a,b)=>String(b.m.term||'').localeCompare(String(a.m.term||'')));
@@ -2247,7 +2262,7 @@ async function fhSave(aba,k,v){ INLINE_EDIT=false; const m=DEB.models.find(x=>x.
 /* ---- override de lote (planilha do Roberto) · config/codefix.lot ---- */
 let LOTFIX={};
 function lotKey(l){ const cod=codNorm(l.modeloOrig||l.modelo); const corte=(l.orig&&('corte' in l.orig))?l.orig.corte:(l.corte||''); return cod+'|'+corte; }
-function lotApplyFix(r){ const F=['qtd','oficina','saida','real','corte','prev']; (r.lots||[]).forEach(l=>{ if(l.orig){ F.forEach(f=>{ if(f in l.orig){ l[f]=l.orig[f]; } }); delete l.orig; delete l.ov; }
+function lotApplyFix(r){ try{ custoMarkExt(r&&r.custo); }catch(e){} const F=['qtd','oficina','saida','real','corte','prev']; (r.lots||[]).forEach(l=>{ if(l.orig){ F.forEach(f=>{ if(f in l.orig){ l[f]=l.orig[f]; } }); delete l.orig; delete l.ov; }
   const o=LOTFIX[lotKey(l)]; if(!o) return; l.orig={}; F.forEach(f=>{ if(o[f]==null||o[f]==='') return; l.orig[f]=l[f]; l[f]=f==='qtd'?+o[f]:o[f]; l.ov=true; }); }); }
 async function lotfixSet(key,f,val,was){ if(!isLucas()) return; const map=JSON.parse(JSON.stringify(LOTFIX)); const e=map[key]||{}; if(val===''||val==null){ delete e[f]; delete e['_'+f]; } else { e[f]=f==='qtd'?+val:val; e['_'+f]=was==null?'':was; e.by=whoName(); e.at=new Date().toISOString(); } if(Object.keys(e).filter(k=>!/^_|^by$|^at$/.test(k)).length) map[key]=e; else delete map[key];
   try{ await FB.setDoc(FB.doc(FB.db,'config','codefix'),{lot:map},{merge:true}); LOTFIX=map; lotApplyFix(ROB); toast(val===''?'↩ override removido — volta ao número da planilha':'☁ override salvo (vale a cada drop da planilha)'); render(); }catch(err){ toast('⚠ '+(err&&(err.message||err.code)),6000); } }
@@ -2257,9 +2272,181 @@ function lotOvSave(key,f,v){ INLINE_EDIT=false; const l=(ROB.lots||[]).find(x=>l
 function lotOvCell(l,f,shown){ const key=lotKey(l); const o=LOTFIX[key]||{}; const me=isLucas(); const ov=l.orig&&(f in l.orig); const planV=ov?l.orig[f]:l[f]; const changed=ov&&o['_'+f]!=null&&String(o['_'+f])!==String(planV||'');
   const fmtV=x=>/saida|real|corte|prev/.test(f)?(dtBR(x)||'—'):(f==='qtd'?(x?fmt(x):'—'):(x||'—'));
   return `<span class="ovc ${me?'ed':''}" ${me?`onclick="event.stopPropagation();lotOvEdit('${esc(key)}','${f}',this,'${esc(String(l[f]||''))}')"`:''} title="${me?'clique p/ corrigir (override)':''}">${shown}</span>${ov?`<span class="src ov" title="planilha: ${esc(fmtV(planV))}${changed?' · Roberto mudou depois':''}">✎ ${esc(fmtV(planV))}${changed?' <b class="late">⚠</b>':''}</span>${me?`<button class="ovx" title="remover override" onclick="event.stopPropagation();lotfixSet('${esc(key)}','${f}','')">✕</button>`:''}`:''}`; }
-function lotLineHTML(l){ return `<div class="lot ${l.ov?'ov':''}"><div class="mc">${esc(l.modelo)} · ${lotOvCell(l,'qtd',l.qtd?fmt(l.qtd)+' pçs':'— pçs')}${l.ov?'<span class="src ov2">override</span>':''}</div><div class="tl">
+function lotLineHTML(l){ return `<div class="lot ${l.ov?'ov':''}"><div class="mc">${esc(l.modelo)} · ${lotOvCell(l,'qtd',l.qtd?fmt(l.qtd)+' pçs':'— pçs')}${l.ov?'<span class="src ov2">override</span>':''}${l.cloud?'':oficPagBadge(l)}</div><div class="tl">
       <span class="${l.corte?'d':''}"><b>corte</b>${lotOvCell(l,'corte',dtBR(l.corte)||'—')}</span><span class="${l.saida?'d':''}"><b>saída</b>${lotOvCell(l,'saida',dtBR(l.saida)||'—')} · ${lotOvCell(l,'oficina',esc(l.oficina||'—'))}</span><span class="${l.real?'d':l.prev&&l.prev<TODAY?'late':''}"><b>chegada</b>${l.real?lotOvCell(l,'real',dtBR(l.real)):lotOvCell(l,'real',l.prev?'prev. '+dtBR(l.prev):'—')}</span></div>
       ${l.tecido?`<div class="sm">tecido: ${esc(l.tecido)}</div>`:''}${l.obs?`<div class="sm">${esc(l.obs)}</div>`:''}</div>`; }
+
+/* ===== v9.31h · lote da planilha × lote da nuvem: reconhecer o MESMO lote (evita contar 2×) ===== */
+function lotSameFuzzy(d,l){ /* nuvem (d) e planilha (l) são o mesmo lote? — usado quando a chave exata (xref) não bate */
+  if(!d||!l||!l.corte) return false; if(codNorm(fixCod(d.cod||''))!==codNorm(fixCod(l.modelo))) return false;
+  const dc=d.corte||'', lc=l.corte||''; let near=false; try{ near=!!dc&&!!lc&&Math.abs(daysBetween(dc,lc))<=21; }catch(e){ near=dc===lc; }
+  if(!near) return false;
+  const qEq=(+d.pcs||0)===(+l.qtd||0); const oEq=d.env&&l.oficina&&String(d.env.oficina||'').trim().toUpperCase()===String(l.oficina||'').trim().toUpperCase(); const sEq=d.env&&l.saida&&String(d.env.saida)===String(l.saida);
+  return qEq||oEq||sEq; }
+function trazHit(d,l){ const x=d&&d.xref; if(!l) return false;
+  if(x){ if(codNorm(fixCod(x.modelo))!==codNorm(fixCod(l.modelo))) return false;
+    if(String(x.corte||'')===String(l.corte||'')) return true;            /* v9.31h: saída não entra mais na chave */ }
+  return lotSameFuzzy(d,l); }
+function lotesFuzzy(){ /* planilha × nuvem casados só pela regra flexível — candidatos a "unificar" */
+  const out=[]; (ROB.lots||[]).forEach(l=>{ if(!l.corte) return; const exact=CEVT.find(d=>d.xref&&codNorm(fixCod(d.xref.modelo))===codNorm(fixCod(l.modelo))&&String(d.xref.corte||'')===String(l.corte||'')); if(exact) return;
+    const fz=CEVT.find(d=>lotSameFuzzy(d,l)); if(fz) out.push({l,d:fz}); }); return out; }
+async function lotUnificar(cid,modelo,corte,saida){ if(!isLucas()) return; try{ const d0=CEVT.find(x=>x.id===cid); const l0=(ROB.lots||[]).find(l=>String(l.modelo)===String(modelo)&&String(l.corte||'')===String(corte||'')); const patch={xref:{modelo:String(modelo||''),corte:corte||null,saida:saida||null}}; if(d0&&l0&&l0.real&&!(d0.chegadas&&d0.chegadas.length)&&!d0.cheg) patch.chegadas=[{id:'PLAN',data:l0.real,qtd:d0.pcs||0,def:0,retrab:false,legado:true,by:'planilha'}]; await FB.setDoc(FB.doc(FB.db,'cortes',cid),patch,{merge:true}); const d=CEVT.find(x=>x.id===cid); if(d){ d.xref=patch.xref; if(patch.chegadas) d.chegadas=patch.chegadas; } toast('🔗 lote unificado — planilha e ELO agora são o mesmo lote'); render(); }catch(err){ toast('⚠ '+(err&&(err.message||err.code)),6000); } }
+function lotCloudLineHTML(d,l){ /* lote da nuvem na ficha: casado (l) ou extra */
+  const ch=(d.chegadas||[]).map(c=>c.data).filter(Boolean).sort().pop()||''; const fz=l&&!(d.xref&&String(d.xref.corte||'')===String(l.corte||''));
+  return `<div class="lot cloud ${l?'same':''}"><div class="mc">${esc(d.cod||d.aba)} · ${fmt(d.pcs||0)} pçs <span class="src elo">ELO${d.who?' · '+esc(d.who):''}</span>${l?`<span class="src ok2">= mesmo lote da planilha</span>${fz&&isLucas()?` <button class="tg" style="padding:1px 7px;font-size:9.5px" onclick="event.stopPropagation();lotUnificar('${esc(d.id)}','${esc(String(l.modelo))}','${l.corte||''}','${l.saida||''}')">🔗 unificar</button>`:''}`:'<span class="src ov">só no ELO — conta à parte</span>'}</div>
+    <div class="tl"><span class="${d.corte?'d':''}"><b>corte</b>${dtBR(d.corte)||'—'}</span><span class="${d.env&&d.env.saida?'d':''}"><b>saída</b>${d.env?dtBR(d.env.saida)||'—':'—'}${d.env&&d.env.oficina?' · '+esc(d.env.oficina):''}</span><span class="${ch?'d':''}"><b>chegada</b>${ch?dtBR(ch):(d.env&&d.env.prev?'prev. '+dtBR(d.env.prev):'—')}</span></div></div>`; }
+function lotBoxHTML(r){ const m=r.m; const cl=cevtLotsOf(m).map(x=>x.cloud); const pl=r.lots||[];
+  const used=new Set(); const rows=pl.map(l=>{ const d=cl.find(x=>trazHit(x,l)); if(d) used.add(d.id); return lotLineHTML(l)+(d?lotCloudLineHTML(d,l):''); });
+  cl.filter(d=>!used.has(d.id)).forEach(d=>rows.push(lotCloudLineHTML(d,null)));
+  return rows.join(''); }
+
+/* ===== v9.32a · estado derivado: a linha do tempo de produção vem da planilha do Roberto (e lotes ELO congelados) ===== */
+const PROD_RE={design:/design/i,amostra:/amostra/i,materiais:/materiais/i,corte:/^corte$/i,costura:/costura/i,qual:/qualidade/i,emb:/embalagem/i};
+let DERIVE_DIRTY=new Set(), __derT=null;
+function defOfModel(m){ /* defeitos: OFICINA.xlsx (TOTAL DEF) + chegadas ELO */
+  const k=codNorm(fixCod(m.codigo||codOfM(m)||'')); let n=0;
+  if(k) (ROB.ofic||[]).forEach(o=>{ if(codNorm(fixCod(o.modelo))===k) n+=(+o.def||0); });
+  cevtLotsOf(m).forEach(c=>{ (c.cloud&&c.cloud.chegadas||[]).forEach(x=>n+=(+x.def||0)); });
+  return n; }
+function oficRetrab(m){ const k=codNorm(fixCod(m.codigo||codOfM(m)||'')); return !!k&&(ROB.ofic||[]).some(o=>codNorm(fixCod(o.modelo))===k&&/RETORNO|RETRAB/i.test(o.status||'')); }
+function deriveModel(m){ /* devolve true se mudou algo */
+  if(!m||!(m.items||[]).length||m.descartado||m.concl) return false;   /* concluído: não se toca */
+  const r={m,lots:lotsOf(m).lots}; const L=cardLots(r); const has=L.length>0; let ch=false;
+  const corte=L.map(l=>l.corte).filter(Boolean).sort()[0]||TODAY; const saida=L.map(l=>l.saida).filter(Boolean).sort()[0]||'';
+  const allReal=has&&L.every(l=>l.real); const real=allReal?L.map(l=>l.real).sort().pop():''; const semAmostra=L.some(l=>/SEM AMOSTRA/i.test(l.status||''));
+  const def=has?defOfModel(m):0; const retrab=has&&oficRetrab(m);
+  const its=m.items; const et=re=>its.filter(i=>re.test(String(i.etapa||'')));
+  const on=(i,d,mid)=>{ if(tlDone(i)&&!mid) return; if(mid){ if(tlDone(i)) return; if(!/and/i.test(i.status||'')||!i.auto){ i.status='Em andamento'; i.auto='plan'; ch=true; } return; } i.status='Concluído'; i.data=d||TODAY; i.auto='plan'; ch=true; };
+  const off=i=>{ if(i.auto==='plan'){ i.status=''; i.data=''; delete i.auto; ch=true; } };
+  if(has){
+    [PROD_RE.design,PROD_RE.amostra,PROD_RE.materiais,PROD_RE.corte].forEach(re=>et(re).forEach(i=>on(i,corte)));           /* cortado ⇒ etapas anteriores feitas */
+    const cs=et(PROD_RE.costura);
+    cs.filter(i=>/SAIDA/i.test(i.item)).forEach(i=>saida?on(i,saida):off(i));
+    cs.filter(i=>/AMOSTRA/i.test(i.item)).forEach(i=>real?on(i,real):(saida?on(i,'',true):off(i)));
+    cs.filter(i=>/RECEBIMENTO/i.test(i.item)).forEach(i=>real?on(i,real):(retrab||L.some(l=>l.real)?on(i,'',true):off(i)));
+    cs.filter(i=>/APROVADO/i.test(i.item)).forEach(i=>real?on(i,real):off(i));
+    /* v9.32b: QUALIDADE e EMBALAGEM nunca são marcadas pela planilha — a decisão final (✔ concluir) é do Lucas */
+    et(PROD_RE.qual).forEach(off); et(PROD_RE.emb).forEach(off);
+  } else {
+    [PROD_RE.design,PROD_RE.amostra,PROD_RE.materiais,PROD_RE.corte,PROD_RE.costura,PROD_RE.qual,PROD_RE.emb].forEach(re=>et(re).forEach(off));   /* lote sumiu ⇒ só o que era da planilha volta */
+  }
+  m.__def=def; m.__retrab=retrab; m.__semAmostra=semAmostra;
+  const es=tlEtapas(m);
+  const prog=tlProg(m); if(prog!==m.prog){ m.prog=prog; ch=true; }
+  if(!m.concl){ const ci=tlCurIdx(m); const f=es.length?tlFaseOf(es[ci].e):''; if(f&&f!==m.fase){ m.fase=f; ch=true; } }
+  if(ch){ DERIVE_DIRTY.add(m.aba); m.__derivedAt=Date.now(); }
+  return ch; }
+function deriveAll(){ let n=0; try{ DEB.models.forEach(m=>{ if(deriveModel(m)) n++; }); }catch(e){ console.warn('derive',e); } if(n&&isLucas()&&FBUSER){ clearTimeout(__derT); __derT=setTimeout(derivePersist,1500); } return n; }
+async function derivePersist(){ if(!isLucas()||!FBUSER||!DERIVE_DIRTY.size) return; const abas=[...DERIVE_DIRTY]; DERIVE_DIRTY=new Set();
+  try{ for(let i=0;i<abas.length;i+=40){ const b=FB.writeBatch(FB.db); abas.slice(i,i+40).forEach(a=>{ const m=DEB.models.find(x=>x.aba===a); if(!m) return; const items=(m.items||[]).map(it=>{ const o={...it}; Object.keys(o).forEach(k=>{ if(k.startsWith('__')) delete o[k]; }); return o; });
+      const log=[{at:new Date().toISOString(),who:'planilha',t:'🔄 estado derivado da planilha (v9.32)'}].concat((m.log||[]).filter(x=>!/estado derivado/.test(x.t||'')).slice(0,40));
+      b.set(FB.doc(FB.db,'elo_deb',a),{items,fase:m.fase,prog:m.prog,log},{merge:true}); }); await b.commit(); }
+    if(abas.length) console.log('derive: persistido',abas.length); }catch(e){ console.warn('derivePersist',e); abas.forEach(a=>DERIVE_DIRTY.add(a)); } }
+function isProdItem(m,it){ const e=String(it.etapa||''); const has=cardLots({m,lots:lotsOf(m).lots}).length>0; if(!has) return false; return PROD_RE.corte.test(e)||PROD_RE.costura.test(e)||it.auto==='plan'; }
+
+/* ===== v9.32d · tecido ↔ corte: baixa automática do estoque pelos metros do lote (CUSTO.xlsx) · pagamento OFICINA.xlsx · custo incompleto ===== */
+let BAIXA={};   /* config/codefix.baixa · { "cod|corte": {t,m,at,by,mov} } */
+let BAIXA_DESDE='2026-12-15';   /* config/codefix.baixaDesde · lotes cortados antes já foram baixados à mão */
+async function baixaDesdeEd(){ if(!isLucas()) return; const v=prompt('Baixar estoque pelos lotes cortados a partir de (AAAA-MM-DD):',BAIXA_DESDE); if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v)) return; BAIXA_DESDE=v; try{ await FB.setDoc(FB.doc(FB.db,'config','codefix'),{baixaDesde:v},{merge:true}); }catch(e){} render(); }
+function baixaKey(c){ return codNorm(fixCod(c.modeloOrig||c.modelo))+'|'+(c.corte||'')+(c.ext?'|x'+c.ext:''); }
+function tecDoLote(c){ /* tecido T p/ a linha de CUSTO: tecSel da ficha → NF única → nome · linha extra: tecs2 da ficha por NF/nome */
+  const m=modOfCod(c.modelo);
+  if(c.ext&&m){ const nz=s=>String(s||'').toLowerCase().replace(/[^0-9a-z]/g,''); const ex=tecs2Of(m).map(x=>TDOCS.find(t=>t.code===x.tec)).filter(Boolean); const byNf=c.nf?ex.filter(t=>t.nf&&nfMatch(c.nf,t.nf)):[]; if(byNf.length===1) return {t:byNf[0],como:'ficha·extra NF'}; const byNm=c.tecido?ex.filter(t=>nz(t.nome)===nz(c.tecido)):[]; if(byNm.length===1) return {t:byNm[0],como:'ficha·extra nome'}; } if(m&&m.tecSel&&m.tecSel.tec&&!m.tecSel.livre){ const t=TDOCS.find(x=>x.code===m.tecSel.tec); if(t) return {t,como:'ficha'}; }
+  if(c.nf){ const ts=TDOCS.filter(t=>t.nf&&nfMatch(c.nf,t.nf)); if(ts.length===1) return {t:ts[0],como:'NF'}; if(ts.length>1) return {t:null,como:'NF ambígua ('+ts.map(x=>x.code).join(', ')+')'}; }
+  if(c.tecido){ const nz=s=>String(s||'').toLowerCase().replace(/[^0-9a-z]/g,''); const ts=TDOCS.filter(t=>nz(t.nome)===nz(c.tecido)); if(ts.length===1) return {t:ts[0],como:'nome'}; }
+  return {t:null,como:'sem tecido'}; }
+function baixaPend(){ /* linhas de CUSTO recentes que ainda não baixaram + motivo */
+  const out=[]; (ROB.custo||[]).forEach(c=>{ if(!c.corte||c.corte<BAIXA_DESDE) return; const k=baixaKey(c); if(BAIXA[k]) return; const m=+c.mlote||0; const {t,como}=tecDoLote(c);
+    out.push({k,c,m,t,como,ok:!!(t&&m>0),insuf:!!(t&&m>0&&t.estoque<m),motivo:!m?'sem metros (consumo/qtd) na CUSTO':(!t?como:(t.estoque<m?`estoque ${tfmt(t.estoque,1)}m < lote ${tfmt(m,1)}m — confirmar ESGOTADO`:''))}); }); return out; }
+async function baixaApply(keys,quiet){ if(!isLucas()||!FBUSER) return 0; const pend=baixaPend().filter(p=>p.ok&&(!keys||keys.includes(p.k))); if(!pend.length) return 0; let n=0; const map={...BAIXA};
+  try{ for(const p of pend){ const t=TDOCS.find(x=>x.code===p.t.code); const antes=+t.estoque||0; const depois=Math.round(Math.max(0,antes-p.m)*100)/100; const real=Math.round((antes-depois)*100)/100;
+      const mv={id:'PRD_'+p.k.replace(/[^0-9A-Za-z]/g,'_'),code:t.code,delta:-real,antes,depois,motivo:`produção${p.c.ext?' · '+(p.como.includes('extra')?'tecido extra':'linha '+(p.c.ext+1)):''} · ${p.c.modelo} · ${tfmt(p.m,1)}m (CUSTO.xlsx ✂ ${dtBR(p.c.corte)})${real<p.m?' · ESGOTADO confirmado por '+whoName()+' (tinha '+tfmt(antes,1)+'m · diferença '+tfmt(p.m-real,1)+'m)':''}`,at:new Date().toISOString(),by:'planilha'};
+      t.estoque=depois; t.usado=Math.round(((t.usado||0)+real)*100)/100; t.status=t.estoque>0?'estoque':'esgotado'; t.updatedAt=mv.at; t.updatedBy=whoName();
+      const b=FB.writeBatch(FB.db); b.set(FB.doc(FB.db,'movs',mv.id),mv); b.set(FB.doc(FB.db,'tecidos',t.code),{estoque:t.estoque,usado:t.usado,status:t.status,updatedAt:t.updatedAt,updatedBy:t.updatedBy},{merge:true});
+      map[p.k]={t:t.code,m:real,at:mv.at,by:whoName(),mov:mv.id,falta:real<p.m?Math.round((p.m-real)*100)/100:0}; b.set(FB.doc(FB.db,'config','codefix'),{baixa:map},{merge:true}); await b.commit(); BAIXA=map; n++; }
+    try{ TEC.items=TDOCS.slice(); }catch(e){} if(!quiet) toast(`🧵 ${n} baixa(s) de tecido pela produção`,5000); }
+  catch(err){ toast('⚠ baixa: '+(err&&(err.message||err.code)),6000); }
+  return n; }
+async function baixaUndo(k){ if(!isLucas()) return; const b0=BAIXA[k]; if(!b0) return; const t=TDOCS.find(x=>x.code===b0.t); if(!t) return;
+  try{ t.estoque=Math.round(((+t.estoque||0)+b0.m)*100)/100; t.usado=Math.round(Math.max(0,(t.usado||0)-b0.m)*100)/100; t.status=t.estoque>0?'estoque':'esgotado'; const map={...BAIXA}; delete map[k];
+    const b=FB.writeBatch(FB.db); b.set(FB.doc(FB.db,'tecidos',t.code),{estoque:t.estoque,usado:t.usado,status:t.status},{merge:true}); b.delete(FB.doc(FB.db,'movs',b0.mov)); b.set(FB.doc(FB.db,'config','codefix'),{baixa:map},{merge:true}); await b.commit(); BAIXA=map; try{ TEC.items=TDOCS.slice(); }catch(e){} toast('↩ baixa desfeita · '+t.code+' +'+tfmt(b0.m,1)+'m'); render(); }
+  catch(err){ toast('⚠ '+(err&&(err.message||err.code)),6000); } }
+function baixaRows(){ const pend=baixaPend(); const ok=pend.filter(p=>p.ok), bad=pend.filter(p=>!p.ok); const done=Object.entries(BAIXA).sort((a,b)=>String(b[1].at).localeCompare(String(a[1].at))).slice(0,12);
+  if(!pend.length&&!done.length) return '';
+  return `<section class="panel" style="margin-bottom:12px;padding:12px 14px"><h3 style="margin:0 0 8px;font:800 12px var(--mono);letter-spacing:.12em;color:var(--indigo)">🧵 TECIDO × CORTE <small style="font-weight:600;color:var(--ink2);letter-spacing:0">· metros do lote (CUSTO.xlsx) saem do estoque do tecido · ${pend.length} pendente(s)</small></h3>
+  <div class="sync-bar"><button class="btn mini" ${ok.length&&isLucas()?'':'disabled'} onclick="baixaApply().then(()=>render())">🧵 BAIXAR ESTOQUE (${ok.length})</button><span class="sm">tecido = o confirmado na ficha, senão a NF da CUSTO, senão o nome · linha extra da CUSTO (mesmo modelo+data) = tecido extra da ficha · 1 baixa por lote·tecido · estoque insuficiente só com confirmação · reversível ↩ · corte ≥ ${dtBR(BAIXA_DESDE)}${isLucas()?` <button class="tg" onclick="baixaDesdeEd()">✎</button>`:''}</span></div>
+  ${pend.length?`<table class="tb sync"><thead><tr><th>lote</th><th>metros</th><th>tecido</th><th>estoque</th><th>situação</th><th></th></tr></thead><tbody>${pend.map(p=>`<tr><td class="mc">${esc(String(p.c.modelo))}<div class="sm">✂ ${dtBR(p.c.corte)} · ${p.c.qtd||'—'} pçs</div></td><td class="mo">${p.m?tfmt(p.m,1)+'m':'—'}</td><td class="mo">${p.t?esc(p.t.code)+' <span class="sm">'+esc(p.t.nome.slice(0,18))+'</span><span class="src">'+p.como+'</span>':'<span class="late">'+esc(p.como)+'</span>'}</td><td class="mo">${p.t?tfmt(p.t.estoque,1)+'m':'—'}</td><td class="sm">${p.ok?(p.motivo?'<span class="late">⚠ '+esc(p.motivo)+'</span>':'<span class="okc">pronto · automático no drop</span>'):'<span class="late">'+esc(p.motivo)+'</span>'}</td><td>${p.ok&&isLucas()?`<button class="tg" onclick="${p.insuf?`if(confirm('${esc(p.t.code)}: estoque ${tfmt(p.t.estoque,1)}m < lote ${tfmt(p.m,1)}m. Marcar ESGOTADO e registrar a diferença?')) `:''}baixaApply(['${esc(p.k)}']).then(()=>render())">${p.insuf?'esgotar':'baixar'}</button>`:(p.t?'':`<button class="tg" onclick="openModel('${(modOfCod(p.c.modelo)||{}).aba||''}')">ficha</button>`)}</td></tr>`).join('')}</tbody></table>`:'<div class="sm">✓ nada pendente</div>'}
+  ${done.length?`<details><summary style="cursor:pointer;font:700 11px var(--mono);color:var(--ink2);padding:6px 0">▸ últimas baixas · ${Object.keys(BAIXA).length}</summary><div class="sm" style="padding:4px 0 8px">${done.map(([k,b])=>`<span style="display:inline-block;margin:2px 8px 2px 0">${esc(k.split('|')[0])} → ${esc(b.t)} −${tfmt(b.m,1)}m${b.falta?' <span class="late">(faltou '+tfmt(b.falta,1)+'m)</span>':''} ${isLucas()?`<button class="tg" style="padding:1px 6px" onclick="baixaUndo('${esc(k)}')">↩</button>`:''}</span>`).join('')}</div></details>`:''}</section>`; }
+/* ---- OFICINA.xlsx: pagamento por lote / por oficina ---- */
+function oficPag(l){ const k=codNorm(fixCod(l.modeloOrig||l.modelo)); const rows=(ROB.ofic||[]).filter(o=>codNorm(fixCod(o.modelo))===k&&(!l.qtd||!o.qtd||+o.qtd===+l.qtd||rows_len1(k))); const o=rows[0]; if(!o) return null; return {status:o.status||'',valor:+o.valor||((+o.rs||0)*(+o.qtd||0)),rs:+o.rs||0,def:+o.def||0,pago:/PAGO/.test(o.status||''),apagar:/A PAGAR/.test(o.status||'')}; }
+function rows_len1(k){ return (ROB.ofic||[]).filter(o=>codNorm(fixCod(o.modelo))===k).length===1; }
+function oficPagResumo(){ const r={}; (ROB.ofic||[]).forEach(o=>{ if(!o.oficina) return; const p=r[o.oficina]=r[o.oficina]||{apagar:0,pago:0,n:0}; const v=+o.valor||((+o.rs||0)*(+o.qtd||0)); if(/A PAGAR/.test(o.status||'')){ p.apagar+=v; p.n++; } else if(/PAGO/.test(o.status||'')) p.pago+=v; }); return r; }
+function oficPagBadge(l){ const p=oficPag(l); if(!p) return ''; const v=p.valor?` R$ ${p.valor.toLocaleString('pt-BR',{minimumFractionDigits:2})}`:''; return p.pago?`<span class="src ok2" title="OFICINA.xlsx">💰 pago${v}</span>`:p.apagar?`<span class="src ov" title="OFICINA.xlsx">🟢 a pagar${v}</span>`:(p.status?`<span class="src" title="OFICINA.xlsx">${esc(p.status)}</span>`:''); }
+/* ---- custo incompleto em lote cortado (sem risco/consumo/R$ m) ---- */
+function custoIncompleto(m){ const k=codNorm(m.codigo||codOfM(m)||''); if(!k) return ''; const cs=(ROB.custo||[]).filter(c=>c.tokens&&c.tokens.includes(k)&&c.corte&&c.corte>=BAIXA_DESDE); if(!cs.length) return ''; const miss=new Set(); cs.forEach(c=>{ if(cuEff(c,'cons')==null) miss.add('consumo'); if(cuEff(c,'rsm')==null) miss.add('R$/m'); }); return [...miss].join(' · '); }
+
+/* ===== v9.32e · drop da planilha: aba OFICINA ausente · relatório de diferenças · qtd 150 (padrão DEBORA) ===== */
+let DROPDIFF=null; try{ DROPDIFF=JSON.parse(localStorage.getItem('elo_dropdiff')||'null'); }catch(e){}
+const LOTK=l=>codNorm(fixCod(l.modeloOrig||l.modelo))+'|'+(l.corte||'');
+function dropDiff(prev,next,file){ /* compara lotes antigos × novos por modelo|corte */
+  const A=new Map((prev||[]).map(l=>[LOTK(l),l])), B=new Map((next||[]).map(l=>[LOTK(l),l]));
+  const F=[['qtd','qtd'],['oficina','oficina'],['saida','saída'],['prev','prevista'],['real','chegada'],['status','status'],['tecido','tecido']];
+  const novos=[],sumiram=[],mudou=[];
+  B.forEach((l,k)=>{ const o=A.get(k); if(!o){ novos.push({k,modelo:l.modelo,corte:l.corte,qtd:l.qtd,oficina:l.oficina,status:l.status}); return; }
+    const ch=[]; F.forEach(([f,lbl])=>{ const a=o[f]==null?'':String(o[f]), b=l[f]==null?'':String(l[f]); if(a!==b) ch.push({f:lbl,de:a,para:b}); }); if(ch.length) mudou.push({k,modelo:l.modelo,corte:l.corte,ch}); });
+  A.forEach((o,k)=>{ if(!B.has(k)) sumiram.push({k,modelo:o.modelo,corte:o.corte,qtd:o.qtd,status:o.status}); });
+  const d={at:new Date().toISOString(),file:file||'',prevAt:(ROB&&ROB.at)||'',prevN:(prev||[]).length,n:(next||[]).length,novos,sumiram,mudou};
+  DROPDIFF=d; try{ localStorage.setItem('elo_dropdiff',JSON.stringify(d)); }catch(e){} return d; }
+function dropDiffResumo(d){ if(!d) return ''; return `${d.novos.length} novo(s) · ${d.mudou.length} alterado(s) · ${d.sumiram.length} sumiu(ram)`; }
+function dropDiffRows(){ const d=DROPDIFF; if(!d) return '';
+  const fv=(f,v)=>!v?'—':(/^\d{4}-\d{2}-\d{2}$/.test(v)?dtBR(v):esc(v));
+  const row=(x,extra)=>`<tr><td class="mc">${esc(String(x.modelo))}<div class="sm">✂ ${x.corte?dtBR(x.corte):'—'}</div></td>${extra}</tr>`;
+  return `<section class="panel" style="margin-bottom:12px;padding:12px 14px"><h3 style="margin:0 0 8px;font:800 12px var(--mono);letter-spacing:.12em;color:var(--indigo)">📋 ÚLTIMO DROP <small style="font-weight:600;color:var(--ink2);letter-spacing:0">· ${esc(d.file)} · ${dtBR(d.at)} ${d.at.slice(11,16)} · ${d.prevN} → ${d.n} lotes · ${dropDiffResumo(d)}</small></h3>
+  ${(!d.novos.length&&!d.mudou.length&&!d.sumiram.length)?'<div class="sm">✓ planilha igual à anterior (nenhum lote mudou)</div>':''}
+  ${d.mudou.length?`<div class="sm" style="font-weight:700;margin:6px 0 2px">✎ alterados</div><table class="tb sync"><thead><tr><th>lote</th><th>campo</th><th>antes</th><th>agora</th></tr></thead><tbody>${d.mudou.map(x=>x.ch.map((c,i)=>`<tr>${i===0?`<td class="mc" rowspan="${x.ch.length}">${esc(String(x.modelo))}<div class="sm">✂ ${x.corte?dtBR(x.corte):'—'}</div></td>`:''}<td class="mo">${esc(c.f)}</td><td class="sm">${fv(c.f,c.de)}</td><td class="mo"><b>${fv(c.f,c.para)}</b></td></tr>`).join('')).join('')}</tbody></table>`:''}
+  ${d.novos.length?`<div class="sm" style="font-weight:700;margin:8px 0 2px">＋ novos</div><table class="tb sync"><thead><tr><th>lote</th><th>pçs</th><th>oficina</th><th>status</th></tr></thead><tbody>${d.novos.map(x=>row(x,`<td class="mo">${x.qtd||'—'}</td><td>${esc(x.oficina||'—')}</td><td class="sm">${esc(x.status||'')}</td>`)).join('')}</tbody></table>`:''}
+  ${d.sumiram.length?`<div class="sm" style="font-weight:700;margin:8px 0 2px;color:var(--red)">− sumiram da planilha (linha apagada ou modelo/corte reescrito)</div><table class="tb sync"><thead><tr><th>lote</th><th>pçs</th><th>status</th></tr></thead><tbody>${d.sumiram.map(x=>row(x,`<td class="mo">${x.qtd||'—'}</td><td class="sm">${esc(x.status||'')}</td>`)).join('')}</tbody></table>`:''}
+  </section>`; }
+/* qtd 150 = padrão da DEBORA.xlsx (célula E7), não é quantidade pedida de verdade */
+function qtPlano(m){ return m&&m.qt===150&&m.origem!=='elo'&&m.qtPedido==null&&!m.qtAceite&&!m.qtEdit; }
+function qtEff(m){ if(!m) return 0; if(qtPlano(m)){ const qc=qtCortOf(m); return qc||0; } return m.qt||0; }
+
+/* ===== v9.32f · vários tecidos por modelo (tecSel + tecs2 c/ papel e m/pç) · necessidade × estoque · ESGOTADO só com confirmação · CUSTO com várias linhas por lote · confirmação de corte consumida pela planilha ===== */
+const PAPEIS=['forro','combinado','detalhe','renda'];
+function tecsAll(m){ /* [{tec,papel,cons,principal}] */ const out=[]; if(m&&m.tecSel&&m.tecSel.tec) out.push({tec:m.tecSel.tec,papel:'principal',cons:m.tecSel.cons??null,principal:true,livre:!!m.tecSel.livre}); tecs2Of(m).forEach(x=>out.push({tec:x.tec,papel:x.papel||'forro',cons:x.cons??null,principal:false})); return out; }
+function tecNeed(m){ /* necessidade por tecido = qtEff × m/pç */ const q=qtEff(m)||m.qt||0; return tecsAll(m).map(x=>{ const t=TDOCS.find(d=>d.code===x.tec); const need=(x.cons&&q)?Math.round(q*x.cons*10)/10:null; const est=t?(+t.estoque||0):null; return {...x,t,need,est,falta:(need!=null&&est!=null&&need>est)?Math.round((need-est)*10)/10:0,semCons:x.cons==null}; }); }
+function tecNeedHTML(m){ const n=tecNeed(m); if(!n.length) return ''; return n.map(x=>`<span class="tneed ${x.falta?'bad':''}" title="${esc(x.papel)}${x.t?' · '+esc(x.t.nome):''}${x.need!=null?' · precisa '+tfmt(x.need,1)+'m · estoque '+tfmt(x.est,1)+'m':' · m/pç não informado'}">${x.falta?'⚠ ':''}${esc(x.tec)}${x.principal?'':' <small>'+esc(x.papel)+'</small>'}${x.need!=null?' <small>'+tfmt(x.need,1)+'/'+tfmt(x.est,1)+'m</small>':''}</span>`).join(''); }
+function tecNeedTable(m){ const n=tecNeed(m); if(!n.length) return ''; const falta=n.filter(x=>x.falta); return `<div class="tneedbox">${n.map(x=>`<div class="tnl ${x.falta?'bad':''}"><b>${esc(x.tec)}</b> <small>${esc(x.papel)}${x.t?' · '+esc(x.t.nome).slice(0,16):''}</small><span>${x.need!=null?tfmt(x.need,1)+'m / '+(x.est!=null?tfmt(x.est,1)+'m':'—'):'m/pç não informado'}</span><i>${x.need==null?'':(x.falta?'⚠ falta '+tfmt(x.falta,1)+'m':'✓')}</i></div>`).join('')}${falta.length?`<div class="sm late" style="margin-top:3px">⚠ ${falta.length} tecido(s) abaixo do necessário — o corte pode seguir; o tecido vira ESGOTADO só com a sua confirmação</div>`:''}</div>`; }
+/* ---- editor: linhas de tecido na ficha ---- */
+function tlTecRows(aba){ const T=__TL; const p=T.tec&&T.tec.tec?T.tec:null; const ex=T.tecs2||[];
+  const opt=v=>PAPEIS.map(x=>`<option value="${x}" ${x===v?'selected':''}>${x.toUpperCase()}</option>`).join('');
+  const est=code=>{ const t=TDOCS.find(d=>d.code===code); return t?tfmt(t.estoque,1)+'m':'—'; };
+  const need=(cons)=>{ const q=+T.qt||0; return (cons&&q)?tfmt(Math.round(q*cons*10)/10,1)+'m':'—'; };
+  return `<div class="tecrows">
+   <div class="tecrow p"><span class="tag">PRINCIPAL</span><button class="btn sec" style="text-align:left;font:600 11px var(--sans);flex:1" onclick="tecPickOpen(s=>{__TL.tec=s;tlHeadOpen('${aba}',true);})">${p?(p.livre?`✎ ${esc(p.tec)} · manual (sem estoque)`:`🧵 ${esc(p.tec)}${p.nf?' · NF '+esc(p.nf):''}${p.nome?' · '+esc(p.nome).slice(0,24):''}`):'🧵 escolher tecido…'}</button><input type="number" step="0.01" placeholder="m/pç" value="${T.tecCons??''}" oninput="__TL.tecCons=this.value===''?null:(+this.value||null);tlTecNeed('${aba}')" title="consumo por peça"><span class="sm" id="tlN_p">${p?need(T.tecCons)+' <small>est '+est(p.tec)+'</small>':''}</span>${p?`<button class="btn sec mini" onclick="__TL.tec=null;__TL.tecCons=null;tlHeadOpen('${aba}',true)">✕</button>`:'<span></span>'}</div>
+   ${ex.map((x,i)=>`<div class="tecrow"><select onchange="__TL.tecs2[${i}].papel=this.value">${opt(x.papel||'forro')}</select><button class="btn sec" style="text-align:left;font:600 11px var(--sans);flex:1" onclick="tecPickOpen(s=>{ if(s){ __TL.tecs2[${i}].tec=s.tec; } tlHeadOpen('${aba}',true); })">🧵 ${esc(x.tec)}${(()=>{ const t=TDOCS.find(d=>d.code===x.tec); return t?' · '+esc(t.nome).slice(0,24):''; })()}</button><input type="number" step="0.01" placeholder="m/pç" value="${x.cons??''}" oninput="__TL.tecs2[${i}].cons=this.value===''?null:(+this.value||null);tlTecNeed('${aba}')"><span class="sm" id="tlN_${i}">${need(x.cons)} <small>est ${est(x.tec)}</small></span><button class="btn sec mini" onclick="__TL.tecs2.splice(${i},1);tlHeadOpen('${aba}',true)">✕</button></div>`).join('')}
+   <div><button class="btn sec mini" onclick="tecPickOpen(s=>{ if(s){ const t=TDOCS.find(d=>d.code===s.tec); __TL.tecs2=(__TL.tecs2||[]).concat([{tec:s.tec,papel:(t&&isForro(t))?(t.categoria==='RENDA'?'renda':'forro'):'combinado',cons:null,by:whoName(),at:new Date().toISOString().slice(0,10)}]); } tlHeadOpen('${aba}',true); })">＋ adicionar tecido</button> <span class="sm">forro · combinado · detalhe · renda — m/pç opcional (calcula metros necessários)</span></div></div>`; }
+function tlTecNeed(aba){ const T=__TL; const q=+T.qt||0; const f=(id,cons,code)=>{ const el=document.getElementById(id); if(!el) return; const t=TDOCS.find(d=>d.code===code); const n=(cons&&q)?Math.round(q*cons*10)/10:null; el.innerHTML=(n!=null?tfmt(n,1)+'m':'—')+' <small>est '+(t?tfmt(t.estoque,1)+'m':'—')+'</small>'; el.className='sm'+(n!=null&&t&&n>t.estoque?' late':''); }; if(T.tec&&T.tec.tec) f('tlN_p',T.tecCons,T.tec.tec); (T.tecs2||[]).forEach((x,i)=>f('tlN_'+i,x.cons,x.tec)); }
+/* ---- corte no ELO: ESGOTADO só com confirmação ---- */
+let __ESG=new Set();
+function esgAsk(list,onOk){ /* list: [{tec,nome,est,usa}] */ __ESG=new Set();
+  openMod('⚠ TECIDO INSUFICIENTE · confirmar ESGOTADO',`<div class="fp2"><div class="sm" style="margin-bottom:8px">o corte usa mais do que o estoque registrado no ELO. Confirme cada tecido p/ zerar (ESGOTADO) e gravar a diferença no histórico. Sem confirmar, nada é registrado.</div>
+   ${list.map((x,i)=>`<label class="esgrow"><input type="checkbox" id="esg${i}" onchange="esgChk(${list.length})"><span><b>${esc(x.tec)}${x.nome?' · '+esc(x.nome):''}</b>${x.cor?' <small>cor '+esc(x.cor)+'</small>':''}<br><span class="sm">estoque ${tfmt(x.est,1)}m · usado ${tfmt(x.usa,1)}m → <b>0m · ESGOTADO</b> · diferença ${tfmt(x.usa-x.est,1)}m no histórico</span></span></label>`).join('')}
+   <div class="acts"><button class="btn" id="esgOk" disabled>✓ CONFIRMAR E REGISTRAR</button><button class="btn sec" onclick="closeMod()">CANCELAR</button><span class="sm">confirmado por ${esc(whoName())}</span></div></div>`,'',true);
+  document.getElementById('esgOk').onclick=()=>{ __ESG=new Set(list.map(x=>x.tec)); closeMod(); onOk(); }; }
+function esgChk(n){ let all=true; for(let i=0;i<n;i++){ const e=document.getElementById('esg'+i); if(!e||!e.checked) all=false; } const b=document.getElementById('esgOk'); if(b) b.disabled=!all; }
+/* ---- CUSTO.xlsx: várias linhas por modelo+corte (tecidos extras) ---- */
+function custoMarkExt(custo){ const seen={}; (custo||[]).forEach(c=>{ const k=String(c.modelo||'').trim()+'|'+(c.corte||''); const n=seen[k]||0; if(n) c.ext=n; else delete c.ext; seen[k]=n+1; }); }
+function custoExtOf(c){ /* linhas extras do mesmo lote */ if(c.ext) return []; const k=String(c.modelo||'').trim()+'|'+(c.corte||''); return (ROB.custo||[]).filter(x=>x.ext&&String(x.modelo||'').trim()+'|'+(x.corte||'')===k); }
+/* ---- confirmação de corte consumida pela planilha ---- */
+let __CONF_T=null;
+function confConsumidas(){ const out=[]; (CCONF||[]).forEach(c=>{ const m=DEB.models.find(x=>x.aba===c.aba)||(c.cod?modOfCod(c.cod):null); if(!m) return; const d0=String(c.at||'').slice(0,10); const lots=lotsOf(m).lots.filter(l=>l.corte&&(!d0||l.corte>=d0)); if(lots.length) out.push({c,m,lot:lots[0]}); }); return out; }
+function confConsumeLater(){ if(!isLucas()||!FBUSER) return; clearTimeout(__CONF_T); __CONF_T=setTimeout(confConsumeRun,2500); }
+async function confConsumeRun(){ if(!isLucas()||!FBUSER) return; const L=confConsumidas(); if(!L.length) return;
+  try{ const b=FB.writeBatch(FB.db); const now=new Date().toISOString();
+    L.forEach(({c,m,lot})=>{ b.delete(FB.doc(FB.db,'corte_conf',c.id)); b.set(FB.doc(FB.db,'elo_deb',m.aba),{log:[...(m.log||[]),{t:`✂ cortado na planilha (lote ${dtBR(lot.corte)}${lot.qtd?' · '+lot.qtd+' pçs':''}) — confirmação de corte de ${dtBR(c.at)} fechada`,at:now,who:'ELO'}]},{merge:true}); });
+    await b.commit(); const ids=new Set(L.map(x=>x.c.id)); CCONF=(CCONF||[]).filter(c=>!ids.has(c.id)); toast(`✂ ${L.length} confirmação(ões) de corte fechada(s) pela planilha`,6000); render(); }
+  catch(e){ console.warn('confConsume',e); } }
 
 /* v9.28h: #main é redesenhado inteiro — campos de texto dentro dele perdiam o cursor a cada tecla (busca CUSTO) */
 function focusKeep(){ const ae=document.activeElement; const main=document.getElementById('main'); if(!ae||!main||!main.contains(ae)) return null; if(!/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return null;
@@ -2420,13 +2607,13 @@ function croGridHTML(){ return `<div class="kgrid cro">${CRO.map(croCard).join('
 function descRailBtn(){ if(!isLucas()&&!DESC.length) return ''; return `<button class="brc ${DFASE==='desc'?'gold':''}" aria-selected="${DFASE==='desc'}" onclick="DFASE='desc';DMSEL=null;render()"><span class="ph" style="background:#5B554B">🗑 DESCARTADOS</span><div class="big">${DESC.length}</div><div class="pcs">escondidos · restaurável</div></button>`; }
 function descListHTML(){ return `<div class="dlist">${DESC.map(m=>`<div class="drow">${m.foto?`<img src="${m.foto}" alt="">`:'<div></div>'}<div><b style="font:800 11px var(--mono)">${esc(m.aba)} · ${esc(m.codigo||'sem código')}</b><div>${esc(m.nome||'')}</div><div class="sm">descartado em ${dtBR(m.descartadoEm)}${m.descartadoPor?' por '+esc(m.descartadoPor):''} · ${m.origem==='elo'?'criado no ELO':'da planilha'}</div></div>${isLucas()?`<button class="btn mini sec" onclick="restaurar('${m.aba}')">↩ RESTAURAR</button>`:''}</div>`).join('')||'<div class="empty">nenhum modelo descartado</div>'}</div><p class="sm">Descartar = esconder, não apagar. O documento fica na nuvem com <code>descartado:true</code>; o drop da planilha não o traz de volta; o PAINEL não o recebe.</p>`; }
 function descWideHTML(lanes,of){
-  const railK=lanes.map(fz=>{ const r2=of(fz); const pcs=r2.reduce((s,r)=>s+(r.m.qt||0),0); return `<button class="brc ${fz==='Corte'?'gold':''}" aria-selected="false" onclick="DFASE='${fz}';DMSEL=null;render()"><span class="ph">${fz.toUpperCase()}</span><div class="big">${r2.length}</div><div class="pcs">${fmt(pcs)} pçs</div></button>`; }).join('');
+  const railK=lanes.map(fz=>{ const r2=of(fz); const pcs=r2.reduce((s,r)=>s+qtEff(r.m),0); return `<button class="brc ${fz==='Corte'?'gold':''}" aria-selected="false" onclick="DFASE='${fz}';DMSEL=null;render()"><span class="ph">${fz.toUpperCase()}</span><div class="big">${r2.length}</div><div class="pcs">${fmt(pcs)} pçs</div></button>`; }).join('');
   return `<div class="bwrap tw"><nav class="brail">${croRailBtn()}${railK}${conclRailBtn()}${descRailBtn()}</nav><div class="bmid">${descListHTML()}</div></div>`; }
 function descAccHTML(){ if(!isLucas()&&!DESC.length) return ''; const open=!!UI.deb.desc;
   return `<div class="kc desck ${open?'open':''}" data-k="desc"><span class="ktab">🗑 DESCARTADOS</span><div class="khead" onclick="togK('deb','desc')"><div class="kbadges"></div><em>${DESC.length}</em><div class="l1">escondidos</div><div class="l2">restaurável</div></div>
    ${open?`<div class="kbody">${descListHTML()}</div><div class="kclose" onclick="togK('deb','desc')">CLIQUE P/ FECHAR</div>`:''}</div>`; }
 function croWideHTML(lanes,of){
-  const railK=lanes.map(fz=>{ const r2=of(fz); const pcs=r2.reduce((s,r)=>s+(r.m.qt||0),0); return `<button class="brc ${fz==='Corte'?'gold':''}" aria-selected="false" onclick="DFASE='${fz}';DMSEL=null;render()"><span class="ph">${fz.toUpperCase()}</span><div class="big">${r2.length}</div><div class="pcs">${fmt(pcs)} pçs</div></button>`; }).join('');
+  const railK=lanes.map(fz=>{ const r2=of(fz); const pcs=r2.reduce((s,r)=>s+qtEff(r.m),0); return `<button class="brc ${fz==='Corte'?'gold':''}" aria-selected="false" onclick="DFASE='${fz}';DMSEL=null;render()"><span class="ph">${fz.toUpperCase()}</span><div class="big">${r2.length}</div><div class="pcs">${fmt(pcs)} pçs</div></button>`; }).join('');
   const c=CRO.find(x=>x.id===CSEL);
   return `<div class="bwrap tw ${c?'has3':''}"><nav class="brail">${croRailBtn()}${railK}${conclRailBtn()}${descRailBtn()}</nav><div class="bmid">${croAddBar()}${croGridHTML()}</div>${c?`<aside class="bficha tficha"><button class="x tfx" onclick="CSEL=null;CMODE='view';render()">✕</button>${croPanelHTML(c)}</aside>`:''}</div>`; }
 function croAccHTML(){ const open=!!UI.deb.cro; const l=croLivres().length;
@@ -2522,7 +2709,7 @@ function canTL(){ return !!FBUSER; }
 function qtCortOf(m){ if(!m) return 0; const cl=cevtLotsOf(m);
   const ex=lotsOf(m).lots.filter(l=>l.corte&&!trazido(l)); return cl.reduce((s,c)=>s+(c.qtd||0),0)+ex.reduce((s,l)=>s+(l.qtd||0),0); }
 function qtAberto(m){ return CCONF.some(c=>c.aba===m.aba); } /* ainda tem corte pendente (parcial) */
-function qtLine(m){ const qc=qtCortOf(m); const ped=m.qtPedido!=null?m.qtPedido:m.qt; if(!qc||!ped||qc===ped&&!m.qtAceite) return m.qt?`${fmt(m.qt)} pçs`:'—';
+function qtLine(m){ const qc=qtCortOf(m); if(qtPlano(m)) return qc?`${fmt(qc)} pçs <small style="color:var(--ink2)" title="150 = padrão da DEBORA.xlsx, não é pedido">(plano 150)</small>`:`<small style="color:var(--ink2)" title="150 = padrão da DEBORA.xlsx">150 plano</small>`; const ped=m.qtPedido!=null?m.qtPedido:m.qt; if(!qc||!ped||qc===ped&&!m.qtAceite) return m.qt?`${fmt(m.qt)} pçs`:'—';
   const d=qc-ped; return `<span class="qtd ${d<0&&!m.qtAceite?'neg':''}">${fmt(ped)} pedido → <b>${fmt(qc)} cortado</b> (${d>0?'+':''}${fmt(d)})${m.qtAceite?' <small>✓ '+esc(m.qtAceite.por)+'</small>':''}</span>`; }
 async function aceitarQt(aba){ const m=DEB.models.find(x=>x.aba===aba); if(!m||!FBUSER) return; const qc=qtCortOf(m); if(!qc) return;
   const motivo=(prompt('Aceitar '+qc+' peças no lugar de '+(m.qtPedido!=null?m.qtPedido:m.qt)+'? Motivo (opcional):','faltou tecido')||'').trim();
@@ -2582,7 +2769,7 @@ function renderOficinas(){ const rows=rankRows(); const k=RANK.k; const asc=['ta
   const f=(v,fn)=>v==null?'<span style="color:#9a9386">—</span>':fn(v);
   const openC=CEVT.filter(d=>d.env&&d.env.saida&&!entregaFull(d));
   const cad=ofiAll().map(n=>{ const o=ofiCad(n); const ls=openC.filter(d=>d.env.oficina===n); const ap=CEVT.filter(d=>d.env&&d.env.oficina===n&&lotPagStatus(d)==='apagar').reduce((s,d)=>s+(lotValor(d)||0),0);
-    return `<tr><td><b>${esc(n)}</b>${o?'':' <small style="color:#8a6d00">sem cadastro</small>'}</td><td>${(o?o.ativa:true)?'<b style="color:#2E7D32">ativa</b>':'<span style="color:#9a9386">inativa</span>'}${isLucas()?` <button class="tg" onclick="ofiTog('${esc(n)}','ativa')">⇄</button>`:''}</td><td>${ofiPrazo(n)} d${isLucas()?` <button class="tg" onclick="ofiPrazoEd('${esc(n)}')">✎</button>`:''}</td><td>${(o?o.malha:true)?'sim':'não'}${isLucas()?` <button class="tg" onclick="ofiTog('${esc(n)}','malha')">⇄</button>`:''}</td><td>${ls.length}</td><td>${ap?'R$ '+brl(ap):'—'}</td></tr>`; }).join('');
+    return `<tr><td><b>${esc(n)}</b>${o?'':' <small style="color:#8a6d00">sem cadastro</small>'}</td><td>${(o?o.ativa:true)?'<b style="color:#2E7D32">ativa</b>':'<span style="color:#9a9386">inativa</span>'}${isLucas()?` <button class="tg" onclick="ofiTog('${esc(n)}','ativa')">⇄</button>`:''}</td><td>${ofiPrazo(n)} d${isLucas()?` <button class="tg" onclick="ofiPrazoEd('${esc(n)}')">✎</button>`:''}</td><td>${(o?o.malha:true)?'sim':'não'}${isLucas()?` <button class="tg" onclick="ofiTog('${esc(n)}','malha')">⇄</button>`:''}</td><td>${ls.length}</td><td>${(()=>{ const pr=(oficPagResumo()[n]||{apagar:0,pago:0,n:0}); const tot=ap+pr.apagar; return tot?`R$ ${brl(tot)}${pr.apagar?` <small title="OFICINA.xlsx · ${pr.n} lote(s)">(planilha R$ ${brl(pr.apagar)})</small>`:''}`:'—'; })()}</td></tr>`; }).join('');
   return `<section class="card rl"><h3 style="margin:0 0 6px">🏷 OFICINAS <small class="sm" style="font-weight:600">cadastro · prazo padrão · ${isLucas()?'<button class="tg" onclick="ofiNova()">＋ nova</button>':''}</small></h3>
    <div class="rltw"><table class="oft2"><tr><th>OFICINA</th><th>SITUAÇÃO</th><th>PRAZO</th><th>MALHA</th><th>LOTES ABERTOS</th><th>A PAGAR</th></tr>${cad||'<tr><td colspan="6" class="sm">nenhuma</td></tr>'}</table></div>
    <h3 style="margin:14px 0 4px">🏆 RANKING <small class="sm" style="font-weight:600">clique no título p/ ordenar · lotes com saída e chegada completa · R$/parte e dias/100 só p/ lotes com risco (moldes)</small></h3>
@@ -2635,7 +2822,7 @@ function mergeAuto(prev,out){ if(!prev||!prev.items||!out.items) return out; let
   if(prev.log&&!out.log) out.log=prev.log;
   if(prev.qtAceite&&(out.qt==null||out.qt===prev.qtPedido)){ out.qtPedido=prev.qtPedido; out.qt=prev.qt; out.qtAceite=prev.qtAceite; } return out; }
 function alertProb(m){ const e=eloOf(m); const a=e&&e.alert; if(!a) return null; const me=isLucas();
-  const atu=a.k==='atualizar'; const t=atu?`🔄 ROBERTO avançou, DEBORA ainda em ${esc(m.fase||'—')} — ${a.t}`:`⚠ ${a.t}`;
+  const atu=a.k==='atualizar'; const t=atu?`${a.t}`:`⚠ ${a.t}`;
   return {k:atu?'atu':'ver',t,fix:(atu&&me)?`<button class="btn mini sec" onclick="closeMod();tlAdvance('${m.aba}')">→ AVANÇAR</button>`:''}; }
 function modProbs(m){ const o=[]; const me=isLucas(); { const a=alertProb(m); if(a) o.push(a); }
   if(m.foraPlan) o.push({k:'fora',t:`📄 não veio no último drop (${esc(m.foraPlan.file||'')}, ${dtBR(m.foraPlan.at)}) — foi apagado na planilha de propósito?`,fix:me?`<span style="display:flex;gap:6px"><button class="btn mini danger" onclick="closeMod();descartar('${m.aba}')">🗑 descartar</button><button class="btn mini sec" onclick="closeMod();manter('${m.aba}')">✓ manter</button></span>`:''});
@@ -2694,16 +2881,16 @@ function modFichaHTML(aba){
       <div><b>NF</b><span class="${me?'ed':''}" ${me?`onclick="fhEdit('${aba}','nf',this)"`:''}>${esc(m.nf||'')||'—'}</span></div>
       <div><b>MEMO</b><span class="${me?'ed':''}" ${me?`onclick="fhEdit('${aba}','memo',this)"`:''}>${esc(m.memo||'')||'—'}</span></div>
     </div></div></div>
-    ${me?`<div class="acts2"><button class="btn mini" onclick="croCodeOpen('${aba}')">✎ ${m.codigo?'CÓDIGO':'DEFINIR CÓDIGO'}</button><button class="btn mini sec" onclick="tlHeadOpen('${aba}')">✎ EDITAR</button>${m.qtAceite?`<button class="btn mini sec" onclick="desfazerQt('${aba}')">↩ ${fmt(m.qtPedido)} pedidas</button>`:''}${ci>0?`<button class="btn mini sec" onclick="tlVoltar('${aba}')">← VOLTAR</button>`:''}${ci>=0&&ci<es.length-1?`<button class="btn mini sec" onclick="tlAdvance('${aba}')">→ AVANÇAR</button>`:''}<button class="btn mini danger" onclick="descartar('${aba}')">🗑 DESCARTAR</button></div>`:''}
+    ${me?`<div class="acts2"><button class="btn mini" onclick="croCodeOpen('${aba}')">✎ ${m.codigo?'CÓDIGO':'DEFINIR CÓDIGO'}</button><button class="btn mini sec" onclick="tlHeadOpen('${aba}')">✎ EDITAR</button>${m.qtAceite?`<button class="btn mini sec" onclick="desfazerQt('${aba}')">↩ ${fmt(m.qtPedido)} pedidas</button>`:''}${(()=>{ const __L=cardLots({m,lots:lotsOf(m).lots}).length; return __L?'':`${ci>0?`<button class="btn mini sec" onclick="tlVoltar('${aba}')">← VOLTAR</button>`:''}${ci>=0&&ci<es.length-1?`<button class="btn mini sec" onclick="tlAdvance('${aba}')">→ AVANÇAR</button>`:''}`; })()}<button class="btn mini danger" onclick="descartar('${aba}')">🗑 DESCARTAR</button></div>`:''}
   </div>`;
   const left=es.length?`<div class="tlh2"><h4 style="margin:0">CRIAÇÃO · ${esc(curE)} · ${pg}%${ap.length?` · aprovados ${apD}/${ap.length}`:''}</h4>${(()=>{ const k='mod:'+m.aba; const un=msgUnread(k).length; const on=!!(UI.msg&&UI.msg[k]); return `<button class="ib ${on?'on':''}" onclick="msgTog('${aba}')">💬 MENSAGEM${un?`<span class="n">${un}</span>`:''}</button><button class="ib ${UI.lg&&UI.lg[aba]?'on':''}" onclick="logTog('${aba}')">🕘 HISTÓRICO</button>`; })()}</div><div class="pgb2"><i style="width:${pg}%"></i></div>
    ${(UI.msg&&UI.msg['mod:'+m.aba])?(()=>{ const k='mod:'+m.aba; const un=msgUnread(k).length; return `<div class="msgp"><div class="mh">💬 MENSAGENS · ${m.aba}${un?` · <span style="color:#E8A33D">${un} nova(s)</span>`:''}${un?`<span class="okb" style="border:1.5px solid #E8A33D;color:#E8A33D;border-radius:999px;padding:1px 8px;font:800 9.5px var(--mono);cursor:pointer" onclick="msgOkAll('${k}')">👍 ok todas</span>`:''}<button class="x" onclick="msgClose('${aba}')">✕</button></div>${msgThread(k,'mdI',`modMsgSend('${m.aba}')`)}</div>`; })():''}
    ${es.map((e,ei)=>{ const d=tlEtDone(e); const open=(UI.tl&&UI.tl[aba+'|'+e.e]!=null)?UI.tl[aba+'|'+e.e]:(ei===ci); const last=e.its.map(i=>i.data).filter(Boolean).sort().pop();
     return `<div class="et2 ${ei===ci?'cur':''} ${d?'done':''}"><div class="eth2" onclick="tlTog('${aba}','${esc(e.e)}')">${ei+1}. ${esc(e.e.toUpperCase())} ${ei===ci?'<span class="ctag">ETAPA ATUAL</span>':d?'<span class="otag">✓</span>':''}${me?`<span class="add" onclick="event.stopPropagation();tlAddItem('${aba}','${esc(e.e)}')">＋ item</span>`:''}<span class="n">${e.its.filter(tlDone).length}/${e.its.length}${last?' · '+dtBR(last):''}</span></div>
      ${open?e.its.map(it=>{ const cl=tlDone(it)?'d':/and/i.test(it.status||'')?'a':''; const ed=canTL();
-       return `<div class="tlit ${cl}"><span class="tdot ${cl} ${it.__pend?'pend':''}" title="${esc(it.__pend?'salvando…':(it.status||'Pendente'))}" ${ed?`onclick="tlCycle('${aba}','${it.rid}')"`:''}></span><span class="nm2" title="${esc(it.item)}">${esc(it.item)}${it.auto&&tlDone(it)?'<span class="auto">auto</span>':''}</span><span class="rs2 ${it.resp?'':'empty'}" ${ed?`onclick="tlRespOpen('${aba}','${it.rid}')"`:''}>${esc(it.resp)||(ed?'+ resp.':'—')}</span><span class="dt2 ${it.data?'':'empty'}" ${ed?`onclick="tlDataOpen('${aba}','${it.rid}')"`:''}>${dtBR(it.data)||(ed?'+ data':'—')}</span><span class="tob" ${ed?`onclick="tlObsOpen('${aba}','${it.rid}')"`:''} title="obs">💬</span><span class="tdel" ${me?`onclick="tlDelItem('${aba}','${it.rid}')" title="apagar item"`:''}>${me?'✕':''}</span>${it.obs?`<span class="tobs">${esc(it.obs)}</span>`:''}</div>`; }).join(''):''}</div>`; }).join('')}`
+       return `<div class="tlit ${cl}"><span class="tdot ${cl} ${it.__pend?'pend':''} ${it.auto==='plan'?'plan':''}" title="${esc(it.__pend?'salvando…':(it.auto==='plan'?'🔒 da planilha do Roberto · '+(it.status||'Pendente'):(it.status||'Pendente')))}" ${ed?`onclick="tlCycle('${aba}','${it.rid}')"`:''}></span><span class="nm2" title="${esc(it.item)}">${esc(it.item)}${it.auto&&tlDone(it)?'<span class="auto">auto</span>':''}</span><span class="rs2 ${it.resp?'':'empty'}" ${ed?`onclick="tlRespOpen('${aba}','${it.rid}')"`:''}>${esc(it.resp)||(ed?'+ resp.':'—')}</span><span class="dt2 ${it.data?'':'empty'}" ${ed?`onclick="tlDataOpen('${aba}','${it.rid}')"`:''}>${dtBR(it.data)||(ed?'+ data':'—')}</span><span class="tob" ${ed?`onclick="tlObsOpen('${aba}','${it.rid}')"`:''} title="obs">💬</span><span class="tdel" ${me?`onclick="tlDelItem('${aba}','${it.rid}')" title="apagar item"`:''}>${me?'✕':''}</span>${it.obs?`<span class="tobs">${esc(it.obs)}</span>`:''}</div>`; }).join(''):''}</div>`; }).join('')}`
    :`<div class="empty">sem itens de etapa nesta ficha</div>`;
-  const right=r.lots.length?r.lots.map(lotLineHTML).join('')
+  const right=(r.lots.length||cevtLotsOf(r.m).length)?lotBoxHTML(r)
     :`<div class="empty">${r.how==='semcodigo'?'sem código — o Roberto só registra depois que o modelo ganha código':r.how==='anterior'?'só há produção anterior deste base (outro episódio)':r.elo==='preparando'?'risco pronto — aguardando o Roberto cortar':'ainda não chegou ao CONTROLE do Roberto'}</div>`;
   const fam=DEB.models.filter(x=>x!==m&&x.codigo&&baseOf(x.codigo)===baseOf(m.codigo)&&m.codigo);
   if(m.cro) setTimeout(()=>croLoadBig(m.cro),0);
@@ -2727,7 +2914,7 @@ async function tlWrite(aba,fn,logT,opts){ const m=DEB.models.find(x=>x.aba===aba
       tx.set(ref,d); Object.assign(m,d); });
     return true; }catch(e){ toast('⚠ '+(e&&(e.message||e.code)),6000); return false; } }
 const TL_PEND={};
-function tlCycle(aba,rid){ const m=DEB.models.find(x=>x.aba===aba); const it=(m.items||[]).find(x=>x.rid===rid); if(!it||!FBUSER) return;
+function tlCycle(aba,rid){ const m=DEB.models.find(x=>x.aba===aba); const it=(m.items||[]).find(x=>x.rid===rid); if(!it||!FBUSER) return; if(isProdItem(m,it)){ toast('🔒 vem da planilha do Roberto (corte · saída · chegada) — não se marca à mão',4000); return; }
   const nx={'':'Em andamento','Em andamento':'Concluído','Concluído':''}[tlDone(it)?'Concluído':/and/i.test(it.status||'')?'Em andamento':''];
   const key=aba+'|'+rid; const P=TL_PEND[key]||(TL_PEND[key]={prev:{status:it.status||'',data:it.data||''},was:tlCurIdx(m),item:it.item});
   it.status=nx; if(nx==='Concluído'&&!it.data) it.data=TODAY; if(nx===''&&it.data) it.data=''; it.__pend=true; P.target=nx;
@@ -2772,13 +2959,13 @@ async function croCodeSave(aba,v,quiet){ const m=DEB.models.find(x=>x.aba===aba)
   const ok=await tlWrite(aba,d=>{ d.codigo=cod; d.nome=nome; d.codElo={cod,at:new Date().toISOString(),by:(FBUSER&&FBUSER.email)||''}; delete d.codPlan; },`✎ código definido: ${cod}`);
   if(ok){ m.codigo=cod; m.nome=nome; m.codElo={cod}; __codDup=null; if(!quiet){ closeMod(); tlRefresh(aba); toast('✎ código '+cod+' gravado — lotes do Roberto vinculam agora'); } } return !!ok; }
 function tlHeadOpen(aba,keep){ const m=DEB.models.find(x=>x.aba===aba); if(!m||!isLucas()) return;
-  if(!keep) __TL={nome:m.nome||'',qt:m.qt??null,ini:m.ini||'',prazo:m.prazo||'',prazoTipo:m.prazoTipo||'Normal',normal:(m.sizes||[]).includes('NORMAL'),plus:(m.sizes||[]).includes('PLUS'),memo:m.memo||'',tec:m.tecSel&&m.tecSel.tec?{...m.tecSel}:null,tec0:m.tecSel&&m.tecSel.tec?m.tecSel.tec:''};
+  if(!keep) __TL={nome:m.nome||'',qt:m.qt??null,ini:m.ini||'',prazo:m.prazo||'',prazoTipo:m.prazoTipo||'Normal',normal:(m.sizes||[]).includes('NORMAL'),plus:(m.sizes||[]).includes('PLUS'),memo:m.memo||'',tec:m.tecSel&&m.tecSel.tec?{...m.tecSel}:null,tec0:m.tecSel&&m.tecSel.tec?m.tecSel.tec:'',tecCons:m.tecSel&&m.tecSel.cons!=null?m.tecSel.cons:null,tecs2:JSON.parse(JSON.stringify(tecs2Of(m)))};
   openMod(`✎ EDITAR FICHA · ${aba}`,`<div class="fp2">
   <label>NOME</label><input value="${esc(__TL.nome)}" oninput="__TL.nome=this.value">
-  <div class="row"><div><label>QTD (pçs)</label><input type="number" value="${__TL.qt??''}" oninput="__TL.qt=this.value===''?null:(+this.value||null)"></div><div><label>INÍCIO</label><input type="date" id="tlIni" value="${__TL.ini}" oninput="__TL.ini=this.value;tlPrazoAuto()"></div></div>
+  <div class="row"><div><label>QTD (pçs)</label><input type="number" value="${__TL.qt??''}" oninput="__TL.qt=this.value===''?null:(+this.value||null);tlTecNeed('${aba}')"></div><div><label>INÍCIO</label><input type="date" id="tlIni" value="${__TL.ini}" oninput="__TL.ini=this.value;tlPrazoAuto()"></div></div>
   <div class="row"><div><label>PRAZO FINAL</label><input type="date" id="tlPz" value="${__TL.prazo}" oninput="__TL.prazo=this.value"></div><div><label>PRAZO TIPO</label><div class="seg"><span class="${__TL.prazoTipo==='Normal'?'on':''}" onclick="__TL.prazoTipo='Normal';tlSeg(this);tlPrazoAuto(true)">NORMAL · ${PRAZO_DIAS.Normal}d</span><span class="${__TL.prazoTipo==='Urgente'?'on':''}" onclick="__TL.prazoTipo='Urgente';tlSeg(this);tlPrazoAuto(true)">URGENTE · ${PRAZO_DIAS.Urgente}d</span></div></div></div>
   <div class="hint" id="tlPzH"></div>
-  <label>TECIDO (T-card)</label><div class="row"><button class="btn sec" style="flex:3;text-align:left;font:600 12px var(--sans)" onclick="tecPickOpen(s=>{__TL.tec=s;tlHeadOpen('${aba}',true);})">${__TL.tec&&__TL.tec.tec?(__TL.tec.livre?`✎ ${esc(__TL.tec.tec)} · manual (sem estoque)`:`🧵 ${esc(__TL.tec.tec)}${__TL.tec.nf?' · NF '+esc(__TL.tec.nf):''}${__TL.tec.nome?' · '+esc(__TL.tec.nome):''}`):'🧵 escolher tecido…'}</button>${__TL.tec&&__TL.tec.tec?`<button class="btn sec" style="flex:1" onclick="__TL.tec=null;tlHeadOpen('${aba}',true)">✕ remover</button>`:''}</div>
+  <label>TECIDOS (T-card) · principal + extras</label>${tlTecRows(aba)}
   <label>TAMANHO</label><div class="seg"><span class="${__TL.normal?'on':''}" onclick="__TL.normal=!__TL.normal;this.classList.toggle('on')">NORMAL</span><span class="${__TL.plus?'on':''}" onclick="__TL.plus=!__TL.plus;this.classList.toggle('on')">PLUS SIZE</span></div>
   <label>MEMO</label><textarea rows="2" oninput="__TL.memo=this.value">${esc(__TL.memo)}</textarea>
   <div class="acts"><button class="btn" onclick="tlHeadSave('${aba}')">SALVAR</button><button class="btn sec" onclick="closeMod()">CANCELAR</button></div></div>`,'',true); tlPrazoAuto(!keep&&!m.prazo); }
@@ -2786,9 +2973,11 @@ function tlSeg(el){ [...el.parentNode.children].forEach(c=>c.classList.remove('o
 function tlPrazoAuto(force){ const n=PRAZO_DIAS[__TL.prazoTipo]||PRAZO_DIAS.Normal; const auto=addDays(__TL.ini,n); const h=document.getElementById('tlPzH'); if(force&&auto){ __TL.prazo=auto; const i=document.getElementById('tlPz'); if(i) i.value=auto; } if(h) h.textContent=auto?`${__TL.prazoTipo}: início + ${n} dias = ${dtBR(auto)}${__TL.prazo&&__TL.prazo!==auto?' · prazo ajustado à mão':''}`:'defina o início p/ calcular o prazo'; }
 async function tlHeadSave(aba){ const T=__TL; const n=PRAZO_DIAS[T.prazoTipo]||PRAZO_DIAS.Normal; const auto=addDays(T.ini,n);
   const ok=await tlWrite(aba,d=>{ d.nome=(T.nome||'').trim()||d.nome; d.qt=T.qt; d.qtProv=false; d.ini=T.ini||null; d.prazo=T.prazo||null; d.prazoTipo=T.prazoTipo; d.prazoAj=!!(T.prazo&&auto&&T.prazo!==auto); d.sizes=[T.normal?'NORMAL':null,T.plus?'PLUS':null].filter(Boolean); d.memo=(T.memo||'').trim();
-    const tnow=T.tec&&T.tec.tec?T.tec.tec:''; if(tnow!==(T.tec0||'')){ if(tnow){ d.tecSel={tec:T.tec.tec,tecAt:T.tec.tecAt||null,nome:T.tec.nome||'',forn:T.tec.forn||'',nf:T.tec.nf||'',livre:!!T.tec.livre,por:whoName(),at:new Date().toISOString()}; if(d.origem==='elo') d.nf=T.tec.nf||''; } else { d.tecSel=null; if(d.origem==='elo') d.nf=''; } } },
+    const tnow=T.tec&&T.tec.tec?T.tec.tec:''; if(tnow!==(T.tec0||'')){ if(tnow){ d.tecSel={tec:T.tec.tec,tecAt:T.tec.tecAt||null,nome:T.tec.nome||'',forn:T.tec.forn||'',nf:T.tec.nf||'',livre:!!T.tec.livre,por:whoName(),at:new Date().toISOString()}; if(d.origem==='elo') d.nf=T.tec.nf||''; } else { d.tecSel=null; if(d.origem==='elo') d.nf=''; } }
+    if(d.tecSel&&d.tecSel.tec){ if(T.tecCons!=null) d.tecSel.cons=T.tecCons; else delete d.tecSel.cons; }
+    d.tecs2=(T.tecs2||[]).filter(x=>x&&x.tec).map(x=>({tec:x.tec,papel:x.papel||'forro',cons:x.cons!=null?x.cons:null,by:x.by||whoName(),at:x.at||new Date().toISOString().slice(0,10)})); },
     'ficha editada (nome/qtd/datas/tecido/tamanho/memo)');
-  closeMod(); if(ok){ tlRefresh(aba); toast('✓ ficha salva'); } }
+  closeMod(); if(ok){ const mm=DEB.models.find(x=>x.aba===aba); if(mm){ mm.tecs2=T.tecs2||[]; if(mm.tecSel) mm.tecSel.cons=T.tecCons; } tlRefresh(aba); toast('✓ ficha salva'); } }
 function closeModel(){ $('#mp').classList.remove('on'); }
 /* ===== v9.22 · voltar etapa · itens · descartar/restaurar · manter ===== */
 async function tlVoltar(aba){ const m=DEB.models.find(x=>x.aba===aba); if(!m||!isLucas()) return; const es=tlEtapas(m); const ci=tlCurIdx(m); if(ci<=0) return;
@@ -3189,6 +3378,13 @@ async function regCorteCloud(tec){
   const kid='K'+tec+'_'+now.slice(2,19).replace(/[-T:]/g,'')+Math.random().toString(36).slice(2,4);
   const tam=rows.map(r=>r.comp).join(' | '); const grade=compParse(rows[0].comp);
   const parcialCores=temCores?(tLoc.cores||[]).filter((c,i)=>skip[i]).map(c=>c.cor):[];
+  /* v9.32f: estoque insuficiente → só segue com confirmação (ESGOTADO) */
+  { const falta=[];
+    if(tLoc&&!livre){ if(temCores){ (tLoc.cores||[]).forEach((c,i)=>{ const m=Math.round(lenSum*(kfL[i]||0)*10)/10; const av=corAvail(tLoc,c); if(m>av+0.05) falta.push({tec,nome:tLoc.nome,cor:c.cor,est:av,usa:m}); }); }
+      else if(mt>(tLoc.estoque||0)+0.05) falta.push({tec,nome:tLoc.nome,est:+tLoc.estoque||0,usa:mt}); }
+    const xs={}; rows.forEach(r=>r.extras.filter(x=>x.mt>0).forEach(x=>{ xs[x.tec]=(xs[x.tec]||0)+x.mt; }));
+    Object.entries(xs).forEach(([xc,tot])=>{ const xt=TDOCS.find(q=>q.code===xc); if(xt&&tot>(xt.estoque||0)+0.05) falta.push({tec:xc,nome:xt.nome,est:+xt.estoque||0,usa:Math.round(tot*10)/10}); });
+    const pend=falta.filter(x=>!__ESG.has(x.tec)); if(pend.length){ esgAsk(falta,()=>regCorteCloud(tec)); return; } }
   window.__cutBusy=true; pgShow('✂ registrando corte…');
   try{
     await FB.runTransaction(FB.db, async tx=>{
@@ -3205,13 +3401,13 @@ async function regCorteCloud(tec){
       if(badAt) throw new Error('o tecido '+tec+' foi recriado depois da confirmação — reconfirme o vínculo');
       colUsed=temCores?(t.cores||[]).map((c,i)=>({cor:c.cor,folhas:kfL[i]||0,m:Math.round(lenSum*(kfL[i]||0)*10)/10})).filter(c=>c.folhas>0):[];
       for(const cu of colUsed){ const c=(t.cores||[]).find(x=>x.cor===cu.cor); const av=c?corAvail(t,c):0;
-        if(cu.m>av+0.05) throw new Error(cu.cor+': precisa '+cu.m+' m, saldo AGORA é '+av+' m'); }
-      if(!temCores && mt>(t.estoque||0)+0.05) throw new Error('precisa '+mt+' m, estoque AGORA é '+Math.round(t.estoque)+' m');
+        if(cu.m>av+0.05&&!__ESG.has(tec)) throw new Error(cu.cor+': precisa '+cu.m+' m, saldo AGORA é '+av+' m'); }
+      if(!temCores && mt>(t.estoque||0)+0.05 && !__ESG.has(tec)) throw new Error('precisa '+mt+' m, estoque AGORA é '+Math.round(t.estoque)+' m');
       const tD=JSON.parse(JSON.stringify(t));
       tD.cores=(tD.cores||[]).map(c=>{ const cu=colUsed.find(x=>x.cor===c.cor); if(!cu) return c;
         return {...c,saldo:Math.max(0,Math.round((c.saldo-(mR?cu.m/mR:cu.m))*100)/100)}; });
       tD.estoque=Math.max(0,Math.round((tD.estoque-mt)*10)/10); tD.status=tD.estoque>0?'estoque':'esgotado';
-      tD.cortes=[...(tD.cortes||[]),{data:now.slice(0,10),modelo:its.map(x=>x.cod||x.aba||x.nm).join('+'),cor:colUsed.map(c=>c.cor).join('/'),m:mt,por:whoName()}];
+      tD.cortes=[...(tD.cortes||[]),{data:now.slice(0,10),modelo:its.map(x=>x.cod||x.aba||x.nm).join('+')+(__ESG.has(tec)&&mt>(t.estoque||0)+0.05?' · ESGOTADO confirmado (estoque tinha '+tfmt(t.estoque,1)+'m · diferença '+tfmt(mt-(t.estoque||0),1)+'m)':''),cor:colUsed.map(c=>c.cor).join('/'),m:mt,por:whoName()}];
       tD.corteOut=tD.corteOut||{total:0,cores:{}}; tD.corteOut.total=Math.round((tD.corteOut.total+mt)*10)/10;
       colUsed.forEach(cu=>{ tD.corteOut.cores[cu.cor]=Math.round(((tD.corteOut.cores[cu.cor]||0)+cu.m)*100)/100; });
       tD.updatedAt=now; tD.updatedBy=(FBUSER&&FBUSER.email)||'';
@@ -3222,11 +3418,11 @@ async function regCorteCloud(tec){
       const xByTec={}; xAll.forEach(x=>(xByTec[x.tec]=xByTec[x.tec]||[]).push(x));
       for(const [xc,xs] of Object.entries(xByTec)){ const xref=FB.doc(FB.db,'tecidos',xc); const xs0=await tx.get(xref); if(!xs0.exists()) throw new Error(xc+' (forro) não está na nuvem');
         const xt=xs0.data(); const xD=JSON.parse(JSON.stringify(xt)); const tot=xs.reduce((s,x)=>s+x.mt,0);
-        for(const x of xs){ if(x.cor){ const cc=(xt.cores||[]).find(q=>q.cor===x.cor); const av=cc?corAvail(xt,cc):0; if(x.mt>av+0.05) throw new Error(xc+' '+x.cor+': precisa '+x.mt+' m, saldo AGORA é '+av+' m'); } }
-        if(tot>(xt.estoque||0)+0.05) throw new Error(xc+': precisa '+tot+' m, estoque AGORA é '+Math.round(xt.estoque)+' m');
+        for(const x of xs){ if(x.cor){ const cc=(xt.cores||[]).find(q=>q.cor===x.cor); const av=cc?corAvail(xt,cc):0; if(x.mt>av+0.05&&!__ESG.has(xc)) throw new Error(xc+' '+x.cor+': precisa '+x.mt+' m, saldo AGORA é '+av+' m'); } }
+        if(tot>(xt.estoque||0)+0.05&&!__ESG.has(xc)) throw new Error(xc+': precisa '+tot+' m, estoque AGORA é '+Math.round(xt.estoque)+' m');
         xD.cores=(xD.cores||[]).map(cc=>{ const used=xs.filter(x=>x.cor===cc.cor).reduce((s,x)=>s+x.mt,0); if(!used) return cc; return {...cc,saldo:Math.max(0,Math.round((cc.saldo-(xt.mediaRolo?used/xt.mediaRolo:used))*100)/100)}; });
         xD.estoque=Math.max(0,Math.round((xD.estoque-tot)*10)/10); xD.status=xD.estoque>0?'estoque':'esgotado';
-        xD.cortes=[...(xD.cortes||[]),{data:now.slice(0,10),modelo:xs.map(x=>x.cod||x.aba).join('+')+' (forro)',cor:[...new Set(xs.map(x=>x.cor).filter(Boolean))].join('/'),m:Math.round(tot*10)/10,por:whoName()}];
+        xD.cortes=[...(xD.cortes||[]),{data:now.slice(0,10),modelo:xs.map(x=>x.cod||x.aba).join('+')+' ('+(xs[0].papel||'forro')+')'+(__ESG.has(xc)&&tot>(xt.estoque||0)+0.05?' · ESGOTADO confirmado (estoque tinha '+tfmt(xt.estoque,1)+'m · diferença '+tfmt(tot-(xt.estoque||0),1)+'m)':''),cor:[...new Set(xs.map(x=>x.cor).filter(Boolean))].join('/'),m:Math.round(tot*10)/10,por:whoName()}];
         xD.corteOut=xD.corteOut||{total:0,cores:{}}; xD.corteOut.total=Math.round((xD.corteOut.total+tot)*10)/10; xs.forEach(x=>{ if(x.cor) xD.corteOut.cores[x.cor]=Math.round(((xD.corteOut.cores[x.cor]||0)+x.mt)*100)/100; });
         xD.updatedAt=now; xD.updatedBy=(FBUSER&&FBUSER.email)||''; tx.set(xref,xD); }
       rows.forEach(r=>{ const it=r.c; const pcs=r.g*f; const mtM=Math.round(r.len*f*10)/10; const share=lenSum?r.len/lenSum:1/rows.length;
@@ -3241,7 +3437,7 @@ async function regCorteCloud(tec){
     toast(livre?('✂ corte registrado · '+mt+' m de '+tec+' (tecido manual — sem baixa de estoque)'):('✂ corte registrado · '+mt+' m baixados de '+tec+(parcialCores.length?' · '+parcialCores.join(', ')+' fica p/ depois':'')));
     for(const r of rows){ const it=r.c; if(it.aba){ const falta=(it.pcs||0)-r.g*f; try{ await robCorteSync(it.aba,now.slice(0,10),Math.round(r.len*f*10)/10,{risco:{completos:r.comp,garments:r.g,moldes:r.moldes,len:r.len,mPc:r.mPc},parcial:parcialCores.length&&falta>0}); }catch(e){} } }
   }catch(e){ toast('⚠ '+(e&&(e.message||e.code)),6000); }
-  finally{ pgHide(); window.__cutBusy=false; } }
+  finally{ pgHide(); window.__cutBusy=false; __ESG=new Set(); } }
 async function desCorteCloud(id){ const d=CEVT.find(x=>x.id===id); if(!d) return;
   if(window.__cutBusy) return;
   const plan=d.origem==='planilha'||!d.tec; const mm=modOfLot(d);
@@ -3306,7 +3502,7 @@ function cutGroupFull(tc){ const its=CCONF.filter(c=>(c.tec||'?')===tc); if(!its
  const tcs=t?((t.cores||[]).map(c=>corAvail(t,c))):[]; const tsum=tcs.reduce((s,x)=>s+x,0);
  const cores=t?((t.cores&&t.cores.length)?(t.cores||[]).map((c,i)=>`<div style="display:flex;gap:6px;align-items:center;margin:2px 0"><span style="flex:1;font-size:11.5px"><b>${esc(c.cor)}</b> <small style="color:#6b6459">saldo ${corAvail(t,c)} m${tsum?' · '+Math.round(tcs[i]/tsum*100)+'%':''}</small></span><input id="ccK${i}_${tc}" type="number" placeholder="folhas" style="max-width:86px" oninput="ccCalc('${tc}')"><span id="ccKm${i}_${tc}" style="width:64px;text-align:right;font:700 10.5px var(--mono);color:#6b6459">—</span><span class="ccskip" id="ccS${i}_${tc}" title="não cortar esta cor agora — fica p/ um 2º corte" onclick="ccSkip('${tc}',${i})">⏸</span></div>`).join(''):'<div class="sm">tecido sem cores cadastradas — desconta do estoque total</div>'):'';
  const riscoRows=its.map(c=>{ const m=DEB.models.find(x=>x.aba===c.aba)||{}; const plus=modelIsPlus(m); const k=cssIdA(c.id);
-   const xrows=tecs2Of(m).map((x,j)=>{ const xt=TDOCS.find(q=>q.code===x.tec); const cs=xt?(xt.cores||[]):[]; return `<div class="xrow"><span><b>${esc(x.tec)}</b> <small>${esc(x.papel)}${xt?' · '+esc(xt.nome):' · <span style="color:#C0392B">não está na nuvem</span>'}</small></span><input id="rkX_${k}_${j}" type="number" step="0.1" placeholder="metros" oninput="ccCalc('${tc}')">${cs.length?`<select id="rkXc_${k}_${j}">${cs.map(cc=>`<option value="${esc(cc.cor)}">${esc(cc.cor)} ${xt?corAvail(xt,cc):''}m</option>`).join('')}</select>`:`<span class="xo">${xt?fmt(Math.round(xt.estoque))+' m':''}</span>`}<span class="xo" id="rkXo_${k}_${j}">—</span></div>`; }).join('');
+   const xrows=tecs2Of(m).map((x,j)=>{ const xt=TDOCS.find(q=>q.code===x.tec); const cs=xt?(xt.cores||[]):[]; return `<div class="xrow"><span><b>${esc(x.tec)}</b> <small>${esc(x.papel)}${xt?' · '+esc(xt.nome):' · <span style="color:#C0392B">não está na nuvem</span>'}</small></span><input id="rkX_${k}_${j}" type="number" step="0.1" placeholder="metros" value="${(x.cons&&c.pcs)?Math.round(c.pcs*x.cons*10)/10:''}" oninput="ccCalc('${tc}')">${cs.length?`<select id="rkXc_${k}_${j}">${cs.map(cc=>`<option value="${esc(cc.cor)}">${esc(cc.cor)} ${xt?corAvail(xt,cc):''}m</option>`).join('')}</select>`:`<span class="xo">${xt?fmt(Math.round(xt.estoque))+' m':''}</span>`}<span class="xo" id="rkXo_${k}_${j}">—</span></div>`; }).join('');
    return `<div class="rkrow"><span>${codAba(c.cod||m.codigo,c.aba)}<br><small style="color:#6b6459">${c.parcial?`<span class="parc">parcial · faltam ${fmt(c.pcs||0)}</span>`:(c.pcs?fmt(c.pcs)+' pçs':'')}${plus?' · PLUS':''}</small> <span style="cursor:pointer;color:#9a5a00;font-size:10px" onclick="addTec2('${c.aba}')">＋ forro</span></span><label><span class="rklab">COMPLETOS</span><input id="rkC_${k}" placeholder="${plus?'2-BP 2-BM':'1-P 1-M 1-G'}" oninput="ccCalc('${tc}')"></label><label><span class="rklab">MOLDES/PÇ</span><input id="rkM_${k}" type="number" placeholder="14" oninput="ccCalc('${tc}')"></label><label><span class="rklab">ÁREA %</span><input id="rkA_${k}" type="number" step="0.01" placeholder="49.05" value="${its.length===1?'100':''}" oninput="ccCalc('${tc}')"></label><span class="rkout" id="rkO_${k}">—</span>${xrows}</div>`; }).join('');
  const coresL=livre?`<div style="font:800 9.5px var(--mono);color:#6b6459;margin-bottom:2px">CORES (manual — folhas por cor) <button class="tg" onclick="ccLAdd('${tc}')">⊕ cor</button></div><div id="ccL_${tc}">${ccLRow(tc)}</div>`:'';
  const calc=(t||livre)?`<div style="border:1.5px dashed #2E7D32;border-radius:10px;background:#F4FAF3;padding:10px 12px">
@@ -3372,7 +3568,7 @@ function robFichaHTML(kind,key){
   if(s){ const m=s.m;
     vw=`<div class="ovbig" onclick="openModel('${m.aba}')" style="cursor:pointer" title="ficha completa">${m.foto?`<img loading="lazy" decoding="async" src="${m.foto}">`:''}</div>
      <b>${m.aba}${m.codigo?' · '+m.codigo:''}</b><div class="ovnm2">${esc(m.nome.replace(/^\S+\s*[-·]?\s*/,''))}</div>
-     <div class="ovdt2">${m.qt?fmt(m.qt)+' pçs':''}${m.prazo?' · prazo '+dtBR(m.prazo):''} · ${s.elo==='preparando'?'RISCO ✓':'risco pendente'}</div>${robChkHTML(m)}
+     <div class="ovdt2">${m.qt?fmt(m.qt)+' pçs':''}${m.prazo?' · prazo '+dtBR(m.prazo):''} · ${s.elo==='preparando'?'RISCO ✓':'risco pendente'}</div>${robChkHTML(m)}${tecNeedTable(m)}
      <button class="tg on" style="width:100%;margin-top:7px;background:#2E7D32;border-color:#2E7D32" onclick="confOne('${m.aba}')">✔ CONFIRMAR ESTE</button>
      <button class="tg" style="width:100%;margin-top:5px" onclick="openModel('${m.aba}')">ficha completa</button>`; }
   return `<div class="mph" style="padding:14px 46px 8px 14px"><div style="display:flex;gap:12px">
@@ -3390,7 +3586,7 @@ function robFichaHTML(kind,key){
   const ts=tecidoOf(m); const t=ts[0];
   return box(m, esc(m.aba)+(m.codigo?' · '+esc(String(m.codigo)):''), esc(m.nome),
     (t?chip(esc(t.code)+' · '+fmt(Math.round(t.estoque))+' m'):'')+(m.risco?chip('RISCO ✓ pronto p/ cortar','g'):chip('⚠ risco pendente','r')),
-    `<div class="kv2"><b>Peças (plano)</b><span>${m.qt?fmt(m.qt):'—'}</span><b>Prazo</b><span>${m.prazo?dtBR(m.prazo):'—'}</span><b>Lote</b><span>esperando corte</span></div>`,
+    `<div class="kv2"><b>Peças (plano)</b><span>${m.qt?fmt(m.qt):'—'}</span><b>Prazo</b><span>${m.prazo?dtBR(m.prazo):'—'}</span><b>Lote</b><span>esperando corte</span></div>${tecNeedTable(m)}`,
     `<button class="tg on" style="background:#2E7D32;border-color:#2E7D32" onclick="confOne('${m.aba}')">✔ CONFIRMAR P/ CORTE</button><button class="tg" onclick="openModel('${m.aba}')">ficha completa</button>${RFICHA&&RFICHA.back?`<button class="tg" onclick="RFICHA={kind:'grp',key:'${RFICHA.back}'};render()">← voltar</button>`:''}`)
    +msgThread('mod:'+m.aba,'rfI',`rfMsgSend('${m.aba}')`); }
  if(kind==='conf'){ const c=CCONF.find(x=>x.id===key); if(!c) return '';
@@ -3452,10 +3648,7 @@ async function togAmostraC(id){ const d=CEVT.find(x=>x.id===id); if(!d||!d.env) 
   try{ await FB.setDoc(FB.doc(FB.db,'cortes',id),{...d,env}); if(d.aba) setTimeout(()=>robCosturaSync(d.aba),800); }catch(e){ toast('Erro: '+(e&&e.code),5000); } }
 function trazKey(mo,co,sa){ return String(mo||'')+'|'+String(co||'')+'|'+String(sa||''); }
 /* v9.28c: o mesmo lote da planilha pode ganhar saída DEPOIS de trazido p/ a nuvem → não pode entrar na chave */
-function trazHit(d,l){ const x=d&&d.xref; if(!x||!l) return false;
-  if(codNorm(fixCod(x.modelo))!==codNorm(fixCod(l.modelo))) return false;
-  if(String(x.corte||'')!==String(l.corte||'')) return false;
-  return !x.saida||!l.saida||String(x.saida)===String(l.saida); }
+/* trazHit: v9.31h — ver feat931h */
 function trazido(l){ return CEVT.some(d=>trazHit(d,l))||CEVTX.some(d=>trazHit(d,l)); }
 function lotesDup(){ /* lotes da planilha que ainda contam em dobro (chave antiga ≠, mas modelo+corte casam) — só diagnóstico */
   return (ROB.lots||[]).filter(l=>l.corte&&trazido(l)&&!CEVT.some(d=>d.xref&&trazKey(d.xref.modelo,d.xref.corte,d.xref.saida)===trazKey(l.modelo,l.corte,l.saida))); }
@@ -3480,7 +3673,9 @@ async function trazerLot(i){ const l=ROBXP[i]; if(!l){ toast('lote não encontra
   finally{ pgHide(); window.__chgBusy=false; } }
 function chegList(d){ if(d.chegadas&&d.chegadas.length) return d.chegadas;
   if(d.cheg) return [{id:'LEG',data:d.cheg.data,qtd:d.pcs||0,def:0,retrab:false,legado:true,by:(d.cheg.by||'')}];
+  const pl=planLotOf(d); if(pl&&pl.real) return [{id:'PLAN',data:pl.real,qtd:d.pcs||0,def:0,retrab:false,legado:true,by:'planilha'}];   /* v9.31h */
   return []; }
+function planLotOf(d){ try{ return (ROB.lots||[]).find(l=>l.corte&&trazHit(d,l))||null; }catch(e){ return null; } }
 function chegRec(d){ return chegList(d).filter(e=>!e.retrab).reduce((s,e)=>s+(+e.qtd||0),0); }
 function chegDef(d){ return chegList(d).reduce((s,e)=>s+(+e.def||0),0); }
 function chegPend(d){ return (d.pcs||0)-chegRec(d); }
@@ -3645,7 +3840,7 @@ function openAddFila(){ const est=TDOCS.filter(t=>t.status!=='esgotado'&&!t.sobr
     <div class="frm">
       <label style="grid-column:1/-1">Tecido<select id="afT">${opts||'<option value="">— sem tecidos na nuvem —</option>'}</select></label>
       <label style="grid-column:1/-1">Modelo (código ou texto livre)<input id="afM" placeholder="ex.: M115 vestido novo"></label>
-      <label>Peças<input id="afQ" type="number" placeholder="150"></label>
+      <label>Peças<input id="afQ" type="number" placeholder="pçs"></label>
     </div>
     <div class="sm" style="margin-top:8px">Entra com a etiqueta <b>manual · ${whoName()}</b>. Some quando você apagar (🗑) — os automáticos vêm da DEBORA.</div>`,
     `<button class="tb ok" onclick="saveFilaManual()">ADICIONAR</button>`); }
