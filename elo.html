@@ -823,7 +823,7 @@ body.teste header.top{box-shadow:inset 0 -6px 0 #C0392B}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>EXPRIM <em>· ELO</em><span id="teste">TESTE</span><a id="lkTeste" href="elo_teste.html" title="abrir a versão de teste (mesmos dados)">🧪 TESTE</a><a id="lkElo" href="elo.html" title="voltar p/ o ELO">← ELO</a><a id="lkCopy" href="#" onclick="event.preventDefault();testeCopiar()" title="copia TODOS os dados do ELO p/ as coleções teste_*">📥 copiar do ELO</a><a id="lkWipe" href="#" onclick="event.preventDefault();testeLimpar()" title="apaga os dados de teste">🗑 limpar</a></b><span><b id="vtag">v9.32f</b> <b id="cldot" class="cd ok">● salvo</b></span></div>
+  <div class="brand"><b>EXPRIM <em>· ELO</em><span id="teste">TESTE</span><a id="lkTeste" href="elo_teste.html" title="abrir a versão de teste (mesmos dados)">🧪 TESTE</a><a id="lkElo" href="elo.html" title="voltar p/ o ELO">← ELO</a><a id="lkCopy" href="#" onclick="event.preventDefault();testeCopiar()" title="copia TODOS os dados do ELO p/ as coleções teste_*">📥 copiar do ELO</a><a id="lkWipe" href="#" onclick="event.preventDefault();testeLimpar()" title="apaga os dados de teste">🗑 limpar</a></b><span><b id="vtag">v9.32h</b> <b id="cldot" class="cd ok">● salvo</b></span></div>
   <nav class="tabs"><button class="tab on" data-v="debora">CRIAÇÃO</button><button class="tab" data-v="roberto">PRODUÇÃO</button><button class="tab" data-v="pedidos">PEDIDOS</button><button class="tab" data-v="tecidos">TECIDOS</button><button class="tab" data-v="boletos">💰 BOLETOS</button><button class="tab" data-v="lista">🔄 SINCRONIZAR<span id="syncBd" class="tbd" hidden>0</span></button></nav>
   <span id="who" class="who"></span><button id="leveBtn" class="btn exp" onclick="exportDadosLeve()" title="JSON sem fotos (~1 MB): DEBORA · lotes · cortes na nuvem · CUSTO + entradas · tecidos · pedidos · boletos · correções — p/ mandar no chat">📤 dados (leve)</button><button id="expBtn" class="btn exp" title="HTML com os dados e fotos embutidos (pesado), p/ mandar no WhatsApp">📤 snapshot</button><button id="upBtn" class="btn" title="enviar planilha (.xlsx) — o arrastar continua funcionando">+ .xlsx</button><button id="outBtn" class="btn" hidden>SAIR</button>
   <div id="snap"></div>
@@ -1874,7 +1874,7 @@ function renderRoberto(A){
     </div>`;}).join('');
   const autoTag=new Set(filaR.flatMap(r=>[r.m.aba,String(r.m.codigo||'')]));
   const manHtml=()=>{ const btn=`<div class="fg open"><div class="fgh" style="border-style:dashed;cursor:pointer" onclick="openAddFila()"><i class="noth"></i><div><b>＋ ADICIONAR À FILA</b><span>tecido + modelo, na mão · salvo na nuvem</span></div></div></div>`;
-    if(!FMAN.length) return btn;
+    if(!FMAN.length) return '';
     const rows=FMAN.slice().sort((a,b)=>String(a.at).localeCompare(b.at)).map(f=>{ const t=TDOCS.find(x=>x.code===f.tec);
       const dup=[...autoTag].some(k=>k&&f.modelo.toUpperCase().includes(String(k).toUpperCase()));
       return `<div class="frow"><input type="checkbox" class="cfk" data-g="__man" data-man="${f.id}" data-nm="${esc(f.modelo)}" data-tec="${esc(f.tec)}" data-q="${f.pcs||''}" onclick="event.stopPropagation()"><span class="mc">${esc(f.tec)}${t?' · '+esc(t.nome):''}</span><span class="nm">${esc(f.modelo)}</span><span class="sm">${f.pcs?fmt(f.pcs)+' pçs · ':''}<b class="okt" style="color:#8a6d00">manual · ${esc(f.who)}</b>${dup?' · <b class="okt">✓ já na fila automática</b>':''}</span><button class="tg" style="margin-left:auto" onclick="delFilaManual('${f.id}')">🗑</button></div>`; }).join('');
@@ -1921,8 +1921,8 @@ function renderRoberto(A){
   const inner=`<div class="kacc">
     ${K('fila','FILA DE CORTE','g',filaR.length,`${fmt(filaR.reduce((s,r)=>s+(r.m.qt||0),0))} pçs · da DEBORA`,`${prep.length} prontos (risco ✓) · ${wait.length} aguardando risco`,prep.length?'ok':'',()=>`
       <div class="ptog"><span class="hint" style="padding:0">${FGRP&&juntos.length?`${juntos.length} tecido(s) com 2+ modelos na fila — cortar no mesmo enfesto aproveita melhor o tecido.`:''}</span>
-        ${FGRP?`<button class="tg ${UI.fgAll?'on':''}" onclick="fgAll()">${UI.fgAll?'recolher tudo':'expandir tudo'}</button>`:''}<button class="tg ${FGRP?'on':''}" onclick="FGRP=!FGRP;render()">${FGRP?'por tecido (mesma NF)':'por prontidão'}</button></div>
-      ${FGRP?((WIDE?filaWide:(grpHtml+manHtml()))||'<div class="empty">nenhum</div>'):`<h3>prontos (RISCO ✓) <span>${prep.length}</span></h3>${prep.map(filaRow).join('')||'<div class="empty">nenhum</div>'}<h3>aguardando risco <span>${wait.length}</span></h3>${wait.map(filaRow).join('')||'<div class="empty">nenhum</div>'}`}`,FGRP?'por tecido (mesma NF)':'por prontidão')}
+        ${(!WIDE&&FGRP)?`<button class="tg ${UI.fgAll?'on':''}" onclick="fgAll()">${UI.fgAll?'recolher tudo':'expandir tudo'}</button>`:''}</div>
+      ${(FGRP||WIDE)?((WIDE?filaWide:(grpHtml+manHtml()))||'<div class="empty">nenhum</div>'):`<h3>prontos (RISCO ✓) <span>${prep.length}</span></h3>${prep.map(filaRow).join('')||'<div class="empty">nenhum</div>'}<h3>aguardando risco <span>${wait.length}</span></h3>${wait.map(filaRow).join('')||'<div class="empty">nenhum</div>'}`}`,FGRP?'por tecido (mesma NF)':'por prontidão')}
     ${K('cortar','🧺 AGUARDANDO CORTAR','g',CCONF.length,`${CCONF.filter(c=>c.parcial).length?CCONF.filter(c=>c.parcial).length+' parcial · ':''}risco · enfesto · cortar junto`,'confirmados da FILA','ok',cortarBody)}
     ${K('sair','📦 AGUARDANDO SAIR','',cloudPend.length+par.length,`${fmt(cloudPend.reduce((s,d)=>s+(d.pcs||0),0)+par.reduce((s,l)=>s+(l.qtd||0),0))} pçs cortadas`,'enviar p/ oficina',(cloudPend.length+par.length)?'ok':'',sairBody)}
     ${K('par','CORTADO · PARADO','',par.length,`${fmt(par.reduce((s,l)=>s+(l.qtd||0),0))} pçs sem sair`,oldest?`mais antigo: ${dtBR(oldest)} · ${daysBetween(oldest,TODAY)}d`:'—',par.length&&oldest&&daysBetween(oldest,TODAY)>7?'late':'',()=>par.sort((a,b)=>(a.corte||'')<(b.corte||'')?-1:1).map(lotRow).join('')||'<div class="empty">nenhum</div>')}
@@ -2561,7 +2561,7 @@ function isLucas(){ return !!(FBUSER&&FBUSER.email&&FBUSER.email.startsWith('exp
 function croLivres(){ return CRO.filter(c=>!c.usedBy); }
 function croRailBtn(){ const l=croLivres().length; return `<button class="brc ${DFASE==='cro'?'gold':''}" aria-selected="${DFASE==='cro'}" onclick="DFASE='cro';DMSEL=null;render()"><span class="ph">📷 CROQUIS</span><div class="big">${l}</div><div class="pcs">livres · ${CRO.length-l} usado(s)</div></button>`; }
 function croAddBar(){ if(!isLucas()) return `<div class="pvnote">📷 Só o Lucas adiciona fotos e cria modelos aqui.</div>`;
-  return `<div class="addbar"><button class="btn" onclick="croPick(true)">📷 TIRAR FOTO</button><button class="btn sec" onclick="croPick(false)">🖼 DA GALERIA</button><button class="btn sec" onclick="croImpPick()" title="importar várias fotos de um .json preparado no chat (croquis_fotos.json)">📥 importar (.json)</button><span class="lk">croqui ou foto real · 1024px guardada à parte, miniatura 300px aqui</span><button class="tg" style="margin-left:auto" onclick="fotoCompact()" title="Reduz fotos de modelos concluídos p/ 160px e separa originais dos croquis antigos">🗜 compactar fotos</button></div>`; }
+  return `<div class="addbar"><button class="btn" onclick="croPick(true)">📷 TIRAR FOTO</button><button class="btn sec" onclick="croPick(false)">🖼 DA GALERIA</button><button class="btn sec" onclick="croImpPick()" title="importar várias fotos de um .json preparado no chat (croquis_fotos.json)">📥 importar (.json)</button><span class="lk">croqui ou foto real · várias de uma vez pela galeria · nome do arquivo vira memo/código · 1024px guardada à parte, miniatura 300px aqui</span><button class="tg" style="margin-left:auto" onclick="fotoCompact()" title="Reduz fotos de modelos concluídos p/ 160px e separa originais dos croquis antigos">🗜 compactar fotos</button></div>`; }
 async function fotoCompact(){ if(!isLucas()) return; if(window.__fcBusy) return; window.__fcBusy=true;
   const cand=DEB.models.filter(m=>m.concl&&m.foto&&m.foto.length>40000); const old=CRO.filter(c=>c.img&&!c.thumb);
   if(!cand.length&&!old.length){ toast('✓ nada p/ compactar'); window.__fcBusy=false; return; }
@@ -2639,19 +2639,25 @@ async function croDel(id){ if(!isLucas()) return; const c=CRO.find(x=>x.id===id)
   try{ await FB.deleteDoc(FB.doc(FB.db,'cro_elo',id)); try{ await FB.deleteDoc(FB.doc(FB.db,'cro_img',id)); }catch(e){} delete CROIMG[id];
     if(used){ const m=DEB.models.concat(DESC||[]).find(x=>x.aba===used); if(m&&m.cro===id){ try{ await FB.setDoc(FB.doc(FB.db,'elo_deb',used),{cro:null},{merge:true}); m.cro=null; }catch(e){} } }
     CRO=CRO.filter(x=>x.id!==id); CSEL=null; CMODE='view'; if(window.innerWidth<980) closeMod(); render(); toast('🗑 croqui apagado'+(used?` · ${used} mantém a foto`:'')); }catch(e){ toast('⚠ '+(e&&(e.code||e.message)),5000); } }
-function croPick(camera){ if(!isLucas()) return; const i=document.createElement('input'); i.type='file'; i.accept='image/*'; if(camera) i.setAttribute('capture','environment');
-  i.onchange=async()=>{ const f=i.files[0]; if(!f) return; toast('⏳ comprimindo foto…',15000);
-    let d=await resizeBlob(f,1024); if(!d){ toast('⚠ não consegui ler a imagem'); return; }
-    if(d.length>900000){ d=await resizeBlob(f,720); } if(!d||d.length>900000){ toast('⚠ foto muito grande mesmo reduzida — tente outra'); return; }
-    const th=(await resizeBlob(f,300))||d;
-    const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); const kb=Math.round(d.length*3/4/1024);
-    const c={id,thumb:th,memo:'',at:new Date().toISOString(),by:whoName(),usedBy:null,kb};
-    try{ const b=FB.writeBatch(FB.db); b.set(FB.doc(FB.db,'cro_img',id),{id,img:d,at:c.at}); b.set(FB.doc(FB.db,'cro_elo',id),c); await b.commit(); CROIMG[id]=d; if(!CRO.some(x=>x.id===id)) CRO.unshift(c); CSEL=id; CMODE='memo'; if(window.innerWidth>=980) DFASE='cro'; croRefresh(); toast(`📷 foto guardada · ${kb} KB`); }
-    catch(e){ toast('⚠ '+(e&&(e.code||e.message)),6000); } };
+/* v9.32h: várias fotos de uma vez (galeria) · nome do arquivo vira memo/código sugerido */
+function croNomeArq(f){ return String((f&&f.name)||'').replace(/\.[a-z0-9]+$/i,'').replace(/[_\-]+/g,' ').trim().slice(0,40); }
+async function croSaveFile(f,memoDef){ let d=await resizeBlob(f,1024); if(!d) throw new Error('não consegui ler a imagem');
+  if(d.length>900000){ d=await resizeBlob(f,720); } if(!d||d.length>900000) throw new Error('foto muito grande mesmo reduzida');
+  const th=(await resizeBlob(f,300))||d;
+  const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); const kb=Math.round(d.length*3/4/1024);
+  const c={id,thumb:th,memo:memoDef||'',at:new Date().toISOString(),by:whoName(),usedBy:null,kb};
+  const b=FB.writeBatch(FB.db); b.set(FB.doc(FB.db,'cro_img',id),{id,img:d,at:c.at}); b.set(FB.doc(FB.db,'cro_elo',id),c); await b.commit(); CROIMG[id]=d; if(!CRO.some(x=>x.id===id)) CRO.unshift(c); return c; }
+function croPick(camera){ if(!isLucas()) return; const i=document.createElement('input'); i.type='file'; i.accept='image/*'; if(camera) i.setAttribute('capture','environment'); else i.multiple=true;
+  i.onchange=async()=>{ const files=[...(i.files||[])]; if(!files.length) return; const N=files.length; let ok=0, first=null; const errs=[];
+    if(N>1) toast(`📷 ${N} fotos — não feche a página até terminar`,6000);
+    for(let k=0;k<N;k++){ const f=files[k]; toast(N>1?`⏳ ${k+1}/${N} · ${croNomeArq(f)||'foto'}…`:'⏳ comprimindo foto…',20000);
+      try{ const c=await croSaveFile(f,croNomeArq(f)); ok++; if(!first) first=c; } catch(e){ errs.push((croNomeArq(f)||'foto')+': '+(e&&(e.code||e.message))); } }
+    if(first){ CSEL=first.id; CMODE='memo'; if(window.innerWidth>=980) DFASE='cro'; } croRefresh();
+    toast(ok?`📷 ${ok} foto(s) guardada(s)${errs.length?' · ⚠ '+errs.length+' falhou(aram)':''}`:'⚠ '+(errs[0]||'nenhuma foto'),errs.length?9000:4000); if(errs.length) console.warn('croPick',errs); };
   i.click(); }
 function croNextM(){ const n=Math.max(0,...DEB.models.concat(DESC||[]).map(m=>+String(m.aba||'').replace(/\D/g,'')||0)); return 'M'+(n+1); }
 function croCodeExists(c){ c=String(c||'').trim().toUpperCase().replace(/\s+/g,''); if(!c) return null; return DEB.models.find(m=>String(m.codigo||'').toUpperCase()===c)||null; }
-function croStartForm(id){ const c=CRO.find(x=>x.id===id); if(!c||!isLucas()) return; NMF={cod:'',tec:null,qt:'',normal:true,plus:false,memo:c.memo||''}; CSEL=id; CMODE='form'; croRefresh(); }
+function croStartForm(id){ const c=CRO.find(x=>x.id===id); if(!c||!isLucas()) return; const sug=/^[A-Z]?\s?\d{3,7}$/i.test((c.memo||'').trim())?(c.memo||'').trim().toUpperCase():''; NMF={cod:sug,tec:null,qt:'',normal:true,plus:false,memo:sug?'':(c.memo||'')}; CSEL=id; CMODE='form'; croRefresh(); }
 function croCanGo(){ return !!(NMF&&!croCodeExists(NMF.cod)&&NMF.tec&&NMF.tec.tec&&(NMF.normal||NMF.plus)); }
 function croWhy(){ const w=[]; if(croCodeExists(NMF.cod)) w.push('código duplicado'); if(!(NMF.tec&&NMF.tec.tec)) w.push('tecido'); if(!NMF.normal&&!NMF.plus) w.push('tamanho'); return w.length?'falta: '+w.join(' · '):'pronto p/ confirmar'; }
 function croFormHTML(c){ const ex=croCodeExists(NMF.cod); const nm=croNextM();
