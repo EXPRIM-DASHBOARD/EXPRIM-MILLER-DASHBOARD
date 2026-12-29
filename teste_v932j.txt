@@ -1,0 +1,29 @@
+TESTE · ELO v9.32j · 29/12/26 — cores em metros · foto↔croqui · código duplicado · limpeza de croquis
+
+1.1  | tecCoresUnidade: T91 m/m certo · T04 rolos/rolos (saldo 6% off → conferir) · T75 m (incerto, 750 vs 617) · T99 sem mediaRolo = null | ✓ | [{"ent":"m","sal":"m","sure":true,"offE":0,"offS":0},{"ent":"rolos","sal":"rolos","sure":false,"offE":2,"offS":6},{"ent":"m","sal":"m","sure
+1.1b | T118 (pedido): entrada em ROLOS (4/2/3) e saldo já em METROS (202/100/155) → detectado ent=rolos · sal=m       | ✓ | {"ent":"rolos","sal":"m","sure":true,"offE":0,"offS":0}
+1.2  | ANTES da migração: corAvail(T91,CLASSIC) = 289,6 × 69,2 = 20.040 (o bug)                                       | ✓ | 20040.3
+1.3  | migração: T91 coresEmM (valores iguais) · T04 cores 4/3/10 rolos → 276,8 / 207,6 / 692,0 m c/ rolos guardados · T75 ⚠ incerto · T99 coresEmM · T118 entrada 4→203,2 m, saldo 202 mantido | ✓ | [{"cor":"A","entrada":203.2,"saldo":202,"rolos":4},{"cor":"B","entrada":101.6,"saldo":100,"rolos":2},{"cor":"C","entrada":152.4,"saldo":155,
+1.4  | T04: saldo das cores 346 ≠ estoque 327 → obsCores "convertidas … diferença 19,0m — conferir" · log gravado · merge no Firestore | ✓ | ⚠ cores convertidas p/ metros (v9.32j · entrada+saldo em rolos) · saldo das cores difere do estoque em 19,0m — conferir em EDITAR
+1.5  | DEPOIS: tecMR = null · corAvail(T91,CLASSIC) = 289,6 · TEC.items leva coresEmM                                 | ✓ | 289.6
+1.6  | 2ª chamada não muda nada (idempotente)                                                                         | ✓ | 
+2.1  | cartão T91: "289,6 / 289,6 m · 4 rolo(s) · 52%" · cabeçalho "553,3 m · 8 rolos · 69,2 m/rolo"                  | ✓ | CORES · m · rolos 553,3 m · 8 rolos · 69,2 m/rolo CLASSIC(AZUL) 289,6 / 289,6 m · 4 rolo(s) · 52% <i class="cw" style="background:repeating-
+2.2  | cartão T04 convertido: "276,8 / 276,8 m · 4 rolo(s)" + aviso ⚠ conferir                                        | ✓ | 
+2.3  | EDITAR T91: coluna ROLOS (inputs data-f=rolos = 4·2·2) · resumo ✓ entrada 553,3 · ✓ saldo · ✓ rolos 8 · NF 8   | ✓ | ✓ entrada das cores 553,3 m · recebido 553,3 m✓ saldo das cores 553,3 m · estoque 553,3 m✓ rolos por cor 8 · NF 8
+2.4  | mudar saldo CLASSIC p/ 200 → resumo ⚠ saldo das cores 463,7 m · estoque 553,3 m — diferença −89,6              | ✓ | ✓ entrada das cores 553,3 m · recebido 553,3 m⚠ saldo das cores 463,7 m · estoque 553,3 m — diferença -89,6 m✓ rolos por cor 8 · NF 8
+2.5  | rolos CLASSIC 4→5 → ⚠ rolos por cor 9 · NF 8                                                                   | ✓ | 
+2.6  | SALVAR grava coresEmM=true · rolos por cor · mediaRolo recalculado = 553,3/8 = 69,2                            | ✓ | 
+2.7  | entrada de pedido grava coresEmM:true (cores em metros desde a origem)                                         | ✓ | 
+3.1  | EDITAR FICHA tem botão 🗂 DO CROQUI                                                                            | ✓ | 
+3.2  | seletor lista os croquis (livre primeiro, usado apagado) com memo                                              | ✓ | 
+3.3  | escolher c1 → foto 800px no editor (shrink@800) · fotoCro=c1 · volta ao EDITAR com preview                     | ✓ | 
+3.4  | SALVAR → ficha M242 foto gravada + cro=c1 · croqui c1 usedBy=M242 · original cro_img/c1 apagado                | ✓ | ["cro_elo/c1"]
+4.1  | código 12258 duplicado → caixa com CRIAÇÃO ▸ COSTURA · PRODUÇÃO ▸ na oficina · lote ✂ 09/12/26 · 100 pçs · JOSE · "sem foto" · origem planilha | ✓ |  CRIAÇÃO ▸ COSTURA PRODUÇÃO ▸ na oficina ✂ 09/12/26 · 100 pçs · JOSE · prev 24/12/26 criada 11/12/26 a partir da planilha do Roberto (SEM FI
+4.2  | botões: ↗ ABRIR M242 · 📎 USAR ESTA FOTO EM M242 · ↻ É REPETIÇÃO → 12258 REP · CONFIRMAR desabilitado          | ✓ | 
+4.3  | 📎 USAR ESTA FOTO → M242 recebe foto 800px + cro=c3 + log · c3 usedBy=M242 · cro_img/c3 apagado · formulário fechado (NMF=null) | ✓ | 
+4.4  | código de modelo concluído c/ foto (M245) → CRIAÇÃO ▸ ✅ CONCLUÍDO · botão "TROCAR A FOTO DE M245"              | ✓ | 
+4.5  | "12258 REP" é código livre → ✓                                                                                 | ✓ | 
+5.1  | NOVO MODELO: ficha nasce com foto 800px (não a miniatura) · cro_img/c4 apagado · croqui usedBy                 | ✓ | elo_deb/M246
+6.1  | 🗑 limpar usados (>30d): apaga c2 (usado 01/10) e c5 · mantém c1/c3/c4 (usados hoje)                           | ✓ | c1,c3,c4
+6.2  | barra CROQUIS tem "🗑 limpar usados"                                                                           | ✓ | 
+26/26

@@ -710,6 +710,9 @@ header.top .who{font:600 10px var(--mono);opacity:.75;max-width:160px;overflow:h
 .lmemo{width:100%;box-sizing:border-box;border:1.5px dashed rgba(28,26,23,.25);border-radius:8px;padding:6px 8px;font:12px var(--sans);min-height:34px;background:#FFFDF7;margin-top:6px}
 .defT{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .defT label{display:block;font:800 9px var(--mono);color:#6b6459}.defT input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:6px;padding:5px 6px;font:inherit}
+/* ===== v9.32j · croqui picker · dup box ===== */
+.crogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;max-height:60vh;overflow:auto}.croi{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:4px;background:#fff;text-align:center}.croi img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block}.croi.used{opacity:.45}.croi:hover{border-color:#1D2A3F}
+.dupbox{margin-top:6px;border:1.5px solid #B3352E;background:#FBF0EE;border-radius:10px;padding:9px 11px;font-family:var(--sans);text-transform:none;letter-spacing:0}.dupbox .t{color:#B3352E;font-weight:800;font-size:12px}.dupbox .where{display:flex;gap:10px;align-items:flex-start;margin-top:8px}.dupbox .ph{width:52px;height:68px;border-radius:7px;background:#e7e2d6 center/cover no-repeat;border:1px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font:600 9px var(--mono);color:#5B554B;text-align:center}.dupbox b.cod{font:800 13px var(--mono)}.dupbox .nm{color:#5B554B;font-size:12px}.dupbox .path{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}.dupbox .crumb{display:inline-flex;align-items:center;gap:4px;font:700 9.5px var(--mono);border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 7px}.dupbox .crumb b{color:#1D2A3F}.dupbox .crumb.p b{color:#7A4E00}.dupbox .acts{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}.dupbox .acts .btn{padding:6px 9px;font-size:10px}
 /* ===== v9.32i · ficha: rótulo em cima · TECIDO em chips · foto/estação no editor ===== */
 .kv2>div{grid-template-columns:1fr;gap:1px;padding:4px 0}.kv2>div>b{padding-top:0}.kv2>div.w{grid-column:1/-1}
 .kv2 .tecv{gap:5px;row-gap:4px;min-width:0;max-width:100%;flex-wrap:wrap}.kv2 .tecv>span.tchip:first-child,.kv2 .tecv>span.tchip{flex:0 0 auto;max-width:100%;min-width:auto}
@@ -831,7 +834,7 @@ body.teste header.top{box-shadow:inset 0 -6px 0 #C0392B}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>EXPRIM <em>· ELO</em><span id="teste">TESTE</span><a id="lkTeste" href="elo_teste.html" title="abrir a versão de teste (mesmos dados)">🧪 TESTE</a><a id="lkElo" href="elo.html" title="voltar p/ o ELO">← ELO</a><a id="lkCopy" href="#" onclick="event.preventDefault();testeCopiar()" title="copia TODOS os dados do ELO p/ as coleções teste_*">📥 copiar do ELO</a><a id="lkWipe" href="#" onclick="event.preventDefault();testeLimpar()" title="apaga os dados de teste">🗑 limpar</a></b><span><b id="vtag">v9.32i</b> <b id="cldot" class="cd ok">● salvo</b></span></div>
+  <div class="brand"><b>EXPRIM <em>· ELO</em><span id="teste">TESTE</span><a id="lkTeste" href="elo_teste.html" title="abrir a versão de teste (mesmos dados)">🧪 TESTE</a><a id="lkElo" href="elo.html" title="voltar p/ o ELO">← ELO</a><a id="lkCopy" href="#" onclick="event.preventDefault();testeCopiar()" title="copia TODOS os dados do ELO p/ as coleções teste_*">📥 copiar do ELO</a><a id="lkWipe" href="#" onclick="event.preventDefault();testeLimpar()" title="apaga os dados de teste">🗑 limpar</a></b><span><b id="vtag">v9.32j</b> <b id="cldot" class="cd ok">● salvo</b></span></div>
   <nav class="tabs"><button class="tab on" data-v="debora">CRIAÇÃO</button><button class="tab" data-v="roberto">PRODUÇÃO</button><button class="tab" data-v="pedidos">PEDIDOS</button><button class="tab" data-v="tecidos">TECIDOS</button><button class="tab" data-v="boletos">💰 BOLETOS</button><button class="tab" data-v="lista">🔄 SINCRONIZAR<span id="syncBd" class="tbd" hidden>0</span></button></nav>
   <span id="who" class="who"></span><button id="leveBtn" class="btn exp" onclick="exportDadosLeve()" title="JSON sem fotos (~1 MB): DEBORA · lotes · cortes na nuvem · CUSTO + entradas · tecidos · pedidos · boletos · correções — p/ mandar no chat">📤 dados (leve)</button><button id="expBtn" class="btn exp" title="HTML com os dados e fotos embutidos (pesado), p/ mandar no WhatsApp">📤 snapshot</button><button id="upBtn" class="btn" title="enviar planilha (.xlsx) — o arrastar continua funcionando">+ .xlsx</button><button id="outBtn" class="btn" hidden>SAIR</button>
   <div id="snap"></div>
@@ -1520,7 +1523,7 @@ function renderCustoTab(){ const all=(ROB.custo||[]).slice(); if(!all.length) re
     ${tr||'<tr><td colspan="22" style="padding:14px;color:#6b6459">nada com esse filtro</td></tr>'}</table></div>
    <div class="culeg"><i style="background:#FBFAF6"></i>planilha (drop reescreve) <i style="background:#FFFDF0"></i>editável no ELO — verde = digitado por você · amarelo = sugerido pelo 🔍 (confira) · vermelho = R$/m ou consumo vazio <i style="background:#FBEDEB;border-color:#C0392B"></i>conflito: planilha e ELO mudaram diferente — escolha <i style="background:#F3F5F9"></i>calculado · clique no cabeçalho p/ ordenar · linha = modelo + data de corte</div>
   </section>`; }
-function tecFromCloud(docs){ return docs.map(t=>({code:t.code,nome:t.nome||'',forn:t.forn||'',nf:t.nf||'',categoria:t.categoria||'',estoque:t.estoque||0,usado:t.usado||0,status:(t.status==='esgotado'&&!(t.usado>0)&&!((t.cortes||[]).length)&&!t.sobras)?'estoque':(t.status||(t.estoque>0?'estoque':(((t.usado||0)>0||((t.cortes||[]).length))?'esgotado':'estoque'))),comp:t.comp||'',estacao:t.estacao||'',preco:t.preco??null,largura:t.largura??null,gramatura:t.gramatura??null,mediaRolo:t.mediaRolo??null,dataEntrada:t.dataEntrada||null,cores:t.cores||[],foto:t.foto||null,obs:t.obs||'',imposto:t.imposto??null,precoImp:t.precoImp??null,qtdPedida:t.qtdPedida??null,dataPedido:t.dataPedido||null,prevEntrega:t.prevEntrega||null,qtdRecebida:t.qtdRecebida??null,rolosRec:t.rolosRec??null,inspecao:t.inspecao||'',cortes:t.cortes||[],devol:t.devol||[],sobras:!!t.sobras,pecas:t.pecas||[],sobraOut:t.sobraOut||null,corteOut:t.corteOut||null,pedidoId:t.pedidoId||null})).sort((a,b)=>+a.code.replace(/\D/g,'')-+b.code.replace(/\D/g,'')); }
+function tecFromCloud(docs){ return docs.map(t=>({code:t.code,nome:t.nome||'',forn:t.forn||'',nf:t.nf||'',categoria:t.categoria||'',estoque:t.estoque||0,usado:t.usado||0,status:(t.status==='esgotado'&&!(t.usado>0)&&!((t.cortes||[]).length)&&!t.sobras)?'estoque':(t.status||(t.estoque>0?'estoque':(((t.usado||0)>0||((t.cortes||[]).length))?'esgotado':'estoque'))),comp:t.comp||'',estacao:t.estacao||'',preco:t.preco??null,largura:t.largura??null,gramatura:t.gramatura??null,mediaRolo:t.mediaRolo??null,coresEmM:!!t.coresEmM,obsCores:t.obsCores||null,dataEntrada:t.dataEntrada||null,cores:t.cores||[],foto:t.foto||null,obs:t.obs||'',imposto:t.imposto??null,precoImp:t.precoImp??null,qtdPedida:t.qtdPedida??null,dataPedido:t.dataPedido||null,prevEntrega:t.prevEntrega||null,qtdRecebida:t.qtdRecebida??null,rolosRec:t.rolosRec??null,inspecao:t.inspecao||'',cortes:t.cortes||[],devol:t.devol||[],sobras:!!t.sobras,pecas:t.pecas||[],sobraOut:t.sobraOut||null,corteOut:t.corteOut||null,pedidoId:t.pedidoId||null})).sort((a,b)=>+a.code.replace(/\D/g,'')-+b.code.replace(/\D/g,'')); }
 let FBUSER=null, FBUNSUB=[]; let CEVTX=[]; let CRO=[], CSEL=null, CMODE='view', NMF=null, DESC=[]; let TDOCS=[], PED=[], PFILT='PEDIDO', cur=null, CFG={}, TSEL=null, PSEL=null, DFASE='Corte', DMSEL=null, DCHIP={}, RSEL='fila', OFSEL=null, RFICHA=null, OFIC=[], RANK={k:'taxa',d:1}, ROBG=[], ROBXP=[], OFV=0, GV=0, FMAN=[], CCONF=[], CEVT=[], CPV={}, CUF='todos', CUQ='', CUX=false, CUS={k:'corte',d:-1}; let CODEFIX={}; let BOL=[], BOLF='PEND', BOLSORT={k:'venc',d:1}, BSEL=null, MSG=[]; const $$=q=>[...document.querySelectorAll(q)];
 function cloudSubscribe(){
   const {db,collection,doc,onSnapshot}=FB; FBUNSUB.forEach(f=>f()); FBUNSUB=[];
@@ -1530,7 +1533,7 @@ function cloudSubscribe(){
   FBUNSUB.push(onSnapshot(collection(db,'oficinas'),s=>{ OFIC=s.docs.map(d=>d.data()); render(); },e=>console.warn('oficinas',e&&e.code)));
   FBUNSUB.push(onSnapshot(collection(db,'cro_elo'),s=>{ CRO=s.docs.map(d=>d.data()).filter(x=>x&&x.id).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))); if(CSEL&&!CRO.some(c=>c.id===CSEL)){ CSEL=null; CMODE='view'; } render(); },e=>console.warn('cro_elo',e&&e.code)));
   FBUNSUB.push(onSnapshot(collection(db,'custo_elo'),s=>{ const m={}; s.docs.forEach(d=>{ const x=d.data(); if(x&&x.key) m[x.key]=x; }); CPV=m; render(); },e=>console.warn('custo_elo',e&&e.code)));   FBUNSUB.push(onSnapshot(collection(db,'fila_manual'),s=>{ FMAN=s.docs.map(d=>d.data()); render(); },e=>console.warn('fila_manual',e&&e.code)));   FBUNSUB.push(onSnapshot(collection(db,'msgs'),s=>{ MSG=s.docs.map(d=>d.data()).sort((a,b)=>String(a.at).localeCompare(String(b.at))); render(); },e=>console.warn('msgs',e&&e.code)));   FBUNSUB.push(onSnapshot(collection(db,'pedidos'),s=>{ PED=s.docs.map(d=>d.data()); render(); },e=>toast('Erro pedidos: '+e.code)));
-  FBUNSUB.push(onSnapshot(collection(db,'tecidos'),s=>{ TDOCS=s.docs.map(d=>d.data()); TEC={items:tecFromCloud(TDOCS),at:new Date().toISOString(),file:'app TECIDOS (nuvem)'}; render(); },e=>toast('Erro tecidos: '+e.code)));
+  FBUNSUB.push(onSnapshot(collection(db,'tecidos'),s=>{ TDOCS=s.docs.map(d=>d.data()); TEC={items:tecFromCloud(TDOCS),at:new Date().toISOString(),file:'app TECIDOS (nuvem)'}; render(); try{ if(typeof tecMigraLater==='function') tecMigraLater(); }catch(e){} },e=>toast('Erro tecidos: '+e.code)));
   FBUNSUB.push(onSnapshot(collection(db,'elo_deb'),s=>{ const all=s.docs.map(d=>d.data()).sort((a,b)=>+a.aba.replace(/\D/g,'')-+b.aba.replace(/\D/g,'')); all.forEach(m=>{ const it=tlItem(m,'Corte',/RISCO/i); if(it) m.risco=tlDone(it); }); DESC=all.filter(m=>m.descartado); DEB={models:all.filter(m=>!m.descartado),at:DEB.at,file:DEB.file}; render(); },e=>toast('Erro DEBORA: '+e.code)));
   FBUNSUB.push(onSnapshot(doc(db,'elo','deb_meta'),s=>{ if(s.exists()){ const m=s.data(); DEB.at=m.at; DEB.file=m.file; render(); } }));
   FBUNSUB.push(onSnapshot(doc(db,'elo','rob'),s=>{ if(s.exists()){ ROB=s.data(); robApplyFix(ROB); render(); } }));
@@ -2071,8 +2074,9 @@ function tecFichaHTML(code){
     }
   const ms=modelosDe(t).map(m=>({m,...eloOf(m)})); const atv=ms.filter(r=>!r.m.concl), hist=ms.filter(r=>r.m.concl);
   const kv=[['Categoria',t.categoria?esc(t.categoria):'<span style="color:#C0392B;font-weight:800">sem categoria — ✎ EDITAR</span>'],['NF',t.nf?`<span class="nflink" onclick="verNF('${esc(String(t.nf))}')">${esc(String(t.nf))}</span>`:'—'],['Entrada',dtBR(t.dataEntrada)||'—'],['Estoque',fmt(Math.round(t.estoque))+' m'],['Usado',fmt(Math.round(t.usado))+' m'],['Preço/m',t.preco!=null?'R$ '+t.preco.toLocaleString('pt-BR',{minimumFractionDigits:2}):'—'],['c/ imposto',impLbl(t)],['Pedido',t.qtdPedida?fmt(t.qtdPedida)+' m'+(t.dataPedido?' · '+dtBR(t.dataPedido):''):'—'],['Rolos · Insp.',(t.rolosRec!=null?fmt(t.rolosRec)+' rolos':'—')+(t.inspecao?' · '+esc(t.inspecao):'')],['Estação',t.estacao||'—'],['Composição',t.comp||'—'],['Largura',t.largura?t.largura+' m':'—'],['Gramatura',t.gramatura?t.gramatura+' g/m²':'—']];
-  const mR=t.mediaRolo;
-  const cores=t.cores.length?`<h4>CORES${mR?' · ROLOS':''}</h4><div class="cores">${t.cores.map(c=>`<div>${swBox(c)}<b>${esc(c.cor)}</b><span>${fmt(c.saldo)} / ${fmt(c.entrada)} ${mR?'rolos':'m'}${!mR&&c.rolos?` · ${fmt(c.rolos)} rolo(s)`:''}${mR?` · ${c.mt!=null?fmt(c.mt):fmt(Math.round(c.entrada*mR))} m`:''} · ${Math.round((c.pct||0)*100)}%</span></div>`).join('')}</div>`:'';
+  const mR=tecMR(t);
+  const rolosTot=(t.cores||[]).reduce((s,c)=>s+(+c.rolos||0),0)||t.rolosRec||0; const totE=(t.cores||[]).reduce((s,c)=>s+(+c.entrada||0),0);
+  const cores=t.cores.length?`<h4>CORES · m · rolos <small style="font-weight:600;letter-spacing:0">${tfmt(t.estoque,1)} m${rolosTot?' · '+fmt(rolosTot)+' rolos':''}${t['mediaRolo']?' · '+tfmt(t['mediaRolo'],1)+' m/rolo':''}</small></h4><div class="cores">${t.cores.map(c=>`<div>${swBox(c)}<b>${esc(c.cor)}</b><span>${mR?`${fmt(c.saldo)} / ${fmt(c.entrada)} rolos · ${c.mt!=null?fmt(c.mt):fmt(Math.round(c.entrada*mR))} m`:`${tfmt(c.saldo,1)} / ${tfmt(c.entrada,1)} m${c.rolos?` · ${fmt(c.rolos)} rolo(s)`:''}`} · ${Math.round((c.pct||(totE?(+c.entrada||0)/totE:0))*100)}%</span></div>`).join('')}</div>${t.obsCores?`<div class="sm late" style="margin-top:4px">${esc(t.obsCores)}</div>`:''}`:'';
   const row=r=>`<div class="prow" onclick="openModel('${r.m.aba}')">${r.m.foto?`<img loading="lazy" decoding="async" src="${r.m.foto}" alt="">`:'<i class="noth"></i>'}<span class="mc">${r.m.aba} · ${r.m.codigo||'—'}${isRep(r.m.codigo)?'<small>REP</small>':''}</span><span class="nm">${esc(r.m.nome.replace(/^\S+\s*[-·]?\s*/,''))}${r.m.qt?` <i>· ${fmt(r.m.qt)} pçs</i>`:''}</span><span class="st">${rail(r.elo)}${r.m.concl?'OK '+(dtBR(r.m.term)||''):(r.m.fase||'?').toUpperCase()+(r.m.prog!=null?' '+r.m.prog+'%':'')}</span>${badge(r)}</div>`;
   return `
     <div class="mph"><div><span class="mc big">${t.code} · NF ${esc(t.nf||'—')}</span><h2>${esc(t.nome)}</h2><div class="sm">${esc(t.forn)}${t.comp?` · ${esc(t.comp)}`:''}</div></div>
@@ -2360,7 +2364,7 @@ function tlEstRow(aba){ const T=__TL; const list=estacoesAll(); if(T.estAdd) ret
 async function tlEstOk(aba){ const v=(document.getElementById('tlEstNew')||{}).value||''; __TL.estAdd=false; if(v.trim()){ __TL.estacao=await estacaoAdd(v); } tlHeadOpen(aba,true); }
 /* foto no editor */
 function tlFotoPick(aba,camera){ const i=document.createElement('input'); i.type='file'; i.accept='image/*'; if(camera) i.setAttribute('capture','environment'); i.onchange=async()=>{ const f=i.files&&i.files[0]; if(!f) return; toast('⏳ lendo foto…',8000); const d=await resizeBlob(f,800); if(!d){ toast('⚠ não consegui ler a imagem'); return; } __TL.fotoNew=d; __TL.fotoDel=false; tlHeadOpen(aba,true); toast('🖼 foto trocada · salva ao SALVAR'); }; i.click(); }
-function tlFotoRow(aba){ const T=__TL; const m=DEB.models.find(x=>x.aba===aba)||{}; const cur=T.fotoDel?null:(T.fotoNew||m.foto||null); return `<div class="fotoed"><div class="ph" style="${cur?`background-image:url(${cur})`:''}">${cur?'':'📷<br>sem foto'}</div><div class="acts"><button class="btn sec mini" onclick="tlFotoPick('${aba}',true)">📷 TIRAR FOTO</button><button class="btn sec mini" onclick="tlFotoPick('${aba}',false)">🖼 DA GALERIA</button>${cur?`<button class="btn sec mini" style="color:#B3352E;border-color:#B3352E" onclick="__TL.fotoDel=true;__TL.fotoNew=null;tlHeadOpen('${aba}',true)">🗑 REMOVER</button>`:''}<span class="sm">${T.fotoNew?'✓ nova foto · 800px · salva ao SALVAR':(T.fotoDel?'foto será removida ao SALVAR':'800px · guardada na ficha')}</span></div></div>`; }
+function tlFotoRow(aba){ const T=__TL; const m=DEB.models.find(x=>x.aba===aba)||{}; const cur=T.fotoDel?null:(T.fotoNew||m.foto||null); return `<div class="fotoed"><div class="ph" style="${cur?`background-image:url(${cur})`:''}">${cur?'':'📷<br>sem foto'}</div><div class="acts"><button class="btn sec mini" onclick="tlFotoPick('${aba}',true)">📷 TIRAR FOTO</button><button class="btn sec mini" onclick="tlFotoPick('${aba}',false)">🖼 DA GALERIA</button><button class="btn sec mini" onclick="croPickOpen('${aba}')">🗂 DO CROQUI</button>${cur?`<button class="btn sec mini" style="color:#B3352E;border-color:#B3352E" onclick="__TL.fotoDel=true;__TL.fotoNew=null;tlHeadOpen('${aba}',true)">🗑 REMOVER</button>`:''}<span class="sm">${T.fotoNew?'✓ nova foto · 800px · salva ao SALVAR':(T.fotoDel?'foto será removida ao SALVAR':'800px · guardada na ficha')}</span></div></div>`; }
 let BAIXA={};   /* config/codefix.baixa · { "cod|corte": {t,m,at,by,mov} } */
 let BAIXA_DESDE='2026-12-15';   /* config/codefix.baixaDesde · lotes cortados antes já foram baixados à mão */
 async function baixaDesdeEd(){ if(!isLucas()) return; const v=prompt('Baixar estoque pelos lotes cortados a partir de (AAAA-MM-DD):',BAIXA_DESDE); if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v)) return; BAIXA_DESDE=v; try{ await FB.setDoc(FB.doc(FB.db,'config','codefix'),{baixaDesde:v},{merge:true}); }catch(e){} render(); }
@@ -2463,6 +2467,59 @@ async function confConsumeRun(){ if(!isLucas()||!FBUSER) return; const L=confCon
     L.forEach(({c,m,lot})=>{ b.delete(FB.doc(FB.db,'corte_conf',c.id)); b.set(FB.doc(FB.db,'elo_deb',m.aba),{log:[...(m.log||[]),{t:`✂ cortado na planilha (lote ${dtBR(lot.corte)}${lot.qtd?' · '+lot.qtd+' pçs':''}) — confirmação de corte de ${dtBR(c.at)} fechada`,at:now,who:'ELO'}]},{merge:true}); });
     await b.commit(); const ids=new Set(L.map(x=>x.c.id)); CCONF=(CCONF||[]).filter(c=>!ids.has(c.id)); toast(`✂ ${L.length} confirmação(ões) de corte fechada(s) pela planilha`,6000); render(); }
   catch(e){ console.warn('confConsume',e); } }
+
+/* ===== v9.32j · CORES sempre em metros (rolos = contagem) · foto da ficha a partir do croqui · código duplicado mostra onde está · croqui usado libera o original ===== */
+function tecMR(t){ return (t&&t.coresEmM)?null:(t?(t['mediaRolo']||null):null); }
+function __unid(sum,ref,mR){ if(!sum||!ref||!mR) return null; const dM=Math.abs(sum-ref)/ref, dR=Math.abs(sum*mR-ref)/ref; return {u:dM<=dR?'m':'rolos',sure:Math.min(dM,dR)<0.05&&Math.abs(dM-dR)>0.05,off:Math.round(Math.min(dM,dR)*100)}; }
+function tecCoresUnidade(t){ /* entrada e saldo podem estar em unidades diferentes (entrada em rolos do pedido, saldo em metros) */
+  const cs=t.cores||[]; const mR=+t['mediaRolo']||0; if(!cs.length||!mR) return null;
+  const se=cs.reduce((s,c)=>s+(+c.entrada||0),0), ss=cs.reduce((s,c)=>s+(+c.saldo||0),0); const rec=+t.qtdRecebida||+t.estoque||0, est=+t.estoque||0;
+  const ue=__unid(se,rec,mR), us=__unid(ss,est,mR)||(ss&&ue?{u:(ss<=se*1.05&&ue.u==='rolos')?'rolos':'m',sure:false,off:0}:null);
+  if(!ue&&!us) return null; return {ent:ue?ue.u:'m',sal:us?us.u:(ue?ue.u:'m'),sure:!!(ue&&ue.sure)&&(!us||us.sure||est===0),offE:ue?ue.off:0,offS:us?us.off:0}; }
+function tecMigraCores(t){ if(!t||t.coresEmM||!(t.cores||[]).length) return null; const u=tecCoresUnidade(t); const mR=+t['mediaRolo']||0;
+  if(!u) return {coresEmM:true};
+  const conv=u.ent==='rolos'||u.sal==='rolos';
+  const cores=t.cores.map(c=>({...c,rolos:(c.rolos!=null&&c.rolos!=='')?c.rolos:(u.ent==='rolos'?((+c.entrada)||null):(c.rolos??null)),entrada:u.ent==='rolos'?Math.round((+c.entrada||0)*mR*10)/10:(+c.entrada||0),saldo:u.sal==='rolos'?Math.round((+c.saldo||0)*mR*10)/10:(+c.saldo||0)}));
+  const ss=cores.reduce((s,c)=>s+c.saldo,0); const dif=Math.round((ss-(+t.estoque||0))*10)/10; const bad=!u.sure||Math.abs(dif)>Math.max(5,(+t.estoque||0)*0.05);
+  const obs=bad?(conv?`⚠ cores convertidas p/ metros (v9.32j · ${u.ent==='rolos'?'entrada':''}${u.ent==='rolos'&&u.sal==='rolos'?'+':''}${u.sal==='rolos'?'saldo':''} em rolos)${Math.abs(dif)>0.5?' · saldo das cores difere do estoque em '+tfmt(dif,1)+'m':''} — conferir em EDITAR`:`⚠ unidade das cores incerta (tratadas como metros${Math.abs(dif)>0.5?' · diferença '+tfmt(dif,1)+'m vs estoque':''}) — conferir em EDITAR`):null;
+  return conv?{coresEmM:true,cores,obsCores:obs}:{coresEmM:true,obsCores:obs}; }
+let __MIG_T=null; function tecMigraLater(){ if(!isLucas()||!FBUSER) return; clearTimeout(__MIG_T); __MIG_T=setTimeout(tecMigraRun,3000); }
+async function tecMigraRun(){ if(!isLucas()||!FBUSER) return; const L=[]; (TDOCS||[]).forEach(t=>{ const p=tecMigraCores(t); if(p) L.push({t,p}); }); if(!L.length) return;
+  try{ for(let i=0;i<L.length;i+=150){ const b=FB.writeBatch(FB.db); L.slice(i,i+150).forEach(({t,p})=>{ b.set(FB.doc(FB.db,'tecidos',t.code),{...p,updatedAt:new Date().toISOString(),updatedBy:'ELO v9.32j',log:[...(t.log||[]),{at:new Date().toISOString(),who:'ELO',t:'cores: '+(p.cores?'rolos → metros (v9.32j)':'confirmadas em metros (v9.32j)')}]},{merge:true}); Object.assign(t,p); }); await b.commit(); }
+    try{ TEC={items:tecFromCloud(TDOCS),at:new Date().toISOString(),file:'app TECIDOS (nuvem)'}; }catch(e){}
+    const conv=L.filter(x=>x.p.cores).length, chk=L.filter(x=>x.p.obsCores).length; toast(`🧵 cores em metros: ${L.length} tecido(s)${conv?' · '+conv+' convertido(s) de rolos':''}${chk?' · ⚠ '+chk+' p/ conferir':''}`,8000); render(); }
+  catch(e){ console.warn('migra cores',e); } }
+function corSumHTML(t){ const cs=(t.cores||[]).filter(c=>c.cor); if(!cs.length) return ''; const sm=cs.reduce((s,c)=>s+(+c.entrada||0),0), ss=cs.reduce((s,c)=>s+(+c.saldo||0),0), sr=cs.reduce((s,c)=>s+(+c.rolos||0),0);
+  const rec=+t.qtdRecebida||0, est=+t.estoque||0, rr=+t.rolosRec||0; const okE=!rec||Math.abs(sm-rec)<=Math.max(1,rec*0.02), okS=Math.abs(ss-est)<=Math.max(1,est*0.02), okR=!rr||!sr||sr===rr;
+  return `<div class="sm" style="margin-top:6px;line-height:1.7"><span class="${okE?'okc':'late'}">${okE?'✓':'⚠'} entrada das cores ${tfmt(sm,1)} m${rec?' · recebido '+tfmt(rec,1)+' m':''}</span><br><span class="${okS?'okc':'late'}">${okS?'✓':'⚠'} saldo das cores ${tfmt(ss,1)} m · estoque ${tfmt(est,1)} m${okS?'':' — diferença '+tfmt(ss-est,1)+' m'}</span>${sr||rr?`<br><span class="${okR?'okc':'late'}">${okR?'✓':'⚠'} rolos por cor ${sr||'—'}${rr?' · NF '+rr:''}</span>`:''}${t.obsCores?`<br><span class="late">${esc(t.obsCores)}</span>`:''}</div>`; }
+function corSumUpd(){ try{ readTec(true); const el=document.getElementById('corSum'); if(el) el.innerHTML=corSumHTML(cur); }catch(e){} }
+/* ---- foto da ficha a partir do croqui ---- */
+function croPickOpen(aba){ const L=CRO.slice().sort((a,b)=>(a.usedBy?1:0)-(b.usedBy?1:0)||String(b.at||'').localeCompare(String(a.at||''))); if(!L.length){ toast('nenhum croqui guardado'); return; }
+  openMod('🗂 FOTO DO CROQUI → '+aba,`<div class="fp2"><div class="sm" style="margin-bottom:8px">toque na foto p/ usar na ficha ${aba} · croquis já usados aparecem apagados</div><div class="crogrid">${L.map(c=>`<div class="croi ${c.usedBy?'used':''}" onclick="croPickUse('${aba}','${c.id}')"><img src="${croThumb(c)}" alt=""><div class="sm">${esc(c.memo||'')}${c.usedBy?' <small>· '+esc(c.usedBy)+'</small>':''}</div></div>`).join('')}</div><div class="acts" style="margin-top:10px"><button class="btn sec" onclick="tlHeadOpen('${aba}',true)">← VOLTAR</button></div></div>`,'',true); }
+async function croPickUse(aba,cid){ const c=CRO.find(x=>x.id===cid); if(!c) return; toast('⏳ carregando foto…',6000); let full=null; try{ full=await croFull(cid); }catch(e){} const d=full?(await shrinkDataUrl(full,800))||full:croThumb(c); if(!d){ toast('⚠ não consegui ler o croqui'); return; }
+  __TL.fotoNew=d; __TL.fotoDel=false; __TL.fotoCro=cid; tlHeadOpen(aba,true); toast('🗂 foto do croqui '+(c.memo?'"'+c.memo+'" ':'')+'· salva ao SALVAR'); }
+async function croMarcaUsado(cid,aba){ const c=CRO.find(x=>x.id===cid); const now=new Date().toISOString(); try{ await FB.setDoc(FB.doc(FB.db,'cro_elo',cid),{usedBy:aba,usedAt:now},{merge:true}); if(c){ c.usedBy=aba; c.usedAt=now; } }catch(e){ console.warn('croMarcaUsado',e); } try{ await FB.deleteDoc(FB.doc(FB.db,'cro_img',cid)); delete CROIMG[cid]; }catch(e){} }
+/* ---- NOVO MODELO · código já existe: onde está ---- */
+function croDupHTML(ex,cid){ if(!ex) return ''; let elo='',lots=[],info=null; try{ info=eloOf(ex); elo=info.elo; lots=cardLots({m:ex,lots:lotsOf(ex).lots}); }catch(e){} const l=lots[0]||null;
+  const fase=ex.concl?'✅ CONCLUÍDO':(ex.descartado?'🗑 DESCARTADO':String(ex.fase||'?').toUpperCase()); const prod=elo?(ELO_LBL[elo]||elo):'—';
+  const lot=l?`✂ ${dtBR(l.corte)||'—'}${l.qtd?' · '+l.qtd+' pçs':''}${l.oficina?' · '+esc(l.oficina):''}${l.real?' · 📥 '+dtBR(l.real):(l.prev?' · prev '+dtBR(l.prev):'')}`:'sem lote';
+  const orig=ex.criadoDe==='producao'?`criada ${dtBR(ex.criadoEm)} a partir da planilha do Roberto (SEM FICHA)`:(ex.origem==='elo'?`criada no ELO ${dtBR(ex.criadoEm)||''}`:'veio da DEBORA.xlsx');
+  return `<div class="dupbox"><div class="t">✖ código já existe em ${esc(ex.aba)} — CONFIRMAR bloqueado</div>
+   <div class="where"><div class="ph ${ex.foto?'has':''}" ${ex.foto?`style="background-image:url(${ex.foto})"`:''}>${ex.foto?'':'📷<br>sem foto'}</div><div style="min-width:0;flex:1"><b class="cod">${esc(ex.aba)} · ${esc(ex.codigo||'')}</b> <span class="nm">${esc(String(ex.nome||'').replace(/^\S+\s*[-·]?\s*/,''))}</span>
+   <div class="path"><span class="crumb">CRIAÇÃO ▸ <b>${fase}</b></span><span class="crumb p">PRODUÇÃO ▸ <b>${esc(prod)}</b></span><span class="crumb">${lot}</span></div><div class="sm">${orig}</div></div></div>
+   <div class="acts"><button class="btn sec" onclick="closeMod();NMF=null;CMODE='view';openModel('${esc(ex.aba)}')">↗ ABRIR ${esc(ex.aba)}</button>
+   ${cid?`<button class="btn" onclick="croFotoPara('${cid}','${esc(ex.aba)}')">📎 ${ex.foto?'TROCAR A FOTO DE':'USAR ESTA FOTO EM'} ${esc(ex.aba)}</button>`:''}
+   ${!isRep(NMF.cod)?`<button class="btn sec" onclick="NMF.cod=(NMF.cod||'').trim()+' REP';croRefresh()">↻ É REPETIÇÃO → ${esc((NMF.cod||'').trim())} REP</button>`:''}</div>
+   <div class="sm">um código = uma ficha · reposição do mesmo modelo entra como REP · ficha antiga sem imagem recebe a foto do croqui sem criar modelo novo</div></div>`; }
+async function croFotoPara(cid,aba){ if(!isLucas()) return; const m=DEB.models.find(x=>x.aba===aba); const c=CRO.find(x=>x.id===cid); if(!m||!c) return; if(m.foto&&!confirm(`${aba} já tem foto. Trocar pela deste croqui?`)) return;
+  pgShow('📎 gravando foto…'); try{ let full=null; try{ full=await croFull(cid); }catch(e){} const d=full?(await shrinkDataUrl(full,800))||full:croThumb(c); const now=new Date().toISOString();
+    await FB.setDoc(FB.doc(FB.db,'elo_deb',aba),{foto:d,fotoAt:now,fotoBy:whoName(),cro:cid,log:[...(m.log||[]),{at:now,who:whoName(),t:'📎 foto do croqui'+(c.memo?' "'+c.memo+'"':'')+' colocada na ficha'}]},{merge:true}); m.foto=d; m.cro=cid;
+    await croMarcaUsado(cid,aba); NMF=null; CMODE='view'; CSEL=null; if(window.innerWidth<980) closeMod(); toast(`📎 foto gravada em ${aba} · croqui marcado como usado`,5000); render(); }
+  catch(e){ toast('⚠ '+(e&&(e.message||e.code)),6000); } pgHide(); }
+/* ---- limpeza de croquis usados ---- */
+async function croLimparUsados(dias=30){ if(!isLucas()) return; const lim=Date.now()-dias*864e5; const L=CRO.filter(c=>c.usedBy&&(!c.usedAt||new Date(c.usedAt).getTime()<lim)); if(!L.length){ toast('✓ nenhum croqui usado com mais de '+dias+' dias'); return; }
+  if(!confirm(`Apagar ${L.length} croqui(s) já usado(s) há mais de ${dias} dias? As fichas mantêm as fotos.`)) return;
+  try{ const b=FB.writeBatch(FB.db); L.forEach(c=>{ b.delete(FB.doc(FB.db,'cro_elo',c.id)); b.delete(FB.doc(FB.db,'cro_img',c.id)); }); await b.commit(); const ids=new Set(L.map(c=>c.id)); CRO=CRO.filter(c=>!ids.has(c.id)); ids.forEach(id=>delete CROIMG[id]); toast('🗑 '+L.length+' croqui(s) apagado(s)'); croRefresh(); }catch(e){ toast('⚠ '+(e&&(e.code||e.message)),5000); } }
 
 /* v9.28h: #main é redesenhado inteiro — campos de texto dentro dele perdiam o cursor a cada tecla (busca CUSTO) */
 function focusKeep(){ const ae=document.activeElement; const main=document.getElementById('main'); if(!ae||!main||!main.contains(ae)) return null; if(!/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return null;
@@ -2577,7 +2634,7 @@ function isLucas(){ return !!(FBUSER&&FBUSER.email&&FBUSER.email.startsWith('exp
 function croLivres(){ return CRO.filter(c=>!c.usedBy); }
 function croRailBtn(){ const l=croLivres().length; return `<button class="brc ${DFASE==='cro'?'gold':''}" aria-selected="${DFASE==='cro'}" onclick="DFASE='cro';DMSEL=null;render()"><span class="ph">📷 CROQUIS</span><div class="big">${l}</div><div class="pcs">livres · ${CRO.length-l} usado(s)</div></button>`; }
 function croAddBar(){ if(!isLucas()) return `<div class="pvnote">📷 Só o Lucas adiciona fotos e cria modelos aqui.</div>`;
-  return `<div class="addbar"><button class="btn" onclick="croPick(true)">📷 TIRAR FOTO</button><button class="btn sec" onclick="croPick(false)">🖼 DA GALERIA</button><button class="btn sec" onclick="croImpPick()" title="importar várias fotos de um .json preparado no chat (croquis_fotos.json)">📥 importar (.json)</button><span class="lk">croqui ou foto real · várias de uma vez pela galeria · nome do arquivo vira memo/código · 1024px guardada à parte, miniatura 300px aqui</span><button class="tg" style="margin-left:auto" onclick="fotoCompact()" title="Reduz fotos de modelos concluídos p/ 160px e separa originais dos croquis antigos">🗜 compactar fotos</button></div>`; }
+  return `<div class="addbar"><button class="btn" onclick="croPick(true)">📷 TIRAR FOTO</button><button class="btn sec" onclick="croPick(false)">🖼 DA GALERIA</button><button class="btn sec" onclick="croImpPick()" title="importar várias fotos de um .json preparado no chat (croquis_fotos.json)">📥 importar (.json)</button><span class="lk">croqui ou foto real · várias de uma vez pela galeria · nome do arquivo vira memo/código · 1024px guardada à parte, miniatura 300px aqui</span><button class="tg" style="margin-left:auto" onclick="croLimparUsados(30)" title="apaga croquis já usados há mais de 30 dias (as fichas mantêm as fotos)">🗑 limpar usados</button><button class="tg" onclick="fotoCompact()" title="Reduz fotos de modelos concluídos p/ 160px e separa originais dos croquis antigos">🗜 compactar fotos</button></div>`; }
 async function fotoCompact(){ if(!isLucas()) return; if(window.__fcBusy) return; window.__fcBusy=true;
   const cand=DEB.models.filter(m=>m.concl&&m.foto&&m.foto.length>40000); const old=CRO.filter(c=>c.img&&!c.thumb);
   if(!cand.length&&!old.length){ toast('✓ nada p/ compactar'); window.__fcBusy=false; return; }
@@ -2680,27 +2737,28 @@ function croFormHTML(c){ const ex=croCodeExists(NMF.cod); const nm=croNextM();
   return `<div class="fp"><h3>NOVO MODELO · a partir do croqui</h3>
   <div style="display:flex;gap:10px;align-items:center"><img src="${croThumb(c)}" alt="" style="width:64px;height:84px;object-fit:cover;border-radius:6px;border:1px solid var(--line)"><div><div class="sm">número automático</div><span class="mauto">${nm}</span><div class="hint">próximo depois do maior M na nuvem</div></div></div>
   <label>CÓDIGO (opcional — pode entrar depois, na etapa Design)</label><input type="text" id="fCod" value="${esc(NMF.cod)}" placeholder="código do modelo" oninput="NMF.cod=this.value;croFormRefresh()" autocapitalize="characters" autocomplete="off">
-  <div class="hint ${ex?'bad':NMF.cod.trim()?'ok':''}" id="fCodH">${ex?`✖ código já existe em ${ex.aba} — CONFIRMAR bloqueado`:NMF.cod.trim()?'✓ código livre':'sem código por enquanto · duplicado bloqueia'}</div>
+  <div class="hint ${ex?'bad':NMF.cod.trim()?'ok':''}" id="fCodH">${ex?croDupHTML(ex,c.id):NMF.cod.trim()?'✓ código livre':'sem código por enquanto · duplicado bloqueia'}</div>
   <label>TECIDO (T-card) *</label><button class="tecbtn" onclick="tecPickOpen(s=>{NMF.tec=s;CMODE='form';croRefresh();})">${NMF.tec&&NMF.tec.tec?(NMF.tec.livre?`✎ ${esc(NMF.tec.tec)} · manual`:`🧵 ${esc(NMF.tec.tec)} · NF ${esc(NMF.tec.nf||'—')} · ${esc(NMF.tec.nome||'')}`):'🧵 escolher tecido…'}</button>
   <label>QUANTIDADE (provisória)</label><input type="number" id="fQt" value="${esc(NMF.qt)}" placeholder="pçs" oninput="NMF.qt=this.value">
   <label>TAMANHO * (pode marcar os dois)</label><div class="chk"><span class="${NMF.normal?'on':''}" onclick="NMF.normal=!NMF.normal;croRefresh()">${NMF.normal?'☑':'☐'} NORMAL</span><span class="${NMF.plus?'on':''}" onclick="NMF.plus=!NMF.plus;croRefresh()">${NMF.plus?'☑':'☐'} PLUS SIZE</span></div>
   <label>MEMO</label><textarea id="fMemo" oninput="NMF.memo=this.value">${esc(NMF.memo)}</textarea>
   <div class="acts"><button class="btn" id="fGo" ${croCanGo()?'':'disabled'} onclick="croConfirm('${c.id}')">CONFIRMAR → ${nm}</button><button class="btn sec" onclick="CMODE='view';croRefresh()">CANCELAR</button></div>
   <div class="hint" id="fWhy">${croWhy()}</div></div>`; }
-function croFormRefresh(){ const ex=croCodeExists(NMF.cod); const h=document.getElementById('fCodH'); if(h){ h.className='hint '+(ex?'bad':NMF.cod.trim()?'ok':''); h.textContent=ex?`✖ código já existe em ${ex.aba} — CONFIRMAR bloqueado`:NMF.cod.trim()?'✓ código livre':'sem código por enquanto · duplicado bloqueia'; } const g=document.getElementById('fGo'); if(g) g.disabled=!croCanGo(); const w=document.getElementById('fWhy'); if(w) w.textContent=croWhy(); }
+function croFormRefresh(){ const ex=croCodeExists(NMF.cod); const h=document.getElementById('fCodH'); if(h){ h.className='hint '+(ex?'bad':NMF.cod.trim()?'ok':''); if(ex) h.innerHTML=croDupHTML(ex,CSEL); else h.textContent=NMF.cod.trim()?'✓ código livre':'sem código por enquanto · duplicado bloqueia'; } const g=document.getElementById('fGo'); if(g) g.disabled=!croCanGo(); const w=document.getElementById('fWhy'); if(w) w.textContent=croWhy(); }
 async function croConfirm(cid){ if(!croCanGo()||!isLucas()) return; const c=CRO.find(x=>x.id===cid); if(!c) return;
   if(window.__croBusy) return; window.__croBusy=true; pgShow('✔ criando modelo…');
   const cod=NMF.cod.trim().toUpperCase().replace(/\s+/g,''); const now=new Date().toISOString(); const desc=(NMF.memo||'').split(/[,·\n]/)[0].trim().toUpperCase();
   const sizes=[NMF.normal?'NORMAL':null,NMF.plus?'PLUS':null].filter(Boolean);
+  let foto800=null; try{ const full=await croFull(cid); foto800=full?await shrinkDataUrl(full,800):null; }catch(e){}
   try{ let aba='';
     await FB.runTransaction(FB.db, async tx=>{
       aba=croNextM(); let ref=FB.doc(FB.db,'elo_deb',aba); let s=await tx.get(ref);
       if(s.exists()){ aba='M'+(+aba.slice(1)+1); ref=FB.doc(FB.db,'elo_deb',aba); s=await tx.get(ref); if(s.exists()) throw new Error('número M em uso — recarregue e tente de novo'); }
       const cref=FB.doc(FB.db,'cro_elo',cid); const cs=await tx.get(cref); if(cs.exists()&&cs.data().usedBy) throw new Error('este croqui já virou o modelo '+cs.data().usedBy);
-      const m={aba,nome:cod?`${cod} - ${desc||'NOVO MODELO'}`:(desc||'NOVO MODELO'),codigo:cod,forn:'',qt:+NMF.qt||null,qtProv:true,ini:TODAY,prazo:addDays(TODAY,PRAZO_DIAS.Normal),term:null,prog:0,status:'Em andamento',concl:false,fase:'Design',faseVazia:false,novorep:'',nf:(NMF.tec&&NMF.tec.nf)||'',items:tlTemplate(),foto:croThumb(c),prazoTipo:'Normal',prazoAj:false,log:[{at:now,who:whoName(),t:'modelo criado a partir do croqui'}],
+      const m={aba,nome:cod?`${cod} - ${desc||'NOVO MODELO'}`:(desc||'NOVO MODELO'),codigo:cod,forn:'',qt:+NMF.qt||null,qtProv:true,ini:TODAY,prazo:addDays(TODAY,PRAZO_DIAS.Normal),term:null,prog:0,status:'Em andamento',concl:false,fase:'Design',faseVazia:false,novorep:'',nf:(NMF.tec&&NMF.tec.nf)||'',items:tlTemplate(),foto:foto800||croThumb(c),prazoTipo:'Normal',prazoAj:false,log:[{at:now,who:whoName(),t:'modelo criado a partir do croqui'}],
         origem:'elo',criadoEm:now,criadoPor:whoName(),criadoBy:(FBUSER&&FBUSER.email)||'',tecSel:{...NMF.tec,por:whoName(),at:now},sizes,memo:NMF.memo||'',cro:cid,edited:false};
       tx.set(ref,m); tx.set(cref,{...(cs.exists()?cs.data():c),usedBy:aba,usedAt:now}); });
-    c.usedBy=aba; NMF=null; CMODE='view'; CSEL=null; if(window.innerWidth<980) closeMod(); DFASE='Design'; DMSEL=aba; render();
+    c.usedBy=aba; c.usedAt=now; try{ await FB.deleteDoc(FB.doc(FB.db,'cro_img',cid)); delete CROIMG[cid]; }catch(e){} NMF=null; CMODE='view'; CSEL=null; if(window.innerWidth<980) closeMod(); DFASE='Design'; DMSEL=aba; render();
     toast(`✅ ${aba}${cod?' · '+cod:''} criado no ELO · croqui marcado como usado`,5000);
   }catch(e){ toast('⚠ '+(e&&(e.message||e.code)),6000); }
   pgHide(); window.__croBusy=false; }
@@ -2982,7 +3040,7 @@ async function croCodeSave(aba,v,quiet){ const m=DEB.models.find(x=>x.aba===aba)
   const ok=await tlWrite(aba,d=>{ d.codigo=cod; d.nome=nome; d.codElo={cod,at:new Date().toISOString(),by:(FBUSER&&FBUSER.email)||''}; delete d.codPlan; },`✎ código definido: ${cod}`);
   if(ok){ m.codigo=cod; m.nome=nome; m.codElo={cod}; __codDup=null; if(!quiet){ closeMod(); tlRefresh(aba); toast('✎ código '+cod+' gravado — lotes do Roberto vinculam agora'); } } return !!ok; }
 function tlHeadOpen(aba,keep){ const m=DEB.models.find(x=>x.aba===aba); if(!m||!isLucas()) return;
-  if(!keep) __TL={nome:m.nome||'',qt:m.qt??null,ini:m.ini||'',prazo:m.prazo||'',prazoTipo:m.prazoTipo||'Normal',normal:(m.sizes||[]).includes('NORMAL'),plus:(m.sizes||[]).includes('PLUS'),memo:m.memo||'',tec:m.tecSel&&m.tecSel.tec?{...m.tecSel}:null,tec0:m.tecSel&&m.tecSel.tec?m.tecSel.tec:'',tecCons:m.tecSel&&m.tecSel.cons!=null?m.tecSel.cons:null,tecs2:JSON.parse(JSON.stringify(tecs2Of(m))),estacao:m.estacao||'',estAdd:false,fotoNew:null,fotoDel:false};
+  if(!keep) __TL={nome:m.nome||'',qt:m.qt??null,ini:m.ini||'',prazo:m.prazo||'',prazoTipo:m.prazoTipo||'Normal',normal:(m.sizes||[]).includes('NORMAL'),plus:(m.sizes||[]).includes('PLUS'),memo:m.memo||'',tec:m.tecSel&&m.tecSel.tec?{...m.tecSel}:null,tec0:m.tecSel&&m.tecSel.tec?m.tecSel.tec:'',tecCons:m.tecSel&&m.tecSel.cons!=null?m.tecSel.cons:null,tecs2:JSON.parse(JSON.stringify(tecs2Of(m))),estacao:m.estacao||'',estAdd:false,fotoNew:null,fotoDel:false,fotoCro:null};
   openMod(`✎ EDITAR FICHA · ${aba}`,`<div class="fp2">
   <label>FOTO</label>${tlFotoRow(aba)}
   <label>NOME</label><input value="${esc(__TL.nome)}" oninput="__TL.nome=this.value">
@@ -2997,12 +3055,12 @@ function tlHeadOpen(aba,keep){ const m=DEB.models.find(x=>x.aba===aba); if(!m||!
 function tlSeg(el){ [...el.parentNode.children].forEach(c=>c.classList.remove('on')); el.classList.add('on'); }
 function tlPrazoAuto(force){ const n=PRAZO_DIAS[__TL.prazoTipo]||PRAZO_DIAS.Normal; const auto=addDays(__TL.ini,n); const h=document.getElementById('tlPzH'); if(force&&auto){ __TL.prazo=auto; const i=document.getElementById('tlPz'); if(i) i.value=auto; } if(h) h.textContent=auto?`${__TL.prazoTipo}: início + ${n} dias = ${dtBR(auto)}${__TL.prazo&&__TL.prazo!==auto?' · prazo ajustado à mão':''}`:'defina o início p/ calcular o prazo'; }
 async function tlHeadSave(aba){ const T=__TL; const n=PRAZO_DIAS[T.prazoTipo]||PRAZO_DIAS.Normal; const auto=addDays(T.ini,n);
-  const ok=await tlWrite(aba,d=>{ d.nome=(T.nome||'').trim()||d.nome; d.qt=T.qt; d.qtProv=false; d.ini=T.ini||null; d.prazo=T.prazo||null; d.prazoTipo=T.prazoTipo; d.prazoAj=!!(T.prazo&&auto&&T.prazo!==auto); d.sizes=[T.normal?'NORMAL':null,T.plus?'PLUS':null].filter(Boolean); d.memo=(T.memo||'').trim(); d.estacao=(T.estacao||'').trim().toUpperCase()||null; if(T.fotoDel){ d.foto=null; d.fotoAt=new Date().toISOString(); } else if(T.fotoNew){ d.foto=T.fotoNew; d.fotoAt=new Date().toISOString(); d.fotoBy=whoName(); }
+  const ok=await tlWrite(aba,d=>{ d.nome=(T.nome||'').trim()||d.nome; d.qt=T.qt; d.qtProv=false; d.ini=T.ini||null; d.prazo=T.prazo||null; d.prazoTipo=T.prazoTipo; d.prazoAj=!!(T.prazo&&auto&&T.prazo!==auto); d.sizes=[T.normal?'NORMAL':null,T.plus?'PLUS':null].filter(Boolean); d.memo=(T.memo||'').trim(); d.estacao=(T.estacao||'').trim().toUpperCase()||null; if(T.fotoDel){ d.foto=null; d.fotoAt=new Date().toISOString(); } else if(T.fotoNew){ d.foto=T.fotoNew; d.fotoAt=new Date().toISOString(); d.fotoBy=whoName(); if(T.fotoCro) d.cro=T.fotoCro; }
     const tnow=T.tec&&T.tec.tec?T.tec.tec:''; if(tnow!==(T.tec0||'')){ if(tnow){ d.tecSel={tec:T.tec.tec,tecAt:T.tec.tecAt||null,nome:T.tec.nome||'',forn:T.tec.forn||'',nf:T.tec.nf||'',livre:!!T.tec.livre,por:whoName(),at:new Date().toISOString()}; if(d.origem==='elo') d.nf=T.tec.nf||''; } else { d.tecSel=null; if(d.origem==='elo') d.nf=''; } }
     if(d.tecSel&&d.tecSel.tec){ if(T.tecCons!=null) d.tecSel.cons=T.tecCons; else delete d.tecSel.cons; }
     d.tecs2=(T.tecs2||[]).filter(x=>x&&x.tec).map(x=>({tec:x.tec,papel:x.papel||'forro',cons:x.cons!=null?x.cons:null,by:x.by||whoName(),at:x.at||new Date().toISOString().slice(0,10)})); },
     'ficha editada (nome/qtd/datas/tecido/tamanho/memo'+(T.fotoNew?'/foto':'')+(T.estacao?'/estação':'')+')');
-  closeMod(); if(ok){ const mm=DEB.models.find(x=>x.aba===aba); if(mm){ mm.tecs2=T.tecs2||[]; if(mm.tecSel) mm.tecSel.cons=T.tecCons; mm.estacao=(T.estacao||'').trim().toUpperCase()||null; if(T.fotoDel) mm.foto=null; else if(T.fotoNew) mm.foto=T.fotoNew; } tlRefresh(aba); render(); toast('✓ ficha salva'); } }
+  closeMod(); if(ok){ const mm=DEB.models.find(x=>x.aba===aba); if(mm){ mm.tecs2=T.tecs2||[]; if(mm.tecSel) mm.tecSel.cons=T.tecCons; mm.estacao=(T.estacao||'').trim().toUpperCase()||null; if(T.fotoDel) mm.foto=null; else if(T.fotoNew) mm.foto=T.fotoNew; } if(T.fotoNew&&T.fotoCro){ croMarcaUsado(T.fotoCro,aba); } tlRefresh(aba); render(); toast('✓ ficha salva'); } }
 function closeModel(){ $('#mp').classList.remove('on'); }
 /* ===== v9.22 · voltar etapa · itens · descartar/restaurar · manter ===== */
 async function tlVoltar(aba){ const m=DEB.models.find(x=>x.aba===aba); if(!m||!isLucas()) return; const es=tlEtapas(m); const ci=tlCurIdx(m); if(ci<=0) return;
@@ -3197,7 +3255,7 @@ function bolFicha(id){ const b=BOL.find(x=>x.id===id); if(!b) return '<div class
   ${msgThread('bol:'+id,'bmI','bolMsgSend()')}`; }
 function bolRowClick(id){ if(window.innerWidth>=980){ BSEL=(BSEL===id?null:id); render(); } else openBoleto(id); }
 async function tecMsgSend(code){ await msgSend('tec:'+code,'tcI'); if($('#mp').classList.contains('on')) openTecido(code); else refreshTec(code); }
-function corAvail(t,c){ const mR=t.mediaRolo; return Math.max(0,Math.round(((mR?(c.saldo||0)*mR:(c.saldo||0)))*10)/10); }
+function corAvail(t,c){ const mR=tecMR(t); return Math.max(0,Math.round(((mR?(c.saldo||0)*mR:(c.saldo||0)))*10)/10); }
 function mvCorSel(sel){ const q=$('#mvQ'); if(q&&sel.selectedOptions[0]) q.value=sel.selectedOptions[0].dataset.s; }
 function mvGrpSel(sel){ const w=$('#mvNwrap'); if(w) w.hidden=(sel.value!=='__novo'); const n=$('#mvN'); if(n) n.hidden=(sel.value!=='__novo'); }
 function openMoverSobra(code){ const t=TDOCS.find(x=>x.code===code); if(!t){ toast('Tecido não está na nuvem'); return; }
@@ -3220,7 +3278,7 @@ async function moverSobra(code){ const src=TDOCS.find(x=>x.code===code); if(!src
   const cor=$('#mvC').value; let m=parseFloat($('#mvQ').value)||0;
   const c0=(src.cores||[]).find(c=>c.cor===cor); if(!c0){ toast('Cor não encontrada'); return; }
   const max=corAvail(src,c0); if(m<=0){ toast('Informe os metros'); return; } if(m>max) m=max;
-  const now=new Date().toISOString(); const mR=src.mediaRolo;
+  const now=new Date().toISOString(); const mR=tecMR(src);
   let gid=$('#mvG').value, novo=false, tgt;
   if(gid==='__novo'){ novo=true; const nome=($('#mvN').value||'').trim()||'SOBRAS';
     const nmax=Math.max(0,...TDOCS.map(t=>+String(t.code).replace(/\D/g,'')||0)); gid='T'+(nmax+1);
@@ -3237,7 +3295,7 @@ async function moverSobra(code){ const src=TDOCS.find(x=>x.code===code); if(!src
       let tFresh=null, tref=null;
       if(!novo){ tref=FB.doc(FB.db,'tecidos',tgt.code); const ts=await tx.get(tref);
         if(!ts.exists()) throw new Error('grupo de destino sumiu'); tFresh=ts.data(); }
-      const mRF=sFresh.mediaRolo;
+      const mRF=tecMR(sFresh);
       const sD=JSON.parse(JSON.stringify(sFresh));
       sD.cores=(sD.cores||[]).map(c=>c.cor===cor?{...c,saldo:Math.max(0,Math.round((c.saldo-(mRF?m/mRF:m))*10)/10)}:c);
       sD.estoque=Math.max(0,Math.round((sD.estoque-m)*10)/10); sD.status=sD.estoque>0?'estoque':'esgotado';
@@ -3263,7 +3321,7 @@ async function excluirGrupo(gcode){ const g=TDOCS.find(x=>x.code===gcode); if(!g
   if(!confirm(msg)) return;
   const now=new Date().toISOString(); const b=FB.writeBatch(FB.db); const touched={};
   for(const p of pcs){ const src=TDOCS.find(x=>x.code===p.origem); if(!src) continue;
-    const sD=touched[src.code]||JSON.parse(JSON.stringify(src)); const mR=sD.mediaRolo;
+    const sD=touched[src.code]||JSON.parse(JSON.stringify(src)); const mR=tecMR(sD);
     sD.cores=(sD.cores||[]).map(c=>c.cor===p.cor?{...c,saldo:Math.round((c.saldo+(mR?p.m/mR:p.m))*10)/10}:c);
     sD.estoque=Math.round((sD.estoque+p.m)*10)/10; sD.status='estoque';
     if(sD.sobraOut){ sD.sobraOut.total=Math.max(0,Math.round((sD.sobraOut.total-p.m)*10)/10); if(sD.sobraOut.cores&&sD.sobraOut.cores[p.cor]!=null) sD.sobraOut.cores[p.cor]=Math.max(0,Math.round((sD.sobraOut.cores[p.cor]-p.m)*10)/10); }
@@ -3280,7 +3338,7 @@ async function devolverPeca(gcode,idx){ const g=TDOCS.find(x=>x.code===gcode); i
   gD.pecas.splice(idx,1); gD.estoque=Math.max(0,Math.round((gD.estoque-p.m)*10)/10); gD.updatedAt=now; gD.updatedBy=by();
   const src=TDOCS.find(x=>x.code===p.origem); const b=FB.writeBatch(FB.db);
   b.set(FB.doc(FB.db,'tecidos',gD.code),gD);
-  if(src){ const sD=JSON.parse(JSON.stringify(src)); const mR2=sD.mediaRolo;
+  if(src){ const sD=JSON.parse(JSON.stringify(src)); const mR2=tecMR(sD);
     sD.cores=(sD.cores||[]).map(c=>c.cor===p.cor?{...c,saldo:Math.round((c.saldo+(mR2?p.m/mR2:p.m))*10)/10}:c);
     sD.estoque=Math.round((sD.estoque+p.m)*10)/10; sD.status='estoque';
     if(sD.sobraOut){ sD.sobraOut.total=Math.max(0,Math.round((sD.sobraOut.total-p.m)*10)/10); if(sD.sobraOut.cores&&sD.sobraOut.cores[p.cor]!=null){ sD.sobraOut.cores[p.cor]=Math.max(0,Math.round((sD.sobraOut.cores[p.cor]-p.m)*10)/10); } }
@@ -3421,7 +3479,7 @@ async function regCorteCloud(tec){
       const ref=FB.doc(FB.db,'tecidos',tec);
       const snap=await tx.get(ref);
       if(!snap.exists()) throw new Error('tecido sumiu da nuvem');
-      const t=snap.data(); const mR=t.mediaRolo;
+      const t=snap.data(); const mR=tecMR(t);
       const badAt=its.find(it=>it.tecAt&&t.createdAt&&it.tecAt!==t.createdAt);
       if(badAt) throw new Error('o tecido '+tec+' foi recriado depois da confirmação — reconfirme o vínculo');
       colUsed=temCores?(t.cores||[]).map((c,i)=>({cor:c.cor,folhas:kfL[i]||0,m:Math.round(lenSum*(kfL[i]||0)*10)/10})).filter(c=>c.folhas>0):[];
@@ -3445,7 +3503,7 @@ async function regCorteCloud(tec){
         const xt=xs0.data(); const xD=JSON.parse(JSON.stringify(xt)); const tot=xs.reduce((s,x)=>s+x.mt,0);
         for(const x of xs){ if(x.cor){ const cc=(xt.cores||[]).find(q=>q.cor===x.cor); const av=cc?corAvail(xt,cc):0; if(x.mt>av+0.05&&!__ESG.has(xc)) throw new Error(xc+' '+x.cor+': precisa '+x.mt+' m, saldo AGORA é '+av+' m'); } }
         if(tot>(xt.estoque||0)+0.05&&!__ESG.has(xc)) throw new Error(xc+': precisa '+tot+' m, estoque AGORA é '+Math.round(xt.estoque)+' m');
-        xD.cores=(xD.cores||[]).map(cc=>{ const used=xs.filter(x=>x.cor===cc.cor).reduce((s,x)=>s+x.mt,0); if(!used) return cc; return {...cc,saldo:Math.max(0,Math.round((cc.saldo-(xt.mediaRolo?used/xt.mediaRolo:used))*100)/100)}; });
+        xD.cores=(xD.cores||[]).map(cc=>{ const used=xs.filter(x=>x.cor===cc.cor).reduce((s,x)=>s+x.mt,0); if(!used) return cc; return {...cc,saldo:Math.max(0,Math.round((cc.saldo-(tecMR(xt)?used/tecMR(xt):used))*100)/100)}; });
         xD.estoque=Math.max(0,Math.round((xD.estoque-tot)*10)/10); xD.status=xD.estoque>0?'estoque':'esgotado';
         xD.cortes=[...(xD.cortes||[]),{data:now.slice(0,10),modelo:xs.map(x=>x.cod||x.aba).join('+')+' ('+(xs[0].papel||'forro')+')'+(__ESG.has(xc)&&tot>(xt.estoque||0)+0.05?' · ESGOTADO confirmado (estoque tinha '+tfmt(xt.estoque,1)+'m · diferença '+tfmt(tot-(xt.estoque||0),1)+'m)':''),cor:[...new Set(xs.map(x=>x.cor).filter(Boolean))].join('/'),m:Math.round(tot*10)/10,por:whoName()}];
         xD.corteOut=xD.corteOut||{total:0,cores:{}}; xD.corteOut.total=Math.round((xD.corteOut.total+tot)*10)/10; xs.forEach(x=>{ if(x.cor) xD.corteOut.cores[x.cor]=Math.round(((xD.corteOut.cores[x.cor]||0)+x.mt)*100)/100; });
@@ -3488,7 +3546,7 @@ async function desCorteCloud(id){ const d=CEVT.find(x=>x.id===id); if(!d) return
       if(!cs.exists()) throw new Error('este corte já foi desfeito');
       const ref=FB.doc(FB.db,'tecidos',d.tec);
       const snap=await tx.get(ref);
-      if(snap.exists()){ const t=snap.data(); const mR=t.mediaRolo; const tD=JSON.parse(JSON.stringify(t));
+      if(snap.exists()){ const t=snap.data(); const mR=tecMR(t); const tD=JSON.parse(JSON.stringify(t));
         tD.cores=(tD.cores||[]).map(c=>{ const cu=(d.coresUse||[]).find(x=>x.cor===c.cor); if(!cu) return c;
           return {...c,saldo:Math.round((c.saldo+(mR?cu.m/mR:cu.m))*100)/100}; });
         tD.estoque=Math.round((tD.estoque+(d.mt||0))*10)/10; tD.status='estoque';
@@ -3498,7 +3556,7 @@ async function desCorteCloud(id){ const d=CEVT.find(x=>x.id===id); if(!d) return
         tD.updatedAt=now; tD.updatedBy=(FBUSER&&FBUSER.email)||'';
         tx.set(ref,tD); }
       for(const x of (d.extras||[])){ const xref=FB.doc(FB.db,'tecidos',x.tec); const xs0=await tx.get(xref); if(!xs0.exists()) continue; const xt=xs0.data(); const xD=JSON.parse(JSON.stringify(xt));
-        xD.cores=(xD.cores||[]).map(cc=>cc.cor===x.cor?{...cc,saldo:Math.round((cc.saldo+(xt.mediaRolo?x.mt/xt.mediaRolo:x.mt))*100)/100}:cc); xD.estoque=Math.round((xD.estoque+x.mt)*10)/10; xD.status='estoque';
+        xD.cores=(xD.cores||[]).map(cc=>cc.cor===x.cor?{...cc,saldo:Math.round((cc.saldo+(tecMR(xt)?x.mt/tecMR(xt):x.mt))*100)/100}:cc); xD.estoque=Math.round((xD.estoque+x.mt)*10)/10; xD.status='estoque';
         xD.cortes=[...(xD.cortes||[]),{data:now.slice(0,10),modelo:(d.cod||d.aba)+' (forro) ↩ desfeito',cor:x.cor||'',m:-x.mt,por:whoName()}]; xD.updatedAt=now; tx.set(xref,xD); }
       tx.delete(cref);
       tx.set(FB.doc(FB.db,'corte_conf','C'+(d.aba||d.id)),{id:'C'+(d.aba||d.id),aba:d.aba,cod:d.cod,nm:d.nm,tec:d.tec,livre:!!d.tecLivre,pcs:null,man:null,who:d.who,by:d.by,at:now});
@@ -4101,7 +4159,7 @@ async function pickPhoto(cb,max=800){ const i=document.createElement('input'); i
 /* ---------- tecido ---------- */
 function openTec(t){ if(!t) return; cur=JSON.parse(JSON.stringify(t)); if(!cur.cores) cur.cores=[]; drawTec(); }
 function drawTec(){ const t=cur; const inp=(k,l,type='text',cls='')=>`<div class="fi ${cls}"><label>${l}</label><input data-k="${k}" type="${type}" value="${esc(t[k]==null?'':t[k])}"></div>`;
-  const corRows=t.cores.map((c,i)=>`<tr><td class="swcT" data-swt="${i}" title="recortar swatch da foto" style="cursor:${t.foto?'crosshair':'default'};width:40px">${swBox(c)}</td><td><input data-cor="${i}" data-f="cor" value="${esc(c.cor||'')}"></td><td><input data-cor="${i}" data-f="entrada" value="${c.entrada??''}"></td><td><input data-cor="${i}" data-f="saldo" value="${c.saldo??''}"></td></tr>`).join('');
+  const corRows=t.cores.map((c,i)=>`<tr><td class="swcT" data-swt="${i}" title="recortar swatch da foto" style="cursor:${t.foto?'crosshair':'default'};width:40px">${swBox(c)}</td><td><input data-cor="${i}" data-f="cor" value="${esc(c.cor||'')}"></td><td><input data-cor="${i}" data-f="entrada" value="${c.entrada??''}"></td><td><input data-cor="${i}" data-f="saldo" value="${c.saldo??''}"></td><td><input data-cor="${i}" data-f="rolos" value="${c.rolos??''}" placeholder="rolos" style="width:64px"></td></tr>`).join('');
   openMod((t.novo?'NOVO · ':'')+t.code+(t.nome?' · '+t.nome:''),`
   <div class="sec"><div class="photo"><div class="ph" id="tPh">${t.foto?`<img loading="lazy" decoding="async" src="${t.foto}">`:'SEM FOTO'}</div><div class="ops"><button class="tb" id="tFoto">📷 FOTO</button>${t.foto?'<button class="tb red" id="tFotoDel">REMOVER</button>':''}</div></div></div>
   <div class="sec"><h3>TECIDO</h3><div class="f">${inp('code','CÓDIGO T')}${inp('nome','NOME')}${inp('forn','FORNECEDOR')}${inp('nf','NF')}<div class="fi"><label>CATEGORIA ${t.categoria?'':'<span style="color:#C0392B">· obrigatória</span>'}</label><select data-k="categoria" style="${t.categoria?'':'border-color:#C0392B'}"><option value="">— escolha —</option>${CATS.map(c=>`<option ${t.categoria===c?'selected':''}>${c}</option>`).join('')}</select></div>${inp('comp','COMPOSIÇÃO (ex.: 100% VISCOSE)')}${inp('estacao','ESTAÇÃO')}</div>
@@ -4109,13 +4167,13 @@ function drawTec(){ const t=cur; const inp=(k,l,type='text',cls='')=>`<div class
     <div class="f" style="margin-top:8px">${inp('dataEntrada','ENTRADA (dd/mm/aa)')}<div class="fi"><label>OBS</label><input data-k="obs" value="${esc(t.obs||'')}"></div></div></div>
   <div class="sec"><h3>ESTOQUE · ${tfmt(t.estoque,1)} m</h3><div class="f c3"><div class="fi"><label>AJUSTE (m, use − p/ saída)</label><input id="ajM" placeholder="ex.: -120 ou 300"></div><div class="fi" style="grid-column:span 2"><label>MOTIVO</label><input id="ajMot" placeholder="corte lote 12185 · sobra · inventário…"></div></div><button class="tb" id="bAj" style="margin-top:8px">APLICAR AJUSTE</button>
     <div class="hist" id="hist" style="margin-top:8px"><div class="sm">carregando histórico…</div></div></div>
-  <div class="sec"><h3>CORES</h3><table class="t"><thead><tr><th style="width:40px"></th><th>COR</th><th>ENTRADA m</th><th>SALDO m</th></tr></thead><tbody id="corBody">${corRows}</tbody></table><button class="tb" id="bAddCor" style="margin-top:6px">+ COR</button></div>
+  <div class="sec"><h3>CORES <small style="font-weight:600;letter-spacing:0">· metros · rolos = contagem</small></h3><table class="t"><thead><tr><th style="width:40px"></th><th>COR</th><th>ENTRADA m</th><th>SALDO m</th><th>ROLOS</th></tr></thead><tbody id="corBody">${corRows}</tbody></table><div id="corSum">${corSumHTML(t)}</div><button class="tb" id="bAddCor" style="margin-top:6px">+ COR</button></div>
   ${t.novo?'':'<div class="sec"><button class="tb red" id="bDelT">EXCLUIR TECIDO</button></div>'}`,
   `<button class="tb" id="bCancel">CANCELAR</button><button class="tb ok" id="bSaveT">SALVAR</button>`);
   $('#bCancel').onclick=closeMod; $('#bSaveT').onclick=saveTec;
   $('#tFoto').onclick=()=>pickPhoto(d=>{cur.foto=d;$('#tPh').innerHTML=`<img loading="lazy" decoding="async" src="${d}">`;});
   const fd=$('#tFotoDel'); if(fd) fd.onclick=()=>{cur.foto=null;$('#tPh').textContent='SEM FOTO';};
-  $('#bAddCor').onclick=()=>{readTec(true);cur.cores.push({cor:'',entrada:null,saldo:null});drawTec();}; $$('#corBody .swcT').forEach(td=>td.onclick=()=>{ if(!cur.foto){ toast('Carregue a foto do tecido primeiro (📷 FOTO)'); return; } readTec(true); openCrop(+td.dataset.swt); });
+  $('#bAddCor').onclick=()=>{readTec(true);cur.cores.push({cor:'',entrada:null,saldo:null,rolos:null});drawTec();}; $$('#corBody input').forEach(i=>i.addEventListener('input',corSumUpd)); const __aj=$('#ajM'); if(__aj) __aj.addEventListener('input',corSumUpd); $$('#corBody .swcT').forEach(td=>td.onclick=()=>{ if(!cur.foto){ toast('Carregue a foto do tecido primeiro (📷 FOTO)'); return; } readTec(true); openCrop(+td.dataset.swt); });
   $('#bAj').onclick=applyAjuste;
   const dl=$('#bDelT'); if(dl) dl.onclick=async()=>{ if(!confirm('Excluir '+cur.code+'? Isso não apaga o histórico.')) return; await FB.deleteDoc(FB.doc(FB.db,'tecidos',cur.code)); closeMod(); toast('Tecido excluído'); };
   loadHist(t.code);
@@ -4124,7 +4182,7 @@ function readTec(keep){ $$('#tmBody [data-k]').forEach(i=>{ const k=i.dataset.k;
   $$('#corBody input').forEach(i=>{ const c=cur.cores[+i.dataset.cor]; if(!c) return; const f=i.dataset.f; c[f]=f==='cor'?i.value.trim().toUpperCase():tnum(i.value); }); if(!keep) cur.cores=cur.cores.filter(c=>c.cor); }
 async function saveTec(){ readTec(); if(!cur.code||!/^T\d+$/i.test(cur.code)){ toast('Código deve ser T + número (ex.: T54)'); return; }
   if(cur.novo&&TDOCS.find(t=>t.code===cur.code)){ toast(cur.code+' já existe'); return; }
-  const t={...cur}; delete t.novo; if(t.pedidoId&&t.preco!=null&&t.imposto!=null) t.precoImp=precoImpCalc(t.preco,t.imposto); t.status=t.estoque>0?'estoque':(((t.usado||0)>0)||((t.cortes||[]).length>0)?'esgotado':'estoque'); t.updatedAt=new Date().toISOString(); t.updatedBy=by(); if(!t.createdAt) t.createdAt=t.updatedAt;
+  const t={...cur}; delete t.novo; t.coresEmM=true; { const cs=(t.cores||[]).filter(c=>c.cor); const ss=cs.reduce((s,c)=>s+(+c.saldo||0),0); if(cs.length&&Math.abs(ss-(+t.estoque||0))<=Math.max(1,(+t.estoque||0)*0.02)) t.obsCores=null; const sr=cs.reduce((s,c)=>s+(+c.rolos||0),0); if(sr&&t.estoque) t.mediaRolo=Math.round(t.estoque/sr*10)/10; } if(t.pedidoId&&t.preco!=null&&t.imposto!=null) t.precoImp=precoImpCalc(t.preco,t.imposto); t.status=t.estoque>0?'estoque':(((t.usado||0)>0)||((t.cortes||[]).length>0)?'esgotado':'estoque'); t.updatedAt=new Date().toISOString(); t.updatedBy=by(); if(!t.createdAt) t.createdAt=t.updatedAt;
   try{ await FB.setDoc(FB.doc(FB.db,'tecidos',t.code),t); toast('Salvo · '+t.code); closeMod(); }catch(e){ toast('Erro ao salvar: '+e.code,5000); } }
 async function applyAjuste(){ readTec(); const d=tnum($('#ajM').value); const mot=$('#ajMot').value.trim(); if(d==null||!d){ toast('Informe os metros'); return; } if(!mot){ toast('Escreva o motivo'); return; }
   const antes=cur.estoque||0; cur.estoque=Math.round((antes+d)*100)/100; if(d<0) cur.usado=Math.round(((cur.usado||0)-d)*100)/100;
@@ -4198,7 +4256,7 @@ async function confirmPed(){ readPed(); const {ent}=pendencias(cur); if(ent.leng
   const gram=tnum(cur.gram),larg=tnum(cur.larg),preco=tnum(cur.preco); const rend=gram&&larg?1000/(gram*larg):null; const precoM=preco==null?null:(cur.unid==='kg'?(rend?preco/rend:null):preco);
   const m=tnum(e.m)!=null?tnum(e.m):(rend&&tnum(e.kg)!=null?Math.round(tnum(e.kg)*rend*10)/10:0);
   const imp=tnum(cur.imposto); const qped=cur.cores.reduce((s,c)=>s+(tnum(c.qtd)||0),0); const rrec=Object.values(e.rolos||{}).reduce((s,r)=>s+(tnum(r)||0),0);
-  const t={code:e.t,nome:cur.nome||'',forn:cur.fornecedor||'',nf:e.nf||'',categoria:cur.categoria||'',imposto:imp,precoImp:(precoM!=null&&imp!=null)?precoImpCalc(precoM,imp):null,estoque:m,usado:0,status:m>0?'estoque':'esgotado',comp:cur.comp.filter(c=>c.fibra).map(c=>(c.pct!=null?c.pct+'% ':'')+c.fibra).join(' / '),estacao:cur.estacao||'',preco:precoM,largura:larg,gramatura:gram,mediaRolo:(rrec>0&&m)?Math.round(m/rrec*10)/10:null,dataEntrada:e.data,qtdPedida:qped||null,dataPedido:cur.data||null,prevEntrega:cur.prazo||null,valorTotal:(precoM!=null&&m)?Math.round(m*precoM*100)/100:null,qtdRecebida:m??null,rolosRec:rrec||null,kg:e.kg??null,inspecao:e.insp||'',cores:cur.cores.filter(c=>c.cor).map((c,i)=>({cor:c.cor,entrada:tnum(c.qtd)||0,saldo:tnum(c.qtd)||0,rolos:e.rolos[i]||null,thumb:c.thumb||null,hex:c.hex||null})),foto:cur.foto||null,obs:cur.obs||'',pedidoId:cur.id,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),updatedBy:by()};
+  const t={code:e.t,nome:cur.nome||'',forn:cur.fornecedor||'',nf:e.nf||'',categoria:cur.categoria||'',imposto:imp,precoImp:(precoM!=null&&imp!=null)?precoImpCalc(precoM,imp):null,estoque:m,usado:0,status:m>0?'estoque':'esgotado',comp:cur.comp.filter(c=>c.fibra).map(c=>(c.pct!=null?c.pct+'% ':'')+c.fibra).join(' / '),estacao:cur.estacao||'',preco:precoM,largura:larg,gramatura:gram,mediaRolo:(rrec>0&&m)?Math.round(m/rrec*10)/10:null,dataEntrada:e.data,qtdPedida:qped||null,dataPedido:cur.data||null,prevEntrega:cur.prazo||null,valorTotal:(precoM!=null&&m)?Math.round(m*precoM*100)/100:null,qtdRecebida:m??null,rolosRec:rrec||null,kg:e.kg??null,inspecao:e.insp||'',coresEmM:true,cores:cur.cores.filter(c=>c.cor).map((c,i)=>({cor:c.cor,entrada:tnum(c.qtd)||0,saldo:tnum(c.qtd)||0,rolos:e.rolos[i]||null,thumb:c.thumb||null,hex:c.hex||null})),foto:cur.foto||null,obs:cur.obs||'',pedidoId:cur.id,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),updatedBy:by()};
   cur.status='RECEBIDO';
   try{ const b=FB.writeBatch(FB.db); b.set(FB.doc(FB.db,'tecidos',t.code),t); const p={...cur}; delete p._try; p.atualizado=t.updatedAt; p.por=by(); b.set(FB.doc(FB.db,'pedidos',p.id),p); b.set(FB.doc(FB.db,'movs','M'+Date.now().toString(36)),{id:'M'+Date.now().toString(36),code:t.code,delta:m,antes:0,depois:m,motivo:'entrada NF '+(e.nf||'?')+' · pedido '+(cur.fornecedor||''),at:t.updatedAt,by:by()}); pgShow('criando '+t.code+' no estoque…'); await b.commit(); pgHide();
    toast(`Entrada confirmada → ${t.code} criado no ESTOQUE`,4000);
@@ -4300,9 +4358,9 @@ async function cloudImportEstoque(items,fname){
     else if(!ex.updatedBy||ex.fonte){ if(!d.foto&&ex.foto) d.foto=ex.foto; d.createdAt=ex.createdAt||now; d.obs=ex.obs||'';
       if(ex.sobras){ ig++; continue; }
       if(ex.sobraOut&&ex.sobraOut.total){ d.sobraOut=ex.sobraOut; d.estoque=Math.max(0,Math.round((d.estoque-ex.sobraOut.total)*10)/10); d.status=d.estoque>0?'estoque':'esgotado';
-        const mRx=d.mediaRolo; d.cores=d.cores.map(c=>{ const out=(ex.sobraOut.cores||{})[c.cor]; if(!out) return c; const red=mRx?out/mRx:out; return {...c,saldo:Math.max(0,Math.round((c.saldo-red)*10)/10)}; }); }
+        const mRx=tecMR(d); d.cores=d.cores.map(c=>{ const out=(ex.sobraOut.cores||{})[c.cor]; if(!out) return c; const red=mRx?out/mRx:out; return {...c,saldo:Math.max(0,Math.round((c.saldo-red)*10)/10)}; }); }
       if(ex.corteOut&&ex.corteOut.total){ d.corteOut=ex.corteOut; d.cortes=[...(d.cortes||[]),...(ex.cortes||[]).filter(c=>c.por)]; d.estoque=Math.max(0,Math.round((d.estoque-ex.corteOut.total)*10)/10); d.status=d.estoque>0?'estoque':'esgotado';
-        const mRc=d.mediaRolo; d.cores=d.cores.map(c=>{ const out=(ex.corteOut.cores||{})[c.cor]; if(!out) return c; const red=mRc?out/mRc:out; return {...c,saldo:Math.max(0,Math.round((c.saldo-red)*100)/100)}; }); }
+        const mRc=tecMR(d); d.cores=d.cores.map(c=>{ const out=(ex.corteOut.cores||{})[c.cor]; if(!out) return c; const red=mRc?out/mRc:out; return {...c,saldo:Math.max(0,Math.round((c.saldo-red)*100)/100)}; }); }
       batch.set(FB.doc(FB.db,'tecidos',d.code),d); atual++; }
     else ig++;
     if(++n%40===0){ await batch.commit(); batch=FB.writeBatch(FB.db); } }
