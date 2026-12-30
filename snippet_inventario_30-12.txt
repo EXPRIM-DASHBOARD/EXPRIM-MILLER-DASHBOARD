@@ -1,0 +1,60 @@
+/* ===== ELO · INVENTÁRIO 30/12/26 · aplicar no console (F12) do elo.html (本選) depois do v9.32l carregar ===== */
+(async()=>{
+const NOW=new Date().toISOString(), DIA='2026-12-30', BY='Lucas (inventário 30/12)';
+const T=code=>TDOCS.find(t=>t.code===code);
+const byCode={}; TDOCS.forEach(t=>byCode[t.code]=t);
+const b=FB.writeBatch(FB.db); let ops=0; const logs=[]; const DONE=new Set();
+const MAP={'VERÃO':'VERÃO/26','VERAO':'VERÃO/26','VERAO/2026':'VERÃO/26','VERAO/26':'VERÃO/26','VERAO /25':'VERÃO/25','VERÃO/2026':'VERÃO/26','VERÃO/2025':'VERÃO/25','INVERNO/2026':'INVERNO/26','INVERNO/2025':'INVERNO/25','INVERNO/2024':'INVERNO/24','INVERNO/2027':'INVERNO/27','INVERNO 2027':'INVERNO/27','INVERNO 2026':'INVERNO/26'};
+const estFix=e=>MAP[String(e||'').trim().toUpperCase()]||null;
+const L=(t,msg)=>[...(t.log||[]),{at:NOW,who:'Lucas',t:msg}].slice(-60);
+const mov=(code,delta,antes,depois,motivo)=>{ const id='INV_'+code+'_'+Date.now().toString(36); b.set(FB.doc(FB.db,'movs',id),{id,code,delta:Math.round(delta*100)/100,antes:Math.round(antes*100)/100,depois:Math.round(depois*100)/100,motivo,at:NOW,by:BY}); ops++; };
+const C=(cor,entrada,saldo,rolos,extra)=>({cor,entrada,saldo,rolos,...(extra||{})});
+const setT=(code,patch,msg)=>{ const t=T(code); if(!t){ logs.push('⚠ '+code+' não existe — pulado'); return; } if(patch.estacao==null){ const to=estFix(t.estacao); if(to) patch.estacao=to; } if(patch.estoque!=null&&Math.abs((+t.estoque||0)-patch.estoque)>0.001) mov(code,patch.estoque-(+t.estoque||0),+t.estoque||0,patch.estoque,msg); patch.updatedAt=NOW; patch.updatedBy=BY; patch.log=L(t,msg); patch.coresEmM=true; b.set(FB.doc(FB.db,'tecidos',code),patch,{merge:true}); ops++; DONE.add(code); logs.push('✓ '+code+' · '+msg.slice(0,70)); };
+const newT=(doc,msg)=>{ if(T(doc.code)){ logs.push('⚠ '+doc.code+' já existe — pulado'); return; } b.set(FB.doc(FB.db,'tecidos',doc.code),{status:'estoque',usado:0,coresEmM:true,createdAt:NOW,updatedAt:NOW,updatedBy:BY,log:[{at:NOW,who:'Lucas',t:msg}],invConf:{at:DIA,by:'Lucas'},...doc}); ops++; logs.push('✓ NOVO '+doc.code+' '+doc.nome); };
+const CONF={at:DIA,by:'Lucas'}; const ESG=(para)=>({estoque:0,status:'esgotado',nf:'(→'+para+')',invConf:CONF});
+const SW=(code,i)=>{ const c=((T(code)||{}).cores||[])[i]||{}; const o={}; ['hex','thumb','box'].forEach(k=>{ if(c[k]!=null) o[k]=c[k]; }); return o; };
+const sw=(cores,src)=>cores.map((c,i)=>({...(src[i]?(Array.isArray(src[i])?SW(src[i][0],src[i][1]):SW(src[i],i)):{}),...c}));
+const keepCores=(code,f)=>(T(code)?.cores||[]).map(f);
+
+/* ---- correções confirmadas ---- */
+setT('T44',{categoria:'MALHA',unidade:'kg',precoKg:39.9,estacao:'VERÃO/26',invConf:CONF,cores:keepCores('T44',(c,i)=>({...c,rolos:[4,1,2,2,10.5][i]??c.rolos}))},'inventário: rolos 4/1/2/2/10,5 · MALHA em kg (R$ 39,90/kg)');
+setT('T80',{qtdRecebida:333,estoque:333,usado:0,rolosRec:6,mediaRolo:55.5,estacao:'VERÃO/26',invConf:CONF,cores:sw([C('TERRACOTA',99,99,2),C('VERDE',100,100,2),C('CINZA CLARO',134,134,2)],['T80','T80','T80'])},'inventário: entrada real 333 m (99+100+134) · 6 rolos · VERÃO/26 (era 642,6 m / INVERNO)');
+b.set(FB.doc(FB.db,'pedidos','PF26101020'),{entrada:{m:333,rolos:{0:2,1:2,2:2}}},{merge:true}); ops++;
+setT('T04',{categoria:'PLANO',estacao:'VERÃO/26',invConf:CONF,cores:keepCores('T04',(c,i)=>({...c,rolos:[0,1.25,1.25,2,1.5][i]??c.rolos}))},'inventário: rolos 0/1,25/1,25/2/1,5 (≈6)');
+setT('T76',{invConf:CONF},'inventário: conferido · 5 rolos · 329 m');
+setT('T110',{estacao:'INVERNO/25',invConf:CONF,cores:sw([C('PRETO',150,150,3),C('SALMAO',250,250,4.5),C('AMARELO',100,100,2)],['T110','T110','T110'])},'inventário: conferido · 9,5 rolos · 500 m');
+setT('T67',{estoque:412.4,usado:471.1,rolosRec:15,mediaRolo:58.9,sobraOut:null,estacao:'VERÃO/26',categoria:'PLANO',invConf:CONF,cores:sw([C('AZUL',177,88.4,1.5),C('OFF',177,58.9,1),C('BEGE',175,117.8,2),C('ROSA',185.5,88.4,1.5),C('AMARELO',169,58.9,1)],['T67','T67','T67','T67','T67']),obs:((T('T67')||{}).obs||'')+' · cores renomeadas (cartão): MARÉ→AZUL PANNA→BEGE BELLE→ROSA CONOLLI→AMARELO · SOBRAS 450 m era só registro'},'inventário: 7 rolos (1,5/1/2/1,5/1) × 58,9 m = 412,4 m · 5 lotes out/26 cortados sem baixa · registro SOBRAS 450 m removido');
+setT('T63',{categoria:'PLANO',estacao:'VERÃO/26',invConf:CONF,cores:sw([C('OFF',51,25.5,0.5),C('AMARELO',50,25,0.5),C('AZUL',52,26,0.5),C('BEGE',56,28,0.5),C('ROSA',46,23,0.5)],['T63','T63','T63','T63','T63'])},'inventário: ½ rolo por cor · entradas do cartão 51/50/52/56/46');
+newT({code:'T119',nome:'RAYON TWILL DELTA',forn:'TERZIO (EXCLUSIVUS)',nf:'',categoria:'PLANO',comp:'100% VISCOSE',largura:1.37,dataEntrada:'2024-11-29',estacao:'VERÃO/25',preco:12.9,imposto:14,qtdRecebida:600,rolosRec:10,mediaRolo:60,estoque:600,cores:[C('PINK',480,480,8),C('VERDE',120,120,2)],obs:'metragem estimada (60 m/rolo) · mesa 10',foto:null},'criado no inventário 30/12 (cartão TERZIO)');
+setT('T36',{categoria:'MALHA',unidade:'kg',precoKg:43,rendimento:3.09,largura:1.8,gramatura:185,nf:'282475 + 282546',estacao:'VERÃO/25',invConf:CONF,cores:keepCores('T36',(c,i)=>({...c,rolos:[1,1,0.5][i]??c.rolos})),obs:((T('T36')||{}).obs||'')+' · cartão: R$ 43,00/kg · 3,09 m/kg · R$ 13,16/m · rolo 57,32 m = 18,55 kg'},'inventário: rolos 1/1/½ · MALHA em kg (43,00/kg · 3,09 m/kg)');
+/* T69 ← T06 */
+setT('T69',{nf:'130695 + 125704',estoque:1391.1,qtdRecebida:1942.6,usado:551.5,rolosRec:37,mediaRolo:52.5,sobraOut:null,largura:1.45,gramatura:200,categoria:'PLANO',estacao:'VERÃO/26',invConf:CONF,cores:sw([C('AZUL',350,188.2,4),C('ROSA',200,188.2,4),C('OFF',300,188.2,4),C('MARROM',427.5,285,5),C('BEGE',655.5,541.5,9.5)],['T69','T69','T69',['T06',2],['T06',3]]),obs:((T('T69')||{}).obs||'')+' · inclui VISCOSE SLUB NF 125704 (ex-T06): MARROM 5 + BEGE 9,5 rolos · MARÉ→AZUL BUGUE→ROSA'},'inventário: 12 rolos NF 130695 (OFF/ROSA/AZUL 4 cada) + ex-T06 MARROM 5 · BEGE 9,5 → 1.391 m');
+setT('T06',{...ESG('T69'),usado:2982.79,sobraOut:null,categoria:'PLANO',estacao:'VERÃO/26',obs:'ex-NF 125704 · MARROM 5 + BEGE 9,5 rolos transferidos p/ T69 em 30/12/26 · OFF/AZUL/AMARELO esgotados',cores:keepCores('T06',c=>({...c,saldo:0,rolos:0}))},'inventário: transferido p/ T69 (mesma família GRIFE 97/3) · ESGOTADO');
+/* T70 ← T71 + T56 */
+setT('T70',{nf:'0201422 + 0201290 + 200082 A',estoque:475.7,qtdRecebida:1320.9,usado:845.2,rolosRec:23,mediaRolo:57.4,estacao:'VERÃO/26',invConf:CONF,cores:sw([C('B01(PRETO)',266.9,156,3),C('I08(BEGE)',254,104,2),C('BRANCO',800,215.7,3.5)],['T70',['T71',0],['T56',0]]),obs:((T('T70')||{}).obs||'')+' · inclui NF 0201290 (ex-T71 BEGE) e NF 200082 A (ex-T56 BRANCO R$ 8,90)'},'inventário: PRETO 3 · BEGE 2 (ex-T71) · BRANCO 3,5 (ex-T56) rolos → 475,7 m');
+setT('T71',{...ESG('T70'),usado:254,obs:'ex-NF 0201290 · BEGE 2 rolos transferidos p/ T70 em 30/12/26',cores:keepCores('T71',c=>({...c,saldo:0,rolos:0}))},'inventário: transferido p/ T70 · ESGOTADO');
+setT('T56',{...ESG('T70'),usado:800,categoria:'PLANO',estacao:'VERÃO/26',obs:'ex-NF 200082 A · BRANCO 3,5 rolos transferidos p/ T70 em 30/12/26',cores:keepCores('T56',c=>({...c,saldo:0,rolos:0}))},'inventário: transferido p/ T70 · ESGOTADO');
+b.set(FB.doc(FB.db,'pedidos','Pmumm0zrwu4ik'),{entrada:{t:'T70'}},{merge:true}); ops++;
+setT('T48',{estoque:97,usado:290.6,status:'estoque',categoria:'PLANO',estacao:'VERÃO/26',invConf:CONF,cores:sw([C('VERMELHO',387.6,97,1.5)],['T48'])},'inventário: 1,5 rolo (≈97 m) — estava ESGOTADO');
+setT('T62',{estoque:549.1,usado:781.4,categoria:'PLANO',estacao:'VERÃO/26',invConf:CONF,cores:sw([C('OFF',236.8,236.8,4),C('PRETO',410.9,82,1),C('CREME',230.3,230.3,4),C('BEGE',224.2,0,0),C('AZUL',228,0,0)],['T62','T62','T62','T62','T62'])},'inventário: OFF 4 · PRETO 1 · CREME 4 rolos (BEGE/AZUL acabou) → 549,1 m · entradas do cartão');
+/* T47 ← T25 + T57 */
+setT('T47',{nome:'ALFAIATARIA SAVILE',nf:'19624 + 19822 + 200082 B',estoque:206.8,qtdRecebida:1538,usado:1331.2,rolosRec:25,mediaRolo:61.5,categoria:'PLANO',estacao:'VERÃO/26',invConf:CONF,cores:sw([C('BEGE',102.8,0,0),C('CRÈME',51.4,51.4,1),C('PRETO',102.8,25.7,0.5),C('VERMELHO',551.2,68.9,1),C('BRANCO',729.6,60.8,1)],['T47','T47','T47',['T25',0],['T57',0]]),obs:((T('T47')||{}).obs||'')+' · inclui NF 19822 (ex-T25 VERMELHO) e NF 200082 B (ex-T57 BRANCO)'},'inventário: PRETO ½ · CREME 1 · VERMELHO 1 (ex-T25) · BRANCO 1 (ex-T57) → 206,8 m');
+setT('T25',{...ESG('T47'),usado:551,obs:'ex-NF 19822 · VERMELHO 1 rolo transferido p/ T47 em 30/12/26',cores:keepCores('T25',c=>({...c,saldo:0,rolos:0}))},'inventário: transferido p/ T47 · ESGOTADO');
+setT('T57',{nf:'(→T47)',invConf:CONF,cores:keepCores('T57',c=>({...c,saldo:0,rolos:0})),obs:'ex-NF 200082 B · BRANCO 1 rolo (60,8 m) transferido p/ T47 em 30/12/26'},'inventário: 1 rolo BRANCO transferido p/ T47');
+newT({code:'T120',nome:'VISCOSE SLUB',forn:'BETA',nf:'',categoria:'PLANO',comp:'100% VISCOSE',largura:1.43,dataEntrada:null,estacao:'VERÃO/25',preco:13.5,qtdRecebida:150,rolosRec:3,mediaRolo:50,estoque:150,cores:[C('OFF',150,150,3)],obs:'metragem estimada (50 m/rolo) · mesa 1',foto:null},'criado no inventário 30/12 (cartão BETA)');
+newT({code:'T121',nome:'VISCOSE JACQUARD D8',forn:'BETA',nf:'XXXX',categoria:'PLANO',comp:'100% VISCOSE',largura:1.38,dataEntrada:'2024-11-29',estacao:'VERÃO/25',preco:13,qtdRecebida:1200,rolosRec:24,mediaRolo:50,estoque:1000,usado:200,cores:[C('VERDE',50,50,1),C('LIMÃO',50,50,1),C('OFF',350,150,3),C('CARAMELO',150,150,3),C('AMARELO',600,600,12)],obs:'térreo mesa 6 · guardar final de ano · AMARELO ±600 m estimado',foto:null},'criado no inventário 30/12 (cartão BETA)');
+setT('T34',{estoque:86,usado:300,qtdRecebida:386,largura:1.39,preco:11.4,imposto:4,categoria:'PLANO',estacao:'VERÃO/25',invConf:CONF,cores:sw([C('OFF',386,86,1)],['T34']),obs:((T('T34')||{}).obs||'')+' · NF 14974 = 300 m + 14975 = 86 m · real R$ 13,00 (cartão) · mesa 5'},'inventário: 1 rolo de 86 m (NF 14975 inteira) · entrada 386 m');
+newT({code:'T122',nome:'RENDA BARRADO',forn:'DESCONHECIDO',nf:'',categoria:'RENDA',comp:'70% POLIÉSTER / 30% POLIAMIDA',largura:1.1,dataEntrada:null,estacao:'VERÃO/25',preco:18,qtdRecebida:63,rolosRec:3,mediaRolo:21,estoque:63,cores:[C('AZUL',25,25,1),C('VERMELHO',13,13,1),C('ROSA',25,25,1)],obs:'barrado dos lados',foto:null},'criado no inventário 30/12 (cartão renda)');
+setT('T50',{estoque:4,usado:492.66,comp:'95% POLIESTER / 5% ELASTANO',categoria:'RENDA',estacao:'VERÃO/26',preco:18,invConf:CONF,cores:sw([C('BRANCO',496.66,4,0.1)],['T50']),obs:((T('T50')||{}).obs||'')+' · R$ 59,90/kg · real 68,29 (cartão)'},'inventário: 4 m (pedaço) · BRANCO');
+setT('T103',{invConf:CONF},'inventário: conferido · 11 rolos');
+setT('T102',{estacao:'INVERNO/26',invConf:CONF},'inventário: estação INVERNO/26');
+setT('T101',{invConf:CONF},'inventário: conferido (cartão escrito T102 = T101)');
+
+/* ---- estação: formato único (VERÃO/26 · INVERNO/27) — "INVERNO" sem ano fica p/ depois ---- */
+let nEst=0; TDOCS.forEach(t=>{ if(DONE.has(t.code)) return; const e=String(t.estacao||'').trim().toUpperCase(); const to=MAP[e]; if(to&&to!==t.estacao){ b.set(FB.doc(FB.db,'tecidos',t.code),{estacao:to},{merge:true}); ops++; nEst++; } });
+logs.push('✓ estação padronizada em '+nEst+' tecido(s)');
+
+await b.commit();
+console.log(logs.join('\n')); console.log('TOTAL ops:',ops);
+toast('✓ inventário 30/12 aplicado · '+ops+' operações — recarregue (F5)',8000);
+})();

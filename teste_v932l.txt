@@ -1,0 +1,75 @@
+TESTE · ELO v9.32l · 30/12/26 — ficha compacta · MALHA em kg · rolos ≈ · inventário (confirmado / DAR BAIXA) · baixa sem duplicar
+
+1.1 | tecKgMode: MALHA → kg · PLANO → m · unidade=m força metro | ✓ 
+1.2 | fator T44 = 1000/(290×1,72) = 2,005 m/kg · rendimento real sobrepõe | ✓ 
+1.3 | kgOf 659,4 m → 328,9 kg | ✓ 
+2.1 | cartão T44 badge "329 kg · 659 m" + ✓ confirmado 30/12 (verde) + borda invg | ✓ 
+2.2 | cartão T64 (sem estação, não conferido) → DAR BAIXA vermelho + borda invr · T92 (INVERNO/27) sem marca | ✓ 
+2.3 | chips INVENTÁRIO: TODOS · ✓ CONFIRMADO 1 · DAR BAIXA 1 · SEM CONFERIR 2 | ✓ 
+2.4 | filtro DAR BAIXA → só T64 na grade | ✓ 
+2.5 | filtro CONFIRMADO → só T44 | ✓ 
+3.1 | ficha T44: foto miniatura .tfh + 4 blocos ESTOQUE/USADO/ENTRADA/PREÇO | ✓ 
+3.2 | ficha T44: kv4 só Categoria·NF·Pedido·Estação · cabeçalho com 1.72 m · 290 g/m² · linha ⚖ 1 kg = 2,005 m | ✓ 
+3.3 | ficha T44 CORES 3 colunas c/ barra: SALMAO 67,6 / 135,3 kg · 4 rolos · linha m | ✓ 
+3.4 | ficha T44: ✓ confirmado + botão ↺ · usado 56% da entrada | ✓ 
+3.5 | ficha T83 (metros): ESTOQUE 300 m · 3 rolos · 53,7 m/rolo · ≈ 5,6 pelo saldo ⚠ + aviso contagem · botão ✓ confirmar | ✓ 
+3.6 | ficha T64: DAR BAIXA no cabeçalho + "sem estação" vermelho | ✓ 
+4.1 | EDITAR T44: select UNIDADE auto · PREÇO R$/kg 39.9 · R$/m automático readonly · fator 1 kg = 2,005 m · rendimento input | ✓ 
+4.2 | EDITAR T44: ESTOQUE 328,9 kg · 659,4 m · AJUSTE (kg) · CORES ENTRADA kg/SALDO kg · SALMAO 135.3 / 67.6 c/ "271,2 m" abaixo | ✓ 
+4.3 | AJUSTE −60 kg → EQUIVALE A "−120,3 m → estoque 539,1 m" | ✓ 
+4.4 | SALVAR: saldo SALMAO 60 kg → 120,3 m · preco/m = 39,9/2,005 = 19,90 · mediaRolo pela entrada 33,9 · invConf removido (saldo mudou) | ✓ 
+4.5 | SALVAR sem mudar estoque/cores mantém ✓ confirmado | ✓ 
+4.6 | EDITAR T83 (m): sem UNIDADE kg · corSum "⚠ rolos contados 3 · ≈ 5,6 pelo saldo (53,7 m/rolo)" | ✓ 
+4.7 | AJUSTE −10 kg em T44 → mov delta −20,1 m · invConf null | ✓ 
+5.1 | invConfSet T83 → invConf {at:hoje,by:Lucas} + log "✓ inventário conferido" | ✓ 
+5.2 | invConfSet false → null | ✓ 
+6.1 | lote 12266 ✂15/12 c/ baixa anterior 12266 ✂12/12 (120 m) no mesmo tecido → ok=false · motivo "já baixado … não repete" | ✓ 
+6.2 | TECIDO × CORTE: botão "↻ é outro corte" e BAIXAR ESTOQUE (0) | ✓ 
+6.3 | após ↻ forçar → ok=true | ✓ 
+6.4 | baixa aplicada: estoque 300 → 195,02 · log do tecido "⬇ baixa lote 12266 · 105,0 m · ✂ 15/12/26" | ✓ 
+6.5 | baixa anterior com corte > 45 dias de distância NÃO conta como duplicada | ✓ 
+6.6 | baixa anterior em OUTRO tecido não conta como duplicada | ✓ 
+7.1 | ficha de SOBRAS continua igual (sem marcas de inventário) | ✓ 
+7.2 | grade renderiza c/ 5 tecidos sem erro · ordem/filtros intactos | ✓ 
+31/31
+
+— regressão v9.32j —
+26/26
+— regressão v9.32k —
+[snapshot] status em 0/0 lotes · 0 KB
+— regressão v9.28l —
+26/26
+
+— snippet inventário (simulação c/ dados 29/12) —
+✓ T44 · inventário: rolos 4/1/2/2/10,5 · MALHA em kg (R$ 39,90/kg)
+✓ T80 · inventário: entrada real 333 m (99+100+134) · 6 rolos · VERÃO/26 (era 
+✓ T04 · inventário: rolos 0/1,25/1,25/2/1,5 (≈6)
+✓ T76 · inventário: conferido · 5 rolos · 329 m
+✓ T110 · inventário: conferido · 9,5 rolos · 500 m
+✓ T67 · inventário: 7 rolos (1,5/1/2/1,5/1) × 58,9 m = 412,4 m · 5 lotes out/2
+✓ T63 · inventário: ½ rolo por cor · entradas do cartão 51/50/52/56/46
+✓ NOVO T119 RAYON TWILL DELTA
+✓ T36 · inventário: rolos 1/1/½ · MALHA em kg (43,00/kg · 3,09 m/kg)
+✓ T69 · inventário: 12 rolos NF 130695 (OFF/ROSA/AZUL 4 cada) + ex-T06 MARROM 
+✓ T06 · inventário: transferido p/ T69 (mesma família GRIFE 97/3) · ESGOTADO
+✓ T70 · inventário: PRETO 3 · BEGE 2 (ex-T71) · BRANCO 3,5 (ex-T56) rolos → 47
+✓ T71 · inventário: transferido p/ T70 · ESGOTADO
+✓ T56 · inventário: transferido p/ T70 · ESGOTADO
+✓ T48 · inventário: 1,5 rolo (≈97 m) — estava ESGOTADO
+✓ T62 · inventário: OFF 4 · PRETO 1 · CREME 4 rolos (BEGE/AZUL acabou) → 549,1
+✓ T47 · inventário: PRETO ½ · CREME 1 · VERMELHO 1 (ex-T25) · BRANCO 1 (ex-T57
+✓ T25 · inventário: transferido p/ T47 · ESGOTADO
+✓ T57 · inventário: 1 rolo BRANCO transferido p/ T47
+✓ NOVO T120 VISCOSE SLUB
+✓ NOVO T121 VISCOSE JACQUARD D8
+✓ T34 · inventário: 1 rolo de 86 m (NF 14975 inteira) · entrada 386 m
+✓ NOVO T122 RENDA BARRADO
+✓ T50 · inventário: 4 m (pedaço) · BRANCO
+✓ T103 · inventário: conferido · 11 rolos
+✓ T102 · inventário: estação INVERNO/26
+✓ T101 · inventário: conferido (cartão escrito T102 = T101)
+✓ estação padronizada em 64 tecido(s)
+TOTAL ops: 106
+TOTAL ops: 106
+---
+fichaErr: none gridErr: none
