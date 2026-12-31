@@ -740,6 +740,14 @@ header.top .who{font:600 10px var(--mono);opacity:.75;max-width:160px;overflow:h
 .dd .menu{position:absolute;top:110%;left:0;z-index:30;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.15);min-width:220px;padding:6px;display:none;max-height:320px;overflow:auto}.dd.open .menu{display:block}
 .dd .menu div{display:flex;justify-content:space-between;gap:10px;padding:6px 8px;border-radius:7px;cursor:pointer;font:12px var(--sans)}.dd .menu div:hover{background:#f3f0ea}.dd .menu div.sel{background:var(--ink);color:#fff}.dd .menu div small{font-family:var(--mono);color:var(--ink2)}.dd .menu div.sel small{color:#ddd}.dd .menu div.g{color:#1e7f3c}.dd .menu div.r{color:var(--red)}.dd .menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 .tdd .act{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}.tdd .pill{font:800 10px var(--mono);border-radius:999px;padding:3px 8px;background:#f3f0ea;border:1px solid var(--line);display:inline-flex;gap:6px;align-items:center}.tdd .pill i{font-style:normal;cursor:pointer;color:var(--ink2)}.tdd .pill.g{color:#1e7f3c;border-color:#bfe0c8;background:#e8f5ec}.tdd .pill.r{color:var(--red);border-color:#f0c4bf;background:#fff3f1}.tdd .clr{font:800 10px var(--mono);color:var(--ink2);cursor:pointer;background:none;border:0}
+.gs{margin:8px 14px 0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.08);overflow:hidden}
+.gs .hd{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;background:#f7f4ee;border-bottom:1px solid var(--line);font:800 10px var(--mono);letter-spacing:.1em;color:var(--ink2)}.gs .hd i{font-style:normal;cursor:pointer;font-size:15px;padding:0 4px}
+.gs .sec{border-bottom:1px solid var(--line)}.gs .sec:last-child{border-bottom:0}.gs .sec h5{margin:0;padding:6px 12px;font:800 10px var(--mono);letter-spacing:.12em;color:var(--ink2);display:flex;justify-content:space-between}.gs .sec h5 small{font-weight:600;letter-spacing:0}
+.gsrow{display:flex;gap:10px;align-items:center;padding:6px 12px;border-top:1px dashed var(--line);cursor:pointer}.gsrow:hover{background:#f7f4ee}
+.gsrow .mc{font:800 11px var(--mono);color:var(--ink2);white-space:nowrap}.gsrow .nm{flex:1;min-width:0}.gsrow .nm b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gsrow .nm span{font-size:11px;color:var(--ink2)}
+.gsrow .where{font:800 9.5px var(--mono);letter-spacing:.06em;padding:2px 7px;border-radius:5px;background:#f3f0ea;border:1px solid var(--line);white-space:nowrap}.gsrow .where.q{background:#fff8e6;border-color:#ecd49a;color:#8a5a00}.gsrow .where.ok{background:#e8f5ec;border-color:#bfe0c8;color:#1e7f3c}.gsrow .where.r{background:#fff3f1;border-color:#f0c4bf;color:var(--red)}
+.gsrow .go{font:800 10px var(--mono);border:1px solid #cfc8bb;border-radius:6px;padding:3px 8px;background:#fff;white-space:nowrap}.gs .empty{padding:14px;color:var(--ink2);text-align:center;font-size:12px}
+@media(max-width:640px){.gs{margin:6px 8px 0}.gsrow{flex-wrap:wrap}.gsrow .mc{width:100%}.gsrow .nm b{white-space:normal}}
 .tchips .chip.grn{color:#1e7f3c;border-color:#bfe0c8}.tchips .chip.grn.on{background:#1e7f3c;color:#fff;border-color:#1e7f3c}.tchips .chip.red.on{background:var(--red);color:#fff}
 .invb{display:inline-block;font:800 9.5px var(--mono);letter-spacing:.06em;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.94)}.invb.g{color:#1e7f3c;border:1px solid #bfe0c8}.invb.r{color:var(--red);border:1px solid #f0c4bf;background:#fff3f1}
 .tc .invb{position:absolute;left:8px;bottom:8px}.tc.invr{border-color:#f0c4bf}.tc.invg{border-color:#bfe0c8}
@@ -850,7 +858,7 @@ body.teste header.top{box-shadow:inset 0 -6px 0 #C0392B}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>EXPRIM <em>· ELO</em><span id="teste">TESTE</span><a id="lkTeste" href="elo_teste.html" title="abrir a versão de teste (mesmos dados)">🧪 TESTE</a><a id="lkElo" href="elo.html" title="voltar p/ o ELO">← ELO</a><a id="lkCopy" href="#" onclick="event.preventDefault();testeCopiar()" title="copia TODOS os dados do ELO p/ as coleções teste_*">📥 copiar do ELO</a><a id="lkWipe" href="#" onclick="event.preventDefault();testeLimpar()" title="apaga os dados de teste">🗑 limpar</a></b><span><b id="vtag">v9.32m</b> <b id="cldot" class="cd ok">● salvo</b></span></div>
+  <div class="brand"><b>EXPRIM <em>· ELO</em><span id="teste">TESTE</span><a id="lkTeste" href="elo_teste.html" title="abrir a versão de teste (mesmos dados)">🧪 TESTE</a><a id="lkElo" href="elo.html" title="voltar p/ o ELO">← ELO</a><a id="lkCopy" href="#" onclick="event.preventDefault();testeCopiar()" title="copia TODOS os dados do ELO p/ as coleções teste_*">📥 copiar do ELO</a><a id="lkWipe" href="#" onclick="event.preventDefault();testeLimpar()" title="apaga os dados de teste">🗑 limpar</a></b><span><b id="vtag">v9.32n</b> <b id="cldot" class="cd ok">● salvo</b></span></div>
   <nav class="tabs"><button class="tab on" data-v="debora">CRIAÇÃO</button><button class="tab" data-v="roberto">PRODUÇÃO</button><button class="tab" data-v="pedidos">PEDIDOS</button><button class="tab" data-v="tecidos">TECIDOS</button><button class="tab" data-v="boletos">💰 BOLETOS</button><button class="tab" data-v="lista">🔄 SINCRONIZAR<span id="syncBd" class="tbd" hidden>0</span></button></nav>
   <span id="who" class="who"></span><button id="leveBtn" class="btn exp" onclick="exportDadosLeve()" title="JSON sem fotos (~1 MB): DEBORA · lotes · cortes na nuvem · CUSTO + entradas · tecidos · pedidos · boletos · correções — p/ mandar no chat">📤 dados (leve)</button><button id="expBtn" class="btn exp" title="HTML com os dados e fotos embutidos (pesado), p/ mandar no WhatsApp">📤 snapshot</button><button id="upBtn" class="btn" title="enviar planilha (.xlsx) — o arrastar continua funcionando">+ .xlsx</button><button id="outBtn" class="btn" hidden>SAIR</button>
   <div id="snap"></div>
@@ -864,6 +872,7 @@ body.teste header.top{box-shadow:inset 0 -6px 0 #C0392B}
   <span class="chip ficha"><b id="chipFicha">0</b>SEM FICHA <span class="hint">lote sem M-sheet</span></span>
 </div>
 <div class="qbar"><span class="qic">🔍</span><input id="q" class="search" placeholder="buscar modelo, código, oficina, tecido…" autocomplete="off"><button class="qx" id="qClear" title="limpar" onclick="const q=document.getElementById('q'); q.value=''; q.dispatchEvent(new Event('input')); q.focus()">✕</button><button class="qx cor" id="bCor" style="display:none" title="console de correções — códigos, vínculos, fichas" onclick="corOpen(document.getElementById('q').value.trim())">✎ CORRIGIR</button></div>
+<div id="gsbox"></div>
 <main id="main"></main><div id="upd" onclick="location.reload()">🔄 NOVA VERSÃO DISPONÍVEL — toque p/ atualizar</div>
 <div id="mp"><div class="mpw"><button id="mpClose">✕ fechar</button><div id="mpBody"></div></div></div>
 <div id="drop">Solte DEBORA, ROBERTO, ESTOQUE_TECIDOS ou BOLETOS (.xlsx)</div>
@@ -2575,6 +2584,45 @@ let BAIXA_FORCE=new Set();
 function baixaDup(c,t){ if(!t||!c) return null; const cod=codNorm(fixCod(c.modeloOrig||c.modelo)); const k0=baixaKey(c); const d0=c.corte?new Date(c.corte).getTime():0;
   for(const [k,b] of Object.entries(BAIXA||{})){ if(k===k0||!b||b.t!==t.code) continue; const parts=k.split('|'); if(parts[0]!==cod) continue; if((parts[2]||'')!==(c.ext?'x'+c.ext:'')) continue; const d1=parts[1]?new Date(parts[1]).getTime():0; if(d0&&d1&&Math.abs(d0-d1)>45*864e5) continue; return {k,b,corte:parts[1]||''}; } return null; }
 function baixaForce(k){ BAIXA_FORCE.add(k); return baixaApply([k]).then(()=>render()); }
+
+/* ===== v9.32n · busca global "onde está?" — painel abaixo da busca com resultados de todas as seções ===== */
+function gsN(s){ return String(s||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\s\-_.]/g,''); }
+function gsHit(q,...vals){ return vals.some(v=>v!=null&&gsN(v).includes(q)); }
+function gsLane(m){ if(m.descartado) return ['DESCARTADOS','desc','r']; if(m.concl) return ['CONCLUÍDO','concl','ok']; const f=m.faseVazia||!m.fase?'Design':m.fase; if(f==='Embalagem') return ['QUALIDADE · etapa 7 EMBALAGEM','Qualidade','q']; return [f.toUpperCase(),f,f==='Qualidade'?'q':'']; }
+function gsRow(mc,b,s,where,cls,btn,go){ return `<div class="gsrow" onclick="${go}"><span class="mc">${esc(mc)}</span><div class="nm"><b>${esc(b)}</b><span>${s}</span></div><span class="where ${cls||''}">${esc(where)}</span><span class="go">${btn} ↗</span></div>`; }
+function gsGo(fn){ const q=document.getElementById('q'); if(q) q.value=''; Q=''; try{ fn(); }catch(e){ console.warn('gsGo',e); toast('⚠ '+e.message,3000); } }
+window.__GS={};
+function gsAct(id,fn){ window.__GS[id]=fn; return `event.stopPropagation();gsGo(window.__GS['${id}'])`; }
+function gsHTML(){ const raw=(Q||'').trim(); if(raw.length<2) return ''; const q=gsN(raw); const fx=s=>{ try{ return fixCod(s); }catch(e){ return s; } }; const secs=[]; let k=0; const nid=()=>'g'+(++k);
+  /* fichas */
+  const all=(DEB.models||[]).concat(DESC||[]);
+  const fichas=all.filter(m=>gsHit(q,m.aba,m.codigo,fx(m.codigo),m.nome,(m.tecSel||{}).tec)).slice(0,12);
+  if(fichas.length) secs.push(['CRIAÇÃO · fichas',fichas.length,fichas.map(m=>{ const [w,lane,cls]=gsLane(m); const tec=(m.tecSel||{}).tec||''; const id=nid(); return gsRow(`${m.aba} · ${m.codigo||'—'}`,m.nome.replace(/^\S+\s*[-·]?\s*/,'')||m.nome,`${m.qt?fmt(m.qt)+' pçs':''}${tec?' · tecido '+esc(tec):''}${m.concl&&m.term?' · OK '+dtBR(m.term):''}`,w,cls,'abrir ficha',gsAct(id,()=>{ VIEW='debora'; DFASE=lane; FILTER=''; render(); openModel(m.aba); })); })]);
+  /* lotes */
+  const lots=((ROB&&ROB.lots)||[]).filter(l=>gsHit(q,l.modelo,fx(l.modelo),l.oficina,l.desc)).slice(0,12);
+  if(lots.length) secs.push(['PRODUÇÃO · lotes',lots.length,lots.map(l=>{ const w=l.real?'RECEBIDO':(l.saida?'NA OFICINA':'AGUARD. SAIR'); const cls=l.real?'ok':(l.saida?'':'q'); const m=modOfCod(l.modelo); const id=nid(); return gsRow(`✂ ${dtBR(l.corte)||'?'} · ${l.modelo}`,`${fmt(l.qtd||0)} pçs · oficina ${l.oficina||'—'}`,`${l.saida?'saída '+dtBR(l.saida):''}${l.real?' · recebido '+dtBR(l.real):(l.saida?' · recebimento não registrado':'')}${l.desc?' · '+esc(l.desc):''}`,w,cls,m?'abrir':'ver',gsAct(id,()=>{ VIEW='roberto'; RSEL=l.real?'rel':'ofi'; if(typeof OFSEL!=='undefined') OFSEL=l.oficina||null; render(); if(m) openModel(m.aba); })); })]);
+  /* oficinas */
+  const ofNames=[...new Set(((ROB&&ROB.lots)||[]).map(l=>l.oficina).filter(Boolean).concat((OFIC||[]).map(o=>o.nome)))].filter(n=>gsHit(q,n)).slice(0,6);
+  if(ofNames.length) secs.push(['PRODUÇÃO · oficinas',ofNames.length,ofNames.map(n=>{ const ls=((ROB&&ROB.lots)||[]).filter(l=>l.oficina===n); const ab=ls.filter(l=>!l.real).length; const o=(OFIC||[]).find(x=>x.nome===n); const id=nid(); return gsRow(n,`${ls.length} lote(s) · ${ab} em aberto`,o&&o.prazo?'prazo '+o.prazo+' dias':'',ab?'NA OFICINA':'OFICINAS',ab?'':'ok','abrir',gsAct(id,()=>{ VIEW='roberto'; RSEL=ab?'ofi':'oficinas'; if(typeof OFSEL!=='undefined') OFSEL=n; render(); })); })]);
+  /* tecidos */
+  const tecs=((TEC&&TEC.items)||[]).filter(t=>gsHit(q,t.code,t.nome,t.nf,t.forn)||modelosDe(t).some(m=>gsHit(q,m.aba,m.codigo))||(DEB.models||[]).some(m=>(m.tecSel||{}).tec===t.code&&gsHit(q,m.aba,m.codigo))).slice(0,10);
+  if(tecs.length) secs.push(['TECIDOS',tecs.length,tecs.map(t=>{ const w=t.sobras?'SOBRAS':(t.status!=='estoque'?'ESGOTADOS':'EM ESTOQUE'); const tf=t.sobras?'sobras':(t.status!=='estoque'?'esgotado':'estoque'); const mods=(DEB.models||[]).filter(m=>!m.concl&&((m.tecSel||{}).tec===t.code||(t.nf&&nfMatch(m.nf,t.nf)))).map(m=>m.aba); const id=nid(); return gsRow(`${t.code}${t.nf?' · NF '+t.nf:''}`,`${t.nome||'(sem nome)'} · ${t.forn||''}`,`${t.status!=='estoque'?'esgotado':fmt(Math.round(t.estoque))+' m'}${mods.length?' · em produção: '+mods.slice(0,6).join(', ')+(mods.length>6?'…':''):''}`,w,t.status==='estoque'?'ok':'r','abrir tecido',gsAct(id,()=>{ VIEW='tecidos'; TF=tf; TCAT='';TCOMP='';TINV=''; TSEL=t.code; render(); openTecido(t.code); })); })]);
+  /* pedidos */
+  const peds=(PED||[]).filter(p=>gsHit(q,p.id,p.nome,p.codigo,p.fornecedor,(p.entrada||{}).nf,(p.entrada||{}).t)).slice(0,8);
+  if(peds.length) secs.push(['PEDIDOS',peds.length,peds.map(p=>{ const e=p.entrada||{}; const id=nid(); const st=p.status||'PEDIDO'; return gsRow(p.id,`${p.nome||''} · ${p.fornecedor||''}`,`${e.nf?'NF '+e.nf+' · ':''}${e.t?'→ '+e.t+' · ':''}${p.data?dtBR(p.data):''}`,st,st==='RECEBIDO'?'ok':'q','abrir pedido',gsAct(id,()=>{ VIEW='pedidos'; PFILT=st==='RECEBIDO'?'RECEBIDO':'PEDIDO'; render(); openPed(p); })); })]);
+  /* boletos */
+  const bols=(BOL||[]).filter(b=>gsHit(q,b.nf,b.cedente,b.ref)).slice(0,8);
+  if(bols.length){ const byNf={}; bols.forEach(b=>{ const kk=(b.nf||'')+'|'+(b.cedente||''); (byNf[kk]=byNf[kk]||[]).push(b); });
+    secs.push(['BOLETOS',Object.keys(byNf).length,Object.entries(byNf).map(([kk,arr])=>{ const b=arr[0]; const pg=arr.filter(x=>x.pago).length; const tot=arr.reduce((s,x)=>s+(+x.valor||0),0); const prox=arr.filter(x=>!x.pago).map(x=>x.venc).sort()[0]; const id=nid(); return gsRow('NF '+(b.nf||'—'),b.cedente||'',`R$ ${brl(tot)} · ${arr.length} parcela(s) · ${pg} paga(s)${prox?' · próx. '+dtBR(prox):''}`,pg===arr.length?'PAGO':'A VENCER',pg===arr.length?'ok':'q','abrir',gsAct(id,()=>{ VIEW='boletos'; render(); openBoleto(b.id); })); })]); }
+  /* custo */
+  const cpv=Object.values(CPV||{}).filter(c=>gsHit(q,c.modelo,fx(c.modelo))).slice(0,6);
+  if(cpv.length) secs.push(['CUSTO (SINCRONIZAR)',cpv.length,cpv.map(c=>{ const bs=c.base||{}; const id=nid(); return gsRow(c.modelo,`${bs.rsm!=null?'R$ '+brl(bs.rsm)+'/m':''}${bs.cons!=null?' · '+bs.cons+' m/pç':''}`,`${c.pv!=null?'preço venda R$ '+brl(c.pv):''}${c.at?' · salvo '+dtBR(c.at):''}`,'CUSTO','','abrir',gsAct(id,()=>{ VIEW='roberto'; RSEL='custo'; render(); })); })]);
+  /* croquis */
+  const cros=(CRO||[]).filter(c=>gsHit(q,c.memo,c.usedBy)).slice(0,6);
+  if(cros.length) secs.push(['CROQUIS',cros.length,cros.map(c=>{ const id=nid(); return gsRow(c.memo||'(sem memo)',c.usedBy?'croqui usado':'croqui livre',`${c.usedBy?'→ '+c.usedBy+' · ':''}${dtBR(c.usedAt||c.at)||''}`,c.usedBy?'USADO':'LIVRE',c.usedBy?'ok':'','ver',gsAct(id,()=>{ VIEW='debora'; DFASE='cro'; if(c.usedBy) CRO_VERU=true; render(); })); })]);
+  const n=secs.reduce((s,x)=>s+x[1],0);
+  return `<div class="gs"><div class="hd"><span>🔎 "${esc(raw)}" — ${n} resultado(s) em ${secs.length} seção(ões)</span><i onclick="const q=document.getElementById('q'); q.value=''; q.dispatchEvent(new Event('input'))">×</i></div>${secs.map(([h,nn,rows])=>`<div class="sec"><h5><span>${h}</span><small>${nn}</small></h5>${rows.join('')}</div>`).join('')||'<div class="empty">nada encontrado em nenhuma seção</div>'}</div>`; }
+function gsRender(){ const el=document.getElementById('gsbox'); if(!el) return; try{ el.innerHTML=gsHTML(); }catch(e){ console.warn('gs',e); el.innerHTML=''; } }
 
 /* v9.28h: #main é redesenhado inteiro — campos de texto dentro dele perdiam o cursor a cada tecla (busca CUSTO) */
 function focusKeep(){ const ae=document.activeElement; const main=document.getElementById('main'); if(!ae||!main||!main.contains(ae)) return null; if(!/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return null;
@@ -4496,7 +4544,7 @@ async function boot(){
   $('#expBtn').onclick=exportSnapshot;
   document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{VIEW=t.dataset.v; render();});
   document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{FILTER=(FILTER===c.dataset.f?'':c.dataset.f); if(FILTER&&VIEW==='roberto') VIEW='lista'; render();});
-  $('#q').oninput=e=>{Q=e.target.value.trim(); render();};
+  $('#q').oninput=e=>{Q=e.target.value.trim(); render(); gsRender();};
   $('#fileIn').onchange=e=>importFiles(e.target.files);
   $('#upBtn').onclick=()=>$('#fileIn').click();
   $('#mpClose').onclick=closeModel; document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModel(); });
