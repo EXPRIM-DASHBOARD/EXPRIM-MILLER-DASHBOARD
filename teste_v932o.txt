@@ -1,0 +1,26 @@
+TESTE · ELO v9.32o · 01/01/27 — ficha do tecido: seções recolhíveis · busca: lista some ao sair o mouse (inclui v9.32n busca global · v9.32m filtros)
+
+1 | ficha T04: 5 seções recolhíveis, todas abertas por padrão | ✓ 
+2 | títulos com resumo: CONSUMO m · último / histórico modelos | ✓ 
+3 | clicar CONSUMO e histórico → recolhidos, altura cai | ✓ 
+4 | estado salvo no aparelho (elo_tsec) | ✓ 
+5 | abrir T02 → CONSUMO/histórico continuam recolhidos (estado vale p/ todas) | ✓ 
+6 | ⊞ abrir → tudo aberto | ✓ 
+7 | ⊟ recolher → tudo fechado e corpos escondidos | ✓ 
+8 | caixa de mensagem #tcI presente dentro da seção MENSAGENS | ✓ 
+9 | painel lateral TECIDOS (desktop) também com seções | ✓ 
+10 | digitar → lista visível | ✓ 
+11 | mouse sai → lista some em 0,4 s; texto e filtro Q continuam | ✓ 
+12 | só passar o mouse no campo NÃO reabre (precisa clicar/digitar) | ✓ 
+13 | clicar no campo → lista volta | ✓ 
+14 | Esc → fecha | ✓ 
+15 | mouse dentro da lista → não some | ✓ 
+16 | continuar digitando → lista visível (Q=121960) | ✓ 
+17 | clicar fora → fecha | ✓ 
+18 | abrir tecido pela busca → TECIDOS · T04 · busca limpa | ✓ 
+19 | celular: lista visível | ✓ 
+20 | celular: toque fora → fecha; toque no campo → reabre | ✓ 
+20/20 pageerrors: 0 []
+
+regressão: v9.32n 15/15 · v9.32m 8/8 · v9.32l 31/31 · v9.32j 26/26 · v9.32k 11/11 · v9.28l 26/26
+auditoria completa + 20 simulações (dados 31/12): invariantes OK · 0 erros · 0 page errors
