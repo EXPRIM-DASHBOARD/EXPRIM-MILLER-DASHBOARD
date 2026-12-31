@@ -734,6 +734,12 @@ header.top .who{font:600 10px var(--mono);opacity:.75;max-width:160px;overflow:h
 .catb{display:inline-block;font:800 8.5px var(--mono);letter-spacing:.08em;border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-left:6px;color:#5B554B;background:#fff;font-style:normal}
 .catb.miss{color:#C0392B;border-color:#C0392B;background:#FBF0EE}
 .tchips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
+.tchips.tdd{gap:8px;align-items:center;position:relative;z-index:3}
+.dd{position:relative}.dd>button{font:800 10.5px var(--mono);letter-spacing:.06em;border:1px solid #cfc8bb;background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;display:flex;gap:6px;align-items:center;color:var(--ink)}.dd>button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dd>button .n{background:rgba(0,0,0,.08);border-radius:999px;padding:0 6px;font-size:10px}.dd>button.on .n{background:rgba(255,255,255,.25)}
+.dd .menu{position:absolute;top:110%;left:0;z-index:30;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.15);min-width:220px;padding:6px;display:none;max-height:320px;overflow:auto}.dd.open .menu{display:block}
+.dd .menu div{display:flex;justify-content:space-between;gap:10px;padding:6px 8px;border-radius:7px;cursor:pointer;font:12px var(--sans)}.dd .menu div:hover{background:#f3f0ea}.dd .menu div.sel{background:var(--ink);color:#fff}.dd .menu div small{font-family:var(--mono);color:var(--ink2)}.dd .menu div.sel small{color:#ddd}.dd .menu div.g{color:#1e7f3c}.dd .menu div.r{color:var(--red)}.dd .menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.tdd .act{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}.tdd .pill{font:800 10px var(--mono);border-radius:999px;padding:3px 8px;background:#f3f0ea;border:1px solid var(--line);display:inline-flex;gap:6px;align-items:center}.tdd .pill i{font-style:normal;cursor:pointer;color:var(--ink2)}.tdd .pill.g{color:#1e7f3c;border-color:#bfe0c8;background:#e8f5ec}.tdd .pill.r{color:var(--red);border-color:#f0c4bf;background:#fff3f1}.tdd .clr{font:800 10px var(--mono);color:var(--ink2);cursor:pointer;background:none;border:0}
 .tchips .chip.grn{color:#1e7f3c;border-color:#bfe0c8}.tchips .chip.grn.on{background:#1e7f3c;color:#fff;border-color:#1e7f3c}.tchips .chip.red.on{background:var(--red);color:#fff}
 .invb{display:inline-block;font:800 9.5px var(--mono);letter-spacing:.06em;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.94)}.invb.g{color:#1e7f3c;border:1px solid #bfe0c8}.invb.r{color:var(--red);border:1px solid #f0c4bf;background:#fff3f1}
 .tc .invb{position:absolute;left:8px;bottom:8px}.tc.invr{border-color:#f0c4bf}.tc.invg{border-color:#bfe0c8}
@@ -844,7 +850,7 @@ body.teste header.top{box-shadow:inset 0 -6px 0 #C0392B}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>EXPRIM <em>· ELO</em><span id="teste">TESTE</span><a id="lkTeste" href="elo_teste.html" title="abrir a versão de teste (mesmos dados)">🧪 TESTE</a><a id="lkElo" href="elo.html" title="voltar p/ o ELO">← ELO</a><a id="lkCopy" href="#" onclick="event.preventDefault();testeCopiar()" title="copia TODOS os dados do ELO p/ as coleções teste_*">📥 copiar do ELO</a><a id="lkWipe" href="#" onclick="event.preventDefault();testeLimpar()" title="apaga os dados de teste">🗑 limpar</a></b><span><b id="vtag">v9.32l-2</b> <b id="cldot" class="cd ok">● salvo</b></span></div>
+  <div class="brand"><b>EXPRIM <em>· ELO</em><span id="teste">TESTE</span><a id="lkTeste" href="elo_teste.html" title="abrir a versão de teste (mesmos dados)">🧪 TESTE</a><a id="lkElo" href="elo.html" title="voltar p/ o ELO">← ELO</a><a id="lkCopy" href="#" onclick="event.preventDefault();testeCopiar()" title="copia TODOS os dados do ELO p/ as coleções teste_*">📥 copiar do ELO</a><a id="lkWipe" href="#" onclick="event.preventDefault();testeLimpar()" title="apaga os dados de teste">🗑 limpar</a></b><span><b id="vtag">v9.32m</b> <b id="cldot" class="cd ok">● salvo</b></span></div>
   <nav class="tabs"><button class="tab on" data-v="debora">CRIAÇÃO</button><button class="tab" data-v="roberto">PRODUÇÃO</button><button class="tab" data-v="pedidos">PEDIDOS</button><button class="tab" data-v="tecidos">TECIDOS</button><button class="tab" data-v="boletos">💰 BOLETOS</button><button class="tab" data-v="lista">🔄 SINCRONIZAR<span id="syncBd" class="tbd" hidden>0</span></button></nav>
   <span id="who" class="who"></span><button id="leveBtn" class="btn exp" onclick="exportDadosLeve()" title="JSON sem fotos (~1 MB): DEBORA · lotes · cortes na nuvem · CUSTO + entradas · tecidos · pedidos · boletos · correções — p/ mandar no chat">📤 dados (leve)</button><button id="expBtn" class="btn exp" title="HTML com os dados e fotos embutidos (pesado), p/ mandar no WhatsApp">📤 snapshot</button><button id="upBtn" class="btn" title="enviar planilha (.xlsx) — o arrastar continua funcionando">+ .xlsx</button><button id="outBtn" class="btn" hidden>SAIR</button>
   <div id="snap"></div>
@@ -959,8 +965,9 @@ async function testeLimpar(){ if(!IS_TESTE||!isLucas()||window.__tcBusy) return;
     toast('🗑 '+n+' documento(s) apagados do TESTE',6000); }catch(e){ toast('⚠ '+(e&&(e.message||e.code)),8000); } finally{ pgHide(); window.__tcBusy=false; } }
 let FSZ=(function(){ try{ return localStorage.getItem('elo_fsz')||'M'; }catch(e){ return 'M'; } })();
 function setFsz(s){ FSZ=s; try{ localStorage.setItem('elo_fsz',s); }catch(e){} render(); }
-let REFDET=false; let VIEW='debora', FILTER='', Q='', TF='estoque', TORD='', FGRP=true, CV=false, TCAT='', TCOMP='', TINV='';
+let REFDET=false; let VIEW='debora', FILTER='', Q='', TF='estoque', TORD='', FGRP=true, CV=false, TCAT='', TCOMP='', TINV='', TDD='';
 const CATS=['MALHA','PLANO','FORRO','RENDA']; const isForro=t=>!!t&&(t.categoria==='FORRO'||t.categoria==='RENDA');
+function fibN(s){ return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().trim(); }
 function fibrasDe(t){ return String((t&&t.comp)||'').split(/[\/+,]/).map(s=>s.replace(/[\d.,%]+/g,'').trim().toUpperCase()).filter(Boolean); }
 let UI={rob:{},deb:{},fg:{},fgAll:false,kanban:false};
 async function uiSave(){ await dbSet('ui',UI); }
@@ -1577,7 +1584,7 @@ function badge(r){
 function renderDebora(A){
   const lanes=FASES.filter(f=>f!=='Embalagem');
   const rows=A.rows.filter(r=>passFilter(r));
-  const of=f=>rows.filter(r=>r.m.fase===f||(r.m.faseVazia&&f==='Design'));
+  const of=f=>rows.filter(r=>r.m.fase===f||(r.m.faseVazia&&f==='Design')||(f==='Qualidade'&&r.m.fase==='Embalagem')); /* v9.32l-3: EMBALAGEM (não concluído) aparece na coluna QUALIDADE */
   const bar=`<div class="ptog" style="margin-bottom:10px"><span class="sm">${rows.length} modelos em andamento</span>${window.innerWidth>=980?'':`<button class="tg ${UI.kanban?'on':''}" onclick="togKanban()">${UI.kanban?'por etapa':'ver tudo'}</button><button class="tg ${DFASE==='concl'?'on':''}" onclick="DFASE=DFASE==='concl'?'Design':'concl';render()">✅ ${conclRows().length}</button>`}</div>`;
   const chipsOf=(f,rs)=>{ const has=k=>rs.filter(k).length;
     const defs={
@@ -2020,11 +2027,17 @@ function renderTecidos(A){
   if(Q){ const q=Q.toUpperCase(); list=list.filter(t=>t.code.includes(q)||t.nome.toUpperCase().includes(q)||t.forn.toUpperCase().includes(q)||String(t.nf).includes(q)||modelosDe(t).some(m=>m.codigo.includes(q)||m.aba===q)); }
   const listPre=list.slice(); const semCat=listPre.filter(t=>!t.sobras&&!t.categoria).length;
   if(TCAT==='_sem') list=list.filter(t=>!t.categoria); else if(TCAT) list=list.filter(t=>t.categoria===TCAT);
-  if(TCOMP) list=list.filter(t=>fibrasDe(t).includes(TCOMP));
+  if(TCOMP) list=list.filter(t=>fibrasDe(t).map(fibN).includes(fibN(TCOMP)));
   if(TINV==='conf') list=list.filter(t=>t.invConf); else if(TINV==='baixa') list=list.filter(invDarBaixa); else if(TINV==='pend') list=list.filter(t=>!t.invConf&&!invDarBaixa(t));
   const nConf=listPre.filter(t=>t.invConf).length, nBx=listPre.filter(invDarBaixa).length, nPd=listPre.filter(t=>!t.invConf&&!invDarBaixa(t)&&!t.sobras).length;
-  const fibras=[...new Set(listPre.flatMap(fibrasDe))].sort();
-  const chips=`<div class="tchips"><span class="lbl">CATEGORIA</span><span class="chip ${!TCAT?'on':''}" onclick="TCAT='';render()">TODOS</span>${CATS.map(c=>`<span class="chip ${TCAT===c?'on':''}" onclick="TCAT='${c}';render()">${c} <small>${listPre.filter(t=>t.categoria===c).length}</small></span>`).join('')}${semCat?`<span class="chip red ${TCAT==='_sem'?'on':''}" onclick="TCAT='_sem';render()">⚠ sem categoria ${semCat}</span>`:''}${fibras.length?`<span class="lbl">COMPOSIÇÃO</span><span class="chip ${!TCOMP?'on':''}" onclick="TCOMP='';render()">TODAS</span>${fibras.map(f=>`<span class="chip ${TCOMP===f?'on':''}" onclick="TCOMP='${esc(f)}';render()">${esc(f)}</span>`).join('')}`:''}${(nConf||nBx)&&TF==='estoque'?`<span class="lbl">INVENTÁRIO</span><span class="chip ${!TINV?'on':''}" onclick="TINV='';render()">TODOS</span><span class="chip grn ${TINV==='conf'?'on':''}" onclick="TINV='conf';render()">✓ CONFIRMADO <small>${nConf}</small></span>${nBx?`<span class="chip red ${TINV==='baixa'?'on':''}" onclick="TINV='baixa';render()">DAR BAIXA <small>${nBx}</small></span>`:''}<span class="chip ${TINV==='pend'?'on':''}" onclick="TINV='pend';render()">SEM CONFERIR <small>${nPd}</small></span>`:''}</div>`;
+  const fibMap={}; listPre.flatMap(fibrasDe).forEach(f=>{ const k=fibN(f); if(!fibMap[k]||/[ÀÁÂÃÉÊÍÓÔÕÚÇ]/.test(f)) fibMap[k]=f; }); const fibras=Object.keys(fibMap).sort().map(k=>fibMap[k]);
+  const nFib=k=>listPre.filter(t=>fibrasDe(t).map(fibN).includes(k)).length;
+  const dd=(key,lbl,val,valLbl,items)=>`<div class="dd ${TDD===key?'open':''}"><button class="${val?'on':''}" onclick="event.stopPropagation();TDD=TDD==='${key}'?'':'${key}';render()">${lbl}${val?' · '+esc(valLbl):''} <span class="n">${val?'×':'▾'}</span></button><div class="menu" onclick="event.stopPropagation()">${items.map(o=>o==='hr'?'<hr>':`<div class="${val===o.v?'sel':''} ${o.cls||''}" onclick="${key}='${esc(String(o.v)).replace(/'/g,"\\'")}';TDD='';render()"><span>${o.l}</span><small>${o.n!=null?o.n:''}</small></div>`).join('')}</div></div>`;
+  const catItems=[{v:'',l:'TODAS',n:listPre.length}].concat(CATS.map(c=>({v:c,l:c,n:listPre.filter(t=>t.categoria===c).length}))).concat(semCat?['hr',{v:'_sem',l:'⚠ sem categoria',n:semCat,cls:'r'}]:[]);
+  const compItems=[{v:'',l:'TODAS',n:listPre.length}].concat(fibras.map(f=>({v:f,l:f,n:nFib(fibN(f))})));
+  const invItems=[{v:'',l:'TODOS',n:listPre.length},{v:'conf',l:'✓ CONFIRMADO',n:nConf,cls:'g'},{v:'baixa',l:'DAR BAIXA',n:nBx,cls:'r'},{v:'pend',l:'SEM CONFERIR',n:nPd}];
+  const pills=[TCAT?['TCAT',TCAT==='_sem'?'sem categoria':TCAT,TCAT==='_sem'?'r':'']:null,TCOMP?['TCOMP',TCOMP,'']:null,TINV?['TINV',TINV==='conf'?'✓ CONFIRMADO':TINV==='baixa'?'DAR BAIXA':'SEM CONFERIR',TINV==='conf'?'g':TINV==='baixa'?'r':'']:null].filter(Boolean);
+  const chips=`<div class="tchips tdd">${dd('TCAT','CATEGORIA',TCAT,TCAT==='_sem'?'sem categoria':TCAT,catItems)}${fibras.length?dd('TCOMP','COMPOSIÇÃO',TCOMP,TCOMP,compItems):''}${TF==='estoque'&&(nConf||nBx||nPd)?dd('TINV','INVENTÁRIO',TINV,TINV==='conf'?'confirmado':TINV==='baixa'?'dar baixa':'sem conferir',invItems):''}${pills.length?`<span class="act">${pills.map(([k,l,c])=>`<span class="pill ${c}">${esc(l)} <i onclick="${k}='';render()">×</i></span>`).join('')}<button class="clr" onclick="TCAT='';TCOMP='';TINV='';render()">✕ limpar</button></span>`:''}</div>`;
   const byCode=(a,b)=>+a.code.slice(1)-+b.code.slice(1);
   list=[...list].sort(TORD==='qtd'?(a,b)=>b.estoque-a.estoque||byCode(a,b):TORD==='ent'?(a,b)=>((!a.dataEntrada)-(!b.dataEntrada))||(a.dataEntrada<b.dataEntrada?1:a.dataEntrada>b.dataEntrada?-1:0)||byCode(a,b):TORD==='mod'?(a,b)=>modelosDe(b).filter(m=>!m.concl).length-modelosDe(a).filter(m=>!m.concl).length||byCode(a,b):byCode);
   const kpi=(k,lbl,val,sub)=>`<button class="tk ${TF===k?'on':''}" onclick="TF='${k}';render()"><b>${lbl}</b><em>${val}</em><span>${sub}</span></button>`;
@@ -2673,7 +2686,7 @@ async function debSaveTx(){ const D=__DED; if(!D) return;
 /* ===== v9.20 · CROQUIS (banco de fotos) → NOVO MODELO no ELO ===== */
 function whoLabel(e){ e=String(e||''); if(e.startsWith('exprim.adm')) return 'LUCAS'; const n=e.split('@')[0].replace(/[^a-zA-Z]/g,''); return (n||e).slice(0,10).toUpperCase(); }
 function isLucas(){ return !!(FBUSER&&FBUSER.email&&FBUSER.email.startsWith('exprim.adm')); }
-let CRO_VERU=false; function croToggleUsados(){ CRO_VERU=!CRO_VERU; render(); }
+let CRO_VERU=false; document.addEventListener('click',()=>{ if(TDD){ TDD=''; try{ render(); }catch(e){} } }); function croToggleUsados(){ CRO_VERU=!CRO_VERU; render(); }
 function croLivres(){ return CRO.filter(c=>!c.usedBy); }
 function croRailBtn(){ const l=croLivres().length; return `<button class="brc ${DFASE==='cro'?'gold':''}" aria-selected="${DFASE==='cro'}" onclick="DFASE='cro';DMSEL=null;render()"><span class="ph">📷 CROQUIS</span><div class="big">${l}</div><div class="pcs">livres · ${CRO.length-l} usado(s)</div></button>`; }
 function croAddBar(){ if(!isLucas()) return `<div class="pvnote">📷 Só o Lucas adiciona fotos e cria modelos aqui.</div>`;
@@ -4266,7 +4279,7 @@ function drawPed(){ const p=cur; const rec=p.status==='RECEBIDO'; const pd=pende
   $('#bCancel').onclick=closeMod; $('#bSaveP').onclick=()=>savePed(false); const bc=$('#bConf'); if(bc) bc.onclick=confirmPed;
   $('#pFoto').onclick=()=>pickPhoto(d=>{cur.foto=d;$('#pPh').innerHTML=`<img loading="lazy" decoding="async" src="${d}">`;$('#bRead').disabled=false;},1400);
   $('#bRead').onclick=lerComClaude; $('#bPaste').onclick=colarLeitura; $('#bCrop').onclick=async()=>{readPed(true); if(!cur.cores.some(c=>c.box&&!c.thumb)){ toast('Sem posições da leitura — toque na 1ª coluna da cor p/ recortar à mão',5000); return; } await autoCropAll(); };
-  $$('#corBody .swc').forEach(td=>td.onclick=()=>{ if(!cur.foto){ toast('Carregue a foto do pedido primeiro'); return; } readPed(true); openCrop(+td.dataset.sw); }); $('#bKey').onclick=setApiKey;
+  $$('#corBody .swc').forEach(td=>td.onclick=()=>{ if(!cur.foto){ toast('Carregue a foto do pedido primeiro'); return; } readPed(true); openCrop(+td.dataset.sw); }); { const bk=$('#bKey'); if(bk) bk.onclick=setApiKey; }
   $('#bAddComp').onclick=()=>{readPed(true);cur.comp.push({pct:null,fibra:''});drawPed();};
   $('#bAddCor').onclick=()=>{readPed(true);cur.cores.push({cor:'',qtd:null,rolosPrev:null});drawPed();};
   $('#bDelP').onclick=async()=>{ if(!confirm('Excluir este pedido?')) return; await FB.deleteDoc(FB.doc(FB.db,'pedidos',cur.id)); closeMod(); toast('Pedido excluído'); };
